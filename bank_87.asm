@@ -32,7 +32,7 @@
                        JSR.W CODE_FN_8780A4                 ;87802F|20A480  |8780A4;
                        RTS                                  ;878032|60      |      ;
  
-                     + LDA.L $7E38FE                        ;878033|AFFE387E|7E38FE;
+                     + LDA.L GameMode                       ;878033|AFFE387E|7E38FE;
                        ASL A                                ;878037|0A      |      ;
                        TAX                                  ;878038|AA      |      ;
                        JSR.W (PTR16_87803D,X)               ;878039|FC3D80  |87803D;
@@ -160,7 +160,7 @@
                        ASL A                                ;878111|0A      |      ;
                        TAX                                  ;878112|AA      |      ;
                        JSR.W (PTR16_87811D,X)               ;878113|FC1D81  |87811D;
-                       LDA.L $7E38FE                        ;878116|AFFE387E|7E38FE;
+                       LDA.L GameMode                       ;878116|AFFE387E|7E38FE;
                        BNE +                                ;87811A|D000    |87811C;
  
                      + RTS                                  ;87811C|60      |      ;
@@ -232,7 +232,7 @@
                        LDX.W #$0064                         ;8781B8|A26400  |      ;
                        LDY.W #$0077                         ;8781BB|A07700  |      ;
                        JSL.L CODE_FL_80C682                 ;8781BE|2282C680|80C682;
-                       LDA.L $7E38FE                        ;8781C2|AFFE387E|7E38FE;
+                       LDA.L GameMode                       ;8781C2|AFFE387E|7E38FE;
                        CMP.W #$0003                         ;8781C6|C90300  |      ;
                        BNE +                                ;8781C9|D015    |8781E0;
                        LDA.W #$003A                         ;8781CB|A93A00  |      ;
@@ -259,7 +259,7 @@
                        INC.W Game_State_State               ;878207|EEA202  |8702A2;
                        LDA.L $7E9446                        ;87820A|AF46947E|7E9446;
                        BNE +                                ;87820E|D040    |878250;
-                       LDA.L $7E38FE                        ;878210|AFFE387E|7E38FE;
+                       LDA.L GameMode                       ;878210|AFFE387E|7E38FE;
                        CMP.W #$0002                         ;878214|C90200  |      ;
                        BNE ++                               ;878217|D015    |87822E;
                        LDA.L $7E943A                        ;878219|AF3A947E|7E943A;
@@ -272,7 +272,7 @@
                        STA.W Game_State_State               ;87822A|8DA202  |8702A2;
                        RTS                                  ;87822D|60      |      ;
  
-                    ++ LDA.L $7E38FE                        ;87822E|AFFE387E|7E38FE;
+                    ++ LDA.L GameMode                       ;87822E|AFFE387E|7E38FE;
                        CMP.W #$0003                         ;878232|C90300  |      ;
                        BNE +                                ;878235|D019    |878250;
                        LDA.L $7E943C                        ;878237|AF3C947E|7E943C;
@@ -389,7 +389,7 @@
                        RTS                                  ;87835B|60      |      ;
  
        CODE_FN_87835C:
-                       LDA.L $7E38FE                        ;87835C|AFFE387E|7E38FE;
+                       LDA.L GameMode                       ;87835C|AFFE387E|7E38FE;
                        ASL A                                ;878360|0A      |      ;
                        TAX                                  ;878361|AA      |      ;
                        JSR.W (PTR16_878366,X)               ;878362|FC6683  |878366;
@@ -448,7 +448,7 @@
  
                      + LDA.L $7E66CC                        ;8783E0|AFCC667E|7E66CC;
                        BNE +                                ;8783E4|D013    |8783F9;
-                       LDA.L $7E38FE                        ;8783E6|AFFE387E|7E38FE;
+                       LDA.L GameMode                       ;8783E6|AFFE387E|7E38FE;
                        ASL A                                ;8783EA|0A      |      ;
                        TAX                                  ;8783EB|AA      |      ;
                        JSR.W (PTR16_8783F1,X)               ;8783EC|FCF183  |8783F1;
@@ -574,7 +574,7 @@
                        LDA.B #$C0                           ;878523|A9C0    |      ;
                        TSB.W $021E                          ;878525|0C1E02  |87021E;
                        REP #$20                             ;878528|C220    |      ;
-                       LDA.L $7E38FE                        ;87852A|AFFE387E|7E38FE;
+                       LDA.L GameMode                       ;87852A|AFFE387E|7E38FE;
                        CMP.W #$0002                         ;87852E|C90200  |      ;
                        BNE +                                ;878531|D043    |878576;
                        LDA.W Character_1P                   ;878533|ADBA02  |8702BA;
@@ -809,7 +809,7 @@
  
           CODE_8787B3:
                        REP #$30                             ;8787B3|C230    |      ;
-                       LDA.L $7E38FE                        ;8787B5|AFFE387E|7E38FE;
+                       LDA.L GameMode                       ;8787B5|AFFE387E|7E38FE;
                        ASL A                                ;8787B9|0A      |      ;
                        TAX                                  ;8787BA|AA      |      ;
                        JSR.W (PTR16_8787C0,X)               ;8787BB|FCC087  |8787C0;
@@ -1340,9 +1340,12 @@
                        JSL.L CODE_FL_87934E                 ;878BFC|224E9387|87934E;
                        LDA.L TimeSet_Selection              ;878C00|AF62947E|7E9462;
                        BEQ +                                ;878C04|F015    |878C1B;
-                       db $7B,$8F,$30,$21,$7E,$8F,$32,$21   ;878C06|        |      ;
-                       db $7E,$8F,$34,$21,$7E,$8F,$36,$21   ;878C0E|        |00348F;
-                       db $7E,$8F,$38,$21,$7E               ;878C16|        |00388F;
+                       TDC                                  ;878C06|7B      |      ;
+                       STA.L $7E2130                        ;878C07|8F30217E|7E2130;
+                       STA.L $7E2132                        ;878C0B|8F32217E|7E2132;
+                       STA.L $7E2134                        ;878C0F|8F34217E|7E2134;
+                       STA.L $7E2136                        ;878C13|8F36217E|7E2136;
+                       STA.L $7E2138                        ;878C17|8F38217E|7E2138;
  
                      + RTS                                  ;878C1B|60      |      ;
  
@@ -1893,13 +1896,17 @@
        CODE_FN_879225:
                        LDA.W $0346                          ;879225|AD4603  |870346;
                        BNE +                                ;879228|D003    |87922D;
-                       db $4C,$B5,$92                       ;87922A|        |8792B5;
+                       JMP.W CODE_JP_8792B5                 ;87922A|4CB592  |8792B5;
+ 
  
                      + DEC A                                ;87922D|3A      |      ;
                        BEQ +                                ;87922E|F031    |879261;
                        DEC A                                ;879230|3A      |      ;
                        BEQ ++                               ;879231|F002    |879235;
-                       db $80,$FE                           ;879233|        |879233;
+ 
+          CODE_879233:
+                       BRA CODE_879233                      ;879233|80FE    |879233;
+ 
  
                     ++ LDA.W #$1210                         ;879235|A91012  |      ;
                        STA.L $7E2130                        ;879238|8F30217E|7E2130;
@@ -1940,6 +1947,8 @@
                        STA.L $7E2178                        ;8792AA|8F78217E|7E2178;
                        LDA.W #$120F                         ;8792AE|A90F12  |      ;
                        STA.L $7E217A                        ;8792B1|8F7A217E|7E217A;
+ 
+       CODE_JP_8792B5:
                        RTS                                  ;8792B5|60      |      ;
  
        CODE_FN_8792B6:
@@ -2069,7 +2078,7 @@
  
           CODE_879420:
                        REP #$30                             ;879420|C230    |      ;
-                       LDA.L $7E38FE                        ;879422|AFFE387E|7E38FE;
+                       LDA.L GameMode                       ;879422|AFFE387E|7E38FE;
                        CMP.W #$0002                         ;879426|C90200  |      ;
                        BNE +                                ;879429|D008    |879433;
                        LDA.B $A7                            ;87942B|A5A7    |0000A7;
@@ -2086,7 +2095,7 @@
                        LDA.W $02CA                          ;879440|ADCA02  |8702CA;
                        INC A                                ;879443|1A      |      ;
                        STA.W $0322                          ;879444|8D2203  |870322;
-                       LDA.L $7E38FE                        ;879447|AFFE387E|7E38FE;
+                       LDA.L GameMode                       ;879447|AFFE387E|7E38FE;
                        CMP.W #$0002                         ;87944B|C90200  |      ;
                        BNE CODE_87946A                      ;87944E|D01A    |87946A;
                        LDA.L $7E52FF                        ;879450|AFFF527E|7E52FF;
@@ -2129,7 +2138,7 @@
                        BRA +                                ;87949E|8008    |8794A8;
                        db $00,$20,$7E,$00,$07,$80,$00,$70   ;8794A0|        |      ;
  
-                     + LDA.L $7E38FE                        ;8794A8|AFFE387E|7E38FE;
+                     + LDA.L GameMode                       ;8794A8|AFFE387E|7E38FE;
                        CMP.W #$0001                         ;8794AC|C90100  |      ;
                        BEQ +                                ;8794AF|F002    |8794B3;
                        BRA ++                               ;8794B1|8007    |8794BA;
@@ -2153,7 +2162,9 @@
                        BEQ ++                               ;8794CF|F00A    |8794DB;
                        CMP.W #$0003                         ;8794D1|C90300  |      ;
                        BNE +++                              ;8794D4|D008    |8794DE;
-                       db $A9,$06,$00,$80,$03               ;8794D6|        |      ;
+                       LDA.W #$0006                         ;8794D6|A90600  |      ;
+                       BRA +++                              ;8794D9|8003    |8794DE;
+ 
  
                     ++ LDA.W #$0003                         ;8794DB|A90300  |      ;
  
@@ -2165,16 +2176,15 @@
                        BEQ +                                ;8794E9|F01D    |879508;
                        LDA.L HowtoImprove_SubSelection      ;8794EB|AFD2667E|7E66D2;
                        CMP.W #$0002                         ;8794EF|C90200  |      ;
-                       BEQ UNREACH_8794FE                   ;8794F2|F00A    |8794FE;
+                       BEQ ++                               ;8794F2|F00A    |8794FE;
                        CMP.W #$0005                         ;8794F4|C90500  |      ;
-                       BNE ++                               ;8794F7|D008    |879501;
+                       BNE +++                              ;8794F7|D008    |879501;
                        LDA.W #$0002                         ;8794F9|A90200  |      ;
-                       BRA ++                               ;8794FC|8003    |879501;
+                       BRA +++                              ;8794FC|8003    |879501;
  
-       UNREACH_8794FE:
-                       db $A9,$FF,$FF                       ;8794FE|        |      ;
+                    ++ LDA.W #$FFFF                         ;8794FE|A9FFFF  |      ;
  
-                    ++ INC A                                ;879501|1A      |      ;
+                   +++ INC A                                ;879501|1A      |      ;
                        STA.L HowtoImprove_SubSelection      ;879502|8FD2667E|7E66D2;
                        BRA CODE_JP_879580                   ;879506|8078    |879580;
  
@@ -2214,10 +2224,11 @@
                        LDA.W #$0005                         ;879553|A90500  |      ;
                        STA.W $1988                          ;879556|8D8819  |871988;
                        BRA ++                               ;879559|8014    |87956F;
-                       db $80,$29                           ;87955B|        |879586;
+                       BRA +++                              ;87955B|8029    |879586;
+ 
  
                      + BIT.W #$8000                         ;87955D|890080  |      ;
-                       BEQ +                                ;879560|F024    |879586;
+                       BEQ +++                              ;879560|F024    |879586;
                        LDA.W #$0005                         ;879562|A90500  |      ;
                        STA.L HowtoImprove_SubSelection      ;879565|8FD2667E|7E66D2;
                        LDA.W #$0004                         ;879569|A90400  |      ;
@@ -2228,13 +2239,13 @@
                        STZ.W $03FE                          ;879575|9CFE03  |8703FE;
                        STZ.W $03F8                          ;879578|9CF803  |8703F8;
                        INC.W Game_State_State               ;87957B|EEA202  |8702A2;
-                       BRA +                                ;87957E|8006    |879586;
+                       BRA +++                              ;87957E|8006    |879586;
  
        CODE_JP_879580:
                        LDA.W #$0001                         ;879580|A90100  |      ;
                        STA.W $1988                          ;879583|8D8819  |871988;
  
-                     + JSR.W CODE_FN_87958D                 ;879586|208D95  |87958D;
+                   +++ JSR.W CODE_FN_87958D                 ;879586|208D95  |87958D;
                        JSR.W CODE_FN_8795D4                 ;879589|20D495  |8795D4;
                        RTS                                  ;87958C|60      |      ;
  
@@ -2530,7 +2541,8 @@
                        LDA.L HowtoImprove_SubSubSelection   ;87988D|AFD4667E|7E66D4;
                        CMP.W #$0005                         ;879891|C90500  |      ;
                        BNE ++                               ;879894|D003    |879899;
-                       db $4C,$39,$99                       ;879896|        |879939;
+                       JMP.W CODE_JP_879939                 ;879896|4C3999  |879939;
+ 
  
                     ++ CMP.W #$0004                         ;879899|C90400  |      ;
                        BNE ++                               ;87989C|D00F    |8798AD;
@@ -2878,7 +2890,7 @@
  
           CODE_879C25:
                        LDY.W #$0001                         ;879C25|A00100  |      ;
-                       JSL.L CODE_FL_80AF18                 ;879C28|2218AF80|80AF18;
+                       JSL.L DoFadeOut                      ;879C28|2218AF80|80AF18;
                        BCC +                                ;879C2C|9011    |879C3F;
                        JSL.L CODE_FL_80A145                 ;879C2E|2245A180|80A145;
                        REP #$20                             ;879C32|C220    |      ;
@@ -2924,7 +2936,7 @@
                        STA.W Game_State                     ;879C9D|8DA002  |8702A0;
                        STZ.W Game_State_State               ;879CA0|9CA202  |8702A2;
                        LDA.W #$0001                         ;879CA3|A90100  |      ;
-                       STA.W $0380                          ;879CA6|8D8003  |870380;
+                       STA.W TimerEnabled                   ;879CA6|8D8003  |870380;
                        STZ.W $0382                          ;879CA9|9C8203  |870382;
                        STZ.W $038A                          ;879CAC|9C8A03  |87038A;
                        STZ.W $0386                          ;879CAF|9C8603  |870386;
@@ -2966,7 +2978,7 @@
                        BNE +                                ;879CFA|D05A    |879D56;
                        STZ.W $0366                          ;879CFC|9C6603  |870366;
                        INC.W Game_State_State               ;879CFF|EEA202  |8702A2;
-                       LDA.L $7E38FE                        ;879D02|AFFE387E|7E38FE;
+                       LDA.L GameMode                       ;879D02|AFFE387E|7E38FE;
                        CMP.W #$0002                         ;879D06|C90200  |      ;
                        BNE ++                               ;879D09|D021    |879D2C;
                        LDA.W Character_1P                   ;879D0B|ADBA02  |8702BA;
@@ -3069,7 +3081,7 @@
                        JSL.L CODE_FL_80C612                 ;879E0C|2212C680|80C612;
                        LDA.W #$0016                         ;879E10|A91600  |      ;
                        JSL.L CODE_FL_80C612                 ;879E13|2212C680|80C612;
-                       LDA.L $7E38FE                        ;879E17|AFFE387E|7E38FE;
+                       LDA.L GameMode                       ;879E17|AFFE387E|7E38FE;
                        CMP.W #$0002                         ;879E1B|C90200  |      ;
                        BNE +                                ;879E1E|D01A    |879E3A;
                        LDX.W #$0058                         ;879E20|A25800  |      ;
@@ -3098,7 +3110,7 @@
                        STA.W Game_State                     ;879E5E|8DA002  |8702A0;
                        STZ.W Game_State_State               ;879E61|9CA202  |8702A2;
                        LDA.W #$0001                         ;879E64|A90100  |      ;
-                       STA.W $0380                          ;879E67|8D8003  |870380;
+                       STA.W TimerEnabled                   ;879E67|8D8003  |870380;
                        STZ.W $0382                          ;879E6A|9C8203  |870382;
                        STZ.W $038A                          ;879E6D|9C8A03  |87038A;
                        STZ.W $0386                          ;879E70|9C8603  |870386;
@@ -3147,18 +3159,19 @@
                        LDA.W #$0020                         ;879ED0|A92000  |      ;
                        STA.L $7E8EC6                        ;879ED3|8FC68E7E|7E8EC6;
                        LDA.L TimeSet_Selection              ;879ED7|AF62947E|7E9462;
-                       BNE UNREACH_879EEC                   ;879EDB|D00F    |879EEC;
+                       BNE ++                               ;879EDB|D00F    |879EEC;
                        LDX.W #$0078                         ;879EDD|A27800  |      ;
                        LDY.W #$0060                         ;879EE0|A06000  |      ;
                        LDA.W #$D0AA                         ;879EE3|A9AAD0  |      ;
                        JSL.L CODE_FL_80C66B                 ;879EE6|226BC680|80C66B;
-                       BRA ++                               ;879EEA|800D    |879EF9;
+                       BRA +++                              ;879EEA|800D    |879EF9;
  
-       UNREACH_879EEC:
-                       db $A2,$78,$00,$A0,$60,$00,$A9,$BC   ;879EEC|        |      ;
-                       db $D0,$22,$6B,$C6,$80               ;879EF4|        |879F18;
+                    ++ LDX.W #$0078                         ;879EEC|A27800  |      ;
+                       LDY.W #$0060                         ;879EEF|A06000  |      ;
+                       LDA.W #$D0BC                         ;879EF2|A9BCD0  |      ;
+                       JSL.L CODE_FL_80C66B                 ;879EF5|226BC680|80C66B;
  
-                    ++ JSL.L CODE_FL_80C61F                 ;879EF9|221FC680|80C61F;
+                   +++ JSL.L CODE_FL_80C61F                 ;879EF9|221FC680|80C61F;
                        RTS                                  ;879EFD|60      |      ;
  
                      + PHB                                  ;879EFE|8B      |      ;
@@ -3174,7 +3187,7 @@
  
           CODE_879F12:
                        REP #$30                             ;879F12|C230    |      ;
-                       LDA.W $038E                          ;879F14|AD8E03  |87038E;
+                       LDA.W TimeTrial_Minutes              ;879F14|AD8E03  |87038E;
                        BEQ +                                ;879F17|F02C    |879F45;
                        LDA.W #$0000                         ;879F19|A90000  |      ;
                        STA.L $7E655F                        ;879F1C|8F5F657E|7E655F;
@@ -3387,6 +3400,7 @@
  
        UNREACH_87A13E:
                        db $80,$FE,$AD,$3C,$03,$4A,$90,$05   ;87A13E|        |87A13E;
+ 
                        db $A9,$E1,$02,$80,$03,$A9,$E2,$02   ;87A146|        |      ;
                        db $85,$D3,$A9,$00,$81,$85,$D6,$A9   ;87A14E|        |0000D3;
                        db $00,$80,$85,$D5,$A9,$FF,$F1,$85   ;87A156|        |      ;
@@ -3571,15 +3585,15 @@
                        RTL                                  ;87A2F9|6B      |      ;
          PTR16_87A2FA:
                        dw CODE_87A30E                       ;87A2FA|        |87A30E;
-                       dw UNREACH_87A324                    ;87A2FC|        |87A324;
-                       dw UNREACH_87A33A                    ;87A2FE|        |87A33A;
-                       dw UNREACH_87A350                    ;87A300|        |87A350;
-                       dw UNREACH_87A366                    ;87A302|        |87A366;
-                       dw UNREACH_87A37C                    ;87A304|        |87A37C;
-                       dw UNREACH_87A392                    ;87A306|        |87A392;
-                       dw UNREACH_87A3A8                    ;87A308|        |87A3A8;
-                       dw UNREACH_87A3BE                    ;87A30A|        |87A3BE;
-                       dw UNREACH_87A3D4                    ;87A30C|        |87A3D4;
+                       dw CODE_87A324                       ;87A2FC|        |87A324;
+                       dw CODE_87A33A                       ;87A2FE|        |87A33A;
+                       dw CODE_87A350                       ;87A300|        |87A350;
+                       dw CODE_87A366                       ;87A302|        |87A366;
+                       dw CODE_87A37C                       ;87A304|        |87A37C;
+                       dw CODE_87A392                       ;87A306|        |87A392;
+                       dw CODE_87A3A8                       ;87A308|        |87A3A8;
+                       dw CODE_87A3BE                       ;87A30A|        |87A3BE;
+                       dw CODE_87A3D4                       ;87A30C|        |87A3D4;
  
           CODE_87A30E:
                        PHB                                  ;87A30E|8B      |      ;
@@ -3593,50 +3607,131 @@
  
                      + RTS                                  ;87A323|60      |      ;
  
-       UNREACH_87A324:
-                       db $8B,$4B,$AB,$A0,$31,$A3,$22,$CA   ;87A324|        |      ;
-                       db $A0,$80,$AB,$80,$08,$DC,$39,$7E   ;87A32C|        |      ;
-                       db $C0,$00,$80,$00,$29,$60           ;87A334|        |      ;
+          CODE_87A324:
+                       PHB                                  ;87A324|8B      |      ;
+                       PHK                                  ;87A325|4B      |      ;
+                       PLB                                  ;87A326|AB      |      ;
+                       LDY.W #$A331                         ;87A327|A031A3  |      ;
+                       JSL.L DMA_QueueVRAMCommand           ;87A32A|22CAA080|80A0CA;
+                       PLB                                  ;87A32E|AB      |      ;
+                       BRA +                                ;87A32F|8008    |87A339;
  
-       UNREACH_87A33A:
-                       db $8B,$4B,$AB,$A0,$47,$A3,$22,$CA   ;87A33A|        |      ;
-                       db $A0,$80,$AB,$80,$08,$9C,$3A,$7E   ;87A342|        |      ;
-                       db $C0,$00,$80,$00,$29,$60           ;87A34A|        |      ;
+                       db $DC,$39,$7E,$C0,$00,$80,$00,$29   ;87A331|        |      ;
  
-       UNREACH_87A350:
-                       db $8B,$4B,$AB,$A0,$5D,$A3,$22,$CA   ;87A350|        |      ;
-                       db $A0,$80,$AB,$80,$08,$5C,$3B,$7E   ;87A358|        |      ;
-                       db $C0,$00,$80,$00,$29,$60           ;87A360|        |      ;
+                     + RTS                                  ;87A339|60      |      ;
  
-       UNREACH_87A366:
-                       db $8B,$4B,$AB,$A0,$73,$A3,$22,$CA   ;87A366|        |      ;
-                       db $A0,$80,$AB,$80,$08,$1C,$3C,$7E   ;87A36E|        |      ;
-                       db $C0,$00,$80,$00,$29,$60           ;87A376|        |      ;
  
-       UNREACH_87A37C:
-                       db $8B,$4B,$AB,$A0,$89,$A3,$22,$CA   ;87A37C|        |      ;
-                       db $A0,$80,$AB,$80,$08,$DC,$3C,$7E   ;87A384|        |      ;
-                       db $C0,$00,$80,$00,$29,$60           ;87A38C|        |      ;
+          CODE_87A33A:
+                       PHB                                  ;87A33A|8B      |      ;
+                       PHK                                  ;87A33B|4B      |      ;
+                       PLB                                  ;87A33C|AB      |      ;
+                       LDY.W #$A347                         ;87A33D|A047A3  |      ;
+                       JSL.L DMA_QueueVRAMCommand           ;87A340|22CAA080|80A0CA;
+                       PLB                                  ;87A344|AB      |      ;
+                       BRA +                                ;87A345|8008    |87A34F;
  
-       UNREACH_87A392:
-                       db $8B,$4B,$AB,$A0,$9F,$A3,$22,$CA   ;87A392|        |      ;
-                       db $A0,$80,$AB,$80,$08,$9C,$3D,$7E   ;87A39A|        |      ;
-                       db $C0,$00,$80,$00,$29,$60           ;87A3A2|        |      ;
+                       db $9C,$3A,$7E,$C0,$00,$80,$00,$29   ;87A347|        |      ;
  
-       UNREACH_87A3A8:
-                       db $8B,$4B,$AB,$A0,$B5,$A3,$22,$CA   ;87A3A8|        |      ;
-                       db $A0,$80,$AB,$80,$08,$5C,$3E,$7E   ;87A3B0|        |      ;
-                       db $C0,$00,$80,$00,$29,$60           ;87A3B8|        |      ;
+                     + RTS                                  ;87A34F|60      |      ;
  
-       UNREACH_87A3BE:
-                       db $8B,$4B,$AB,$A0,$CB,$A3,$22,$CA   ;87A3BE|        |      ;
-                       db $A0,$80,$AB,$80,$08,$1C,$3F,$7E   ;87A3C6|        |      ;
-                       db $C0,$00,$80,$00,$29,$60           ;87A3CE|        |      ;
  
-       UNREACH_87A3D4:
-                       db $8B,$4B,$AB,$A0,$E1,$A3,$22,$CA   ;87A3D4|        |      ;
-                       db $A0,$80,$AB,$80,$08,$DC,$3F,$7E   ;87A3DC|        |      ;
-                       db $C0,$00,$80,$00,$29,$60           ;87A3E4|        |      ;
+          CODE_87A350:
+                       PHB                                  ;87A350|8B      |      ;
+                       PHK                                  ;87A351|4B      |      ;
+                       PLB                                  ;87A352|AB      |      ;
+                       LDY.W #$A35D                         ;87A353|A05DA3  |      ;
+                       JSL.L DMA_QueueVRAMCommand           ;87A356|22CAA080|80A0CA;
+                       PLB                                  ;87A35A|AB      |      ;
+                       BRA +                                ;87A35B|8008    |87A365;
+ 
+                       db $5C,$3B,$7E,$C0,$00,$80,$00,$29   ;87A35D|        |      ;
+ 
+                     + RTS                                  ;87A365|60      |      ;
+ 
+ 
+          CODE_87A366:
+                       PHB                                  ;87A366|8B      |      ;
+                       PHK                                  ;87A367|4B      |      ;
+                       PLB                                  ;87A368|AB      |      ;
+                       LDY.W #$A373                         ;87A369|A073A3  |      ;
+                       JSL.L DMA_QueueVRAMCommand           ;87A36C|22CAA080|80A0CA;
+                       PLB                                  ;87A370|AB      |      ;
+                       BRA +                                ;87A371|8008    |87A37B;
+ 
+                       db $1C,$3C,$7E,$C0,$00,$80,$00,$29   ;87A373|        |      ;
+ 
+                     + RTS                                  ;87A37B|60      |      ;
+ 
+ 
+          CODE_87A37C:
+                       PHB                                  ;87A37C|8B      |      ;
+                       PHK                                  ;87A37D|4B      |      ;
+                       PLB                                  ;87A37E|AB      |      ;
+                       LDY.W #$A389                         ;87A37F|A089A3  |      ;
+                       JSL.L DMA_QueueVRAMCommand           ;87A382|22CAA080|80A0CA;
+                       PLB                                  ;87A386|AB      |      ;
+                       BRA +                                ;87A387|8008    |87A391;
+ 
+                       db $DC,$3C,$7E,$C0,$00,$80,$00,$29   ;87A389|        |      ;
+ 
+                     + RTS                                  ;87A391|60      |      ;
+ 
+ 
+          CODE_87A392:
+                       PHB                                  ;87A392|8B      |      ;
+                       PHK                                  ;87A393|4B      |      ;
+                       PLB                                  ;87A394|AB      |      ;
+                       LDY.W #$A39F                         ;87A395|A09FA3  |      ;
+                       JSL.L DMA_QueueVRAMCommand           ;87A398|22CAA080|80A0CA;
+                       PLB                                  ;87A39C|AB      |      ;
+                       BRA +                                ;87A39D|8008    |87A3A7;
+ 
+                       db $9C,$3D,$7E,$C0,$00,$80,$00,$29   ;87A39F|        |      ;
+ 
+                     + RTS                                  ;87A3A7|60      |      ;
+ 
+ 
+          CODE_87A3A8:
+                       PHB                                  ;87A3A8|8B      |      ;
+                       PHK                                  ;87A3A9|4B      |      ;
+                       PLB                                  ;87A3AA|AB      |      ;
+                       LDY.W #$A3B5                         ;87A3AB|A0B5A3  |      ;
+                       JSL.L DMA_QueueVRAMCommand           ;87A3AE|22CAA080|80A0CA;
+                       PLB                                  ;87A3B2|AB      |      ;
+                       BRA +                                ;87A3B3|8008    |87A3BD;
+ 
+                       db $5C,$3E,$7E,$C0,$00,$80,$00,$29   ;87A3B5|        |      ;
+ 
+                     + RTS                                  ;87A3BD|60      |      ;
+ 
+ 
+          CODE_87A3BE:
+                       PHB                                  ;87A3BE|8B      |      ;
+                       PHK                                  ;87A3BF|4B      |      ;
+                       PLB                                  ;87A3C0|AB      |      ;
+                       LDY.W #$A3CB                         ;87A3C1|A0CBA3  |      ;
+                       JSL.L DMA_QueueVRAMCommand           ;87A3C4|22CAA080|80A0CA;
+                       PLB                                  ;87A3C8|AB      |      ;
+                       BRA +                                ;87A3C9|8008    |87A3D3;
+ 
+                       db $1C,$3F,$7E,$C0,$00,$80,$00,$29   ;87A3CB|        |      ;
+ 
+                     + RTS                                  ;87A3D3|60      |      ;
+ 
+ 
+          CODE_87A3D4:
+                       PHB                                  ;87A3D4|8B      |      ;
+                       PHK                                  ;87A3D5|4B      |      ;
+                       PLB                                  ;87A3D6|AB      |      ;
+                       LDY.W #$A3E1                         ;87A3D7|A0E1A3  |      ;
+                       JSL.L DMA_QueueVRAMCommand           ;87A3DA|22CAA080|80A0CA;
+                       PLB                                  ;87A3DE|AB      |      ;
+                       BRA +                                ;87A3DF|8008    |87A3E9;
+ 
+                       db $DC,$3F,$7E,$C0,$00,$80,$00,$29   ;87A3E1|        |      ;
+ 
+                     + RTS                                  ;87A3E9|60      |      ;
+ 
          PTR16_87A3EA:
                        dw CODE_87A3FE                       ;87A3EA|        |87A3FE;
                        dw CODE_87A414                       ;87A3EC|        |87A414;
@@ -3644,10 +3739,10 @@
                        dw CODE_87A440                       ;87A3F0|        |87A440;
                        dw CODE_87A456                       ;87A3F2|        |87A456;
                        dw CODE_87A46C                       ;87A3F4|        |87A46C;
-                       dw UNREACH_87A482                    ;87A3F6|        |87A482;
-                       dw UNREACH_87A498                    ;87A3F8|        |87A498;
-                       dw UNREACH_87A4AE                    ;87A3FA|        |87A4AE;
-                       dw UNREACH_87A4C4                    ;87A3FC|        |87A4C4;
+                       dw CODE_87A482                       ;87A3F6|        |87A482;
+                       dw CODE_87A498                       ;87A3F8|        |87A498;
+                       dw CODE_87A4AE                       ;87A3FA|        |87A4AE;
+                       dw CODE_87A4C4                       ;87A3FC|        |87A4C4;
  
           CODE_87A3FE:
                        PHB                                  ;87A3FE|8B      |      ;
@@ -3721,25 +3816,61 @@
  
                      + RTS                                  ;87A481|60      |      ;
  
-       UNREACH_87A482:
-                       db $8B,$4B,$AB,$A0,$8F,$A4,$22,$CA   ;87A482|        |      ;
-                       db $A0,$80,$AB,$80,$08,$9C,$3D,$7E   ;87A48A|        |      ;
-                       db $C0,$00,$80,$60,$29,$60           ;87A492|        |      ;
+          CODE_87A482:
+                       PHB                                  ;87A482|8B      |      ;
+                       PHK                                  ;87A483|4B      |      ;
+                       PLB                                  ;87A484|AB      |      ;
+                       LDY.W #$A48F                         ;87A485|A08FA4  |      ;
+                       JSL.L DMA_QueueVRAMCommand           ;87A488|22CAA080|80A0CA;
+                       PLB                                  ;87A48C|AB      |      ;
+                       BRA +                                ;87A48D|8008    |87A497;
  
-       UNREACH_87A498:
-                       db $8B,$4B,$AB,$A0,$A5,$A4,$22,$CA   ;87A498|        |      ;
-                       db $A0,$80,$AB,$80,$08,$5C,$3E,$7E   ;87A4A0|        |      ;
-                       db $C0,$00,$80,$60,$29,$60           ;87A4A8|        |      ;
+                       db $9C,$3D,$7E,$C0,$00,$80,$60,$29   ;87A48F|        |      ;
  
-       UNREACH_87A4AE:
-                       db $8B,$4B,$AB,$A0,$BB,$A4,$22,$CA   ;87A4AE|        |      ;
-                       db $A0,$80,$AB,$80,$08,$1C,$3F,$7E   ;87A4B6|        |      ;
-                       db $C0,$00,$80,$60,$29,$60           ;87A4BE|        |      ;
+                     + RTS                                  ;87A497|60      |      ;
  
-       UNREACH_87A4C4:
-                       db $8B,$4B,$AB,$A0,$D1,$A4,$22,$CA   ;87A4C4|        |      ;
-                       db $A0,$80,$AB,$80,$08,$DC,$3F,$7E   ;87A4CC|        |      ;
-                       db $C0,$00,$80,$60,$29,$60           ;87A4D4|        |      ;
+ 
+          CODE_87A498:
+                       PHB                                  ;87A498|8B      |      ;
+                       PHK                                  ;87A499|4B      |      ;
+                       PLB                                  ;87A49A|AB      |      ;
+                       LDY.W #$A4A5                         ;87A49B|A0A5A4  |      ;
+                       JSL.L DMA_QueueVRAMCommand           ;87A49E|22CAA080|80A0CA;
+                       PLB                                  ;87A4A2|AB      |      ;
+                       BRA +                                ;87A4A3|8008    |87A4AD;
+ 
+                       db $5C,$3E,$7E,$C0,$00,$80,$60,$29   ;87A4A5|        |      ;
+ 
+                     + RTS                                  ;87A4AD|60      |      ;
+ 
+ 
+          CODE_87A4AE:
+                       PHB                                  ;87A4AE|8B      |      ;
+                       PHK                                  ;87A4AF|4B      |      ;
+                       PLB                                  ;87A4B0|AB      |      ;
+                       LDY.W #$A4BB                         ;87A4B1|A0BBA4  |      ;
+                       JSL.L DMA_QueueVRAMCommand           ;87A4B4|22CAA080|80A0CA;
+                       PLB                                  ;87A4B8|AB      |      ;
+                       BRA +                                ;87A4B9|8008    |87A4C3;
+ 
+                       db $1C,$3F,$7E,$C0,$00,$80,$60,$29   ;87A4BB|        |      ;
+ 
+                     + RTS                                  ;87A4C3|60      |      ;
+ 
+ 
+          CODE_87A4C4:
+                       PHB                                  ;87A4C4|8B      |      ;
+                       PHK                                  ;87A4C5|4B      |      ;
+                       PLB                                  ;87A4C6|AB      |      ;
+                       LDY.W #$A4D1                         ;87A4C7|A0D1A4  |      ;
+                       JSL.L DMA_QueueVRAMCommand           ;87A4CA|22CAA080|80A0CA;
+                       PLB                                  ;87A4CE|AB      |      ;
+                       BRA +                                ;87A4CF|8008    |87A4D9;
+ 
+                       db $DC,$3F,$7E,$C0,$00,$80,$60,$29   ;87A4D1|        |      ;
+ 
+                     + RTS                                  ;87A4D9|60      |      ;
+ 
  
           CODE_87A4DA:
                        LDA.L $7E6385                        ;87A4DA|AF85637E|7E6385;
@@ -3945,7 +4076,7 @@
                        STA.W Game_State                     ;87A69D|8DA002  |8702A0;
                        STZ.W Game_State_State               ;87A6A0|9CA202  |8702A2;
                        LDA.W #$0001                         ;87A6A3|A90100  |      ;
-                       STA.W $0380                          ;87A6A6|8D8003  |870380;
+                       STA.W TimerEnabled                   ;87A6A6|8D8003  |870380;
                        STZ.W $0382                          ;87A6A9|9C8203  |870382;
                        STZ.W $038A                          ;87A6AC|9C8A03  |87038A;
                        STZ.W $0386                          ;87A6AF|9C8603  |870386;
@@ -4045,7 +4176,7 @@
                        LDA.L DATA8_828000,X                 ;87A828|BF008082|828000;
                        AND.W #$00FF                         ;87A82C|29FF00  |      ;
                        STA.W $02CA                          ;87A82F|8DCA02  |8702CA;
-                       LDA.L $7E38FE                        ;87A832|AFFE387E|7E38FE;
+                       LDA.L GameMode                       ;87A832|AFFE387E|7E38FE;
                        CMP.W #$0001                         ;87A836|C90100  |      ;
                        BNE +                                ;87A839|D00A    |87A845;
                        LDA.L DATA8_828003,X                 ;87A83B|BF038082|828003;
@@ -4871,8 +5002,8 @@
                        RTS                                  ;87AFF3|60      |      ;
          PTR16_87AFF4:
                        dw CODE_87AFFE                       ;87AFF4|        |87AFFE;
-                       dw UNREACH_87B014                    ;87AFF6|        |87B014;
-                       dw UNREACH_87B019                    ;87AFF8|        |87B019;
+                       dw CODE_87B014                       ;87AFF6|        |87B014;
+                       dw CODE_87B019                       ;87AFF8|        |87B019;
                        dw CODE_87B01E                       ;87AFFA|        |87B01E;
                        dw CODE_87B034                       ;87AFFC|        |87B034;
  
@@ -4885,11 +5016,15 @@
                        STZ.W $0300                          ;87B010|9C0003  |870300;
                        RTS                                  ;87B013|60      |      ;
  
-       UNREACH_87B014:
-                       db $22,$F3,$88,$8A,$60               ;87B014|        |8A88F3;
+          CODE_87B014:
+                       JSL.L CODE_FL_8A88F3                 ;87B014|22F3888A|8A88F3;
+                       RTS                                  ;87B018|60      |      ;
  
-       UNREACH_87B019:
-                       db $22,$F3,$88,$8A,$60               ;87B019|        |8A88F3;
+ 
+          CODE_87B019:
+                       JSL.L CODE_FL_8A88F3                 ;87B019|22F3888A|8A88F3;
+                       RTS                                  ;87B01D|60      |      ;
+ 
  
           CODE_87B01E:
                        JSL.L CODE_FL_8A88F3                 ;87B01E|22F3888A|8A88F3;
@@ -4950,7 +5085,7 @@
  
                      + JSL.L CODE_FL_85A590                 ;87B0B5|2290A585|85A590;
                        JSL.L CODE_FL_85A009                 ;87B0B9|2209A085|85A009;
-                       LDA.L $7E38FE                        ;87B0BD|AFFE387E|7E38FE;
+                       LDA.L GameMode                       ;87B0BD|AFFE387E|7E38FE;
                        BNE +                                ;87B0C1|D004    |87B0C7;
                        JSL.L CODE_FL_859F99                 ;87B0C3|22999F85|859F99;
  
@@ -4974,7 +5109,7 @@
                        JSL.L StartDecompression             ;87B106|222DBB80|80BB2D;
                        dl DATA8_98CE22                      ;87B10A|        |98CE22;
                        dl $7F2D00                           ;87B10D|        |7F2D00;
-                       LDA.L $7E38FE                        ;87B110|AFFE387E|7E38FE;
+                       LDA.L GameMode                       ;87B110|AFFE387E|7E38FE;
                        BEQ +                                ;87B114|F044    |87B15A;
                        LDA.W #$7E1F                         ;87B116|A91F7E  |      ;
                        STA.L $7E876E                        ;87B119|8F6E877E|7E876E;
@@ -5005,7 +5140,7 @@
  
                      + JSL.L CODE_FL_87C456                 ;87B15A|2256C487|87C456;
                        JSL.L CODE_FL_87C4A7                 ;87B15E|22A7C487|87C4A7;
-                       LDA.L $7E38FE                        ;87B162|AFFE387E|7E38FE;
+                       LDA.L GameMode                       ;87B162|AFFE387E|7E38FE;
                        BEQ +                                ;87B166|F00E    |87B176;
                        JSL.L CODE_FL_85B366                 ;87B168|2266B385|85B366;
                        JSL.L CODE_FL_85B1E7                 ;87B16C|22E7B185|85B1E7;
@@ -5087,29 +5222,50 @@
        CODE_FN_87B226:
                        LDA.L Match_Points_Selection         ;87B226|AF6C947E|7E946C;
                        CMP.W #$0001                         ;87B22A|C90100  |      ;
-                       BEQ UNREACH_87B232                   ;87B22D|F003    |87B232;
+                       BEQ +                                ;87B22D|F003    |87B232;
                        JMP.W CODE_JP_87B2C5                 ;87B22F|4CC5B2  |87B2C5;
  
-       UNREACH_87B232:
-                       db $A2,$DA,$05,$A9,$2B,$0C,$9F,$00   ;87B232|        |      ;
-                       db $5D,$7F,$9F,$C0,$5D,$7F,$A9,$00   ;87B23A|        |009F7F;
-                       db $00,$9F,$02,$5D,$7F,$9F,$04,$5D   ;87B242|        |      ;
-                       db $7F,$9F,$06,$5D,$7F,$9F,$08,$5D   ;87B24A|        |5D069F;
-                       db $7F,$9F,$C2,$5D,$7F,$9F,$C4,$5D   ;87B252|        |5DC29F;
-                       db $7F,$9F,$C6,$5D,$7F,$9F,$C8,$5D   ;87B25A|        |5DC69F;
-                       db $7F,$A9,$2B,$50,$9F,$0A,$5D,$7F   ;87B262|        |502BA9;
-                       db $9F,$CA,$5D,$7F,$A2,$1A,$06,$A9   ;87B26A|        |7F5DCA;
-                       db $42,$4C,$9F,$00,$5D,$7F,$A9,$41   ;87B272|        |      ;
-                       db $4C,$9F,$02,$5D,$7F,$A9,$40,$4C   ;87B27A|        |87029F;
-                       db $9F,$04,$5D,$7F,$A9,$40,$10,$9F   ;87B282|        |7F5D04;
-                       db $06,$5D,$7F,$A9,$41,$10,$9F,$08   ;87B28A|        |00005D;
-                       db $5D,$7F,$A9,$42,$10,$9F,$0A,$5D   ;87B292|        |00A97F;
-                       db $7F,$A9,$45,$4C,$9F,$40,$5D,$7F   ;87B29A|        |4C45A9;
-                       db $A9,$44,$4C,$9F,$42,$5D,$7F,$A9   ;87B2A2|        |      ;
-                       db $43,$4C,$9F,$44,$5D,$7F,$A9,$43   ;87B2AA|        |00004C;
-                       db $10,$9F,$46,$5D,$7F,$A9,$44,$10   ;87B2B2|        |87B253;
-                       db $9F,$48,$5D,$7F,$A9,$45,$10,$9F   ;87B2BA|        |7F5D48;
-                       db $4A,$5D,$7F                       ;87B2C2|        |      ;
+                     + LDX.W #$05DA                         ;87B232|A2DA05  |      ;
+                       LDA.W #$0C2B                         ;87B235|A92B0C  |      ;
+                       STA.L $7F5D00,X                      ;87B238|9F005D7F|7F5D00;
+                       STA.L $7F5DC0,X                      ;87B23C|9FC05D7F|7F5DC0;
+                       LDA.W #$0000                         ;87B240|A90000  |      ;
+                       STA.L $7F5D02,X                      ;87B243|9F025D7F|7F5D02;
+                       STA.L $7F5D04,X                      ;87B247|9F045D7F|7F5D04;
+                       STA.L $7F5D06,X                      ;87B24B|9F065D7F|7F5D06;
+                       STA.L $7F5D08,X                      ;87B24F|9F085D7F|7F5D08;
+                       STA.L $7F5DC2,X                      ;87B253|9FC25D7F|7F5DC2;
+                       STA.L $7F5DC4,X                      ;87B257|9FC45D7F|7F5DC4;
+                       STA.L $7F5DC6,X                      ;87B25B|9FC65D7F|7F5DC6;
+                       STA.L $7F5DC8,X                      ;87B25F|9FC85D7F|7F5DC8;
+                       LDA.W #$502B                         ;87B263|A92B50  |      ;
+                       STA.L $7F5D0A,X                      ;87B266|9F0A5D7F|7F5D0A;
+                       STA.L $7F5DCA,X                      ;87B26A|9FCA5D7F|7F5DCA;
+                       LDX.W #$061A                         ;87B26E|A21A06  |      ;
+                       LDA.W #$4C42                         ;87B271|A9424C  |      ;
+                       STA.L $7F5D00,X                      ;87B274|9F005D7F|7F5D00;
+                       LDA.W #$4C41                         ;87B278|A9414C  |      ;
+                       STA.L $7F5D02,X                      ;87B27B|9F025D7F|7F5D02;
+                       LDA.W #$4C40                         ;87B27F|A9404C  |      ;
+                       STA.L $7F5D04,X                      ;87B282|9F045D7F|7F5D04;
+                       LDA.W #$1040                         ;87B286|A94010  |      ;
+                       STA.L $7F5D06,X                      ;87B289|9F065D7F|7F5D06;
+                       LDA.W #$1041                         ;87B28D|A94110  |      ;
+                       STA.L $7F5D08,X                      ;87B290|9F085D7F|7F5D08;
+                       LDA.W #$1042                         ;87B294|A94210  |      ;
+                       STA.L $7F5D0A,X                      ;87B297|9F0A5D7F|7F5D0A;
+                       LDA.W #$4C45                         ;87B29B|A9454C  |      ;
+                       STA.L $7F5D40,X                      ;87B29E|9F405D7F|7F5D40;
+                       LDA.W #$4C44                         ;87B2A2|A9444C  |      ;
+                       STA.L $7F5D42,X                      ;87B2A5|9F425D7F|7F5D42;
+                       LDA.W #$4C43                         ;87B2A9|A9434C  |      ;
+                       STA.L $7F5D44,X                      ;87B2AC|9F445D7F|7F5D44;
+                       LDA.W #$1043                         ;87B2B0|A94310  |      ;
+                       STA.L $7F5D46,X                      ;87B2B3|9F465D7F|7F5D46;
+                       LDA.W #$1044                         ;87B2B7|A94410  |      ;
+                       STA.L $7F5D48,X                      ;87B2BA|9F485D7F|7F5D48;
+                       LDA.W #$1045                         ;87B2BE|A94510  |      ;
+                       STA.L $7F5D4A,X                      ;87B2C1|9F4A5D7F|7F5D4A;
  
        CODE_JP_87B2C5:
                        RTS                                  ;87B2C5|60      |      ;
@@ -5125,7 +5281,7 @@
                        STA.W $036E                          ;87B2D5|8D6E03  |87036E;
                        LDA.W $02CA                          ;87B2D8|ADCA02  |8702CA;
                        CMP.W $02CC                          ;87B2DB|CDCC02  |8702CC;
-                       BNE UNREACH_87B33F                   ;87B2DE|D05F    |87B33F;
+                       BNE +                                ;87B2DE|D05F    |87B33F;
                        LDA.W $02CA                          ;87B2E0|ADCA02  |8702CA;
                        INC A                                ;87B2E3|1A      |      ;
                        STA.W $0322                          ;87B2E4|8D2203  |870322;
@@ -5164,32 +5320,67 @@
                        LDY.W #$B335                         ;87B32B|A035B3  |      ;
                        JSL.L DMA_QueueVRAMCommand           ;87B32E|22CAA080|80A0CA;
                        PLB                                  ;87B332|AB      |      ;
-                       BRA +                                ;87B333|8008    |87B33D;
+                       BRA ++                               ;87B333|8008    |87B33D;
                        db $00,$20,$7E,$00,$08,$80,$00,$70   ;87B335|        |      ;
  
-                     + BRA +                                ;87B33D|8075    |87B3B4;
+                    ++ BRA ++                               ;87B33D|8075    |87B3B4;
  
-       UNREACH_87B33F:
-                       db $AD,$CA,$02,$1A,$8D,$22,$03,$22   ;87B33F|        |0002CA;
-                       db $CD,$81,$84,$29,$0F,$00,$C9,$0E   ;87B347|        |008481;
-                       db $00,$B0,$F4,$85,$00,$0A,$0A,$18   ;87B34F|        |      ;
-                       db $65,$00,$18,$65,$00,$8D,$F6,$03   ;87B357|        |000000;
-                       db $A9,$2F,$D5,$85,$24,$A9,$E2,$00   ;87B35F|        |      ;
-                       db $22,$B3,$D4,$86,$22,$5C,$BC,$86   ;87B367|        |86D4B3;
-                       db $AD,$CC,$02,$1A,$8D,$22,$03,$22   ;87B36F|        |0002CC;
-                       db $CD,$81,$84,$29,$0F,$00,$C9,$0E   ;87B377|        |008481;
-                       db $00,$B0,$F4,$85,$00,$0A,$0A,$18   ;87B37F|        |      ;
-                       db $65,$00,$18,$65,$00,$8D,$F6,$03   ;87B387|        |000000;
-                       db $A9,$2F,$D5,$85,$24,$A9,$E2,$01   ;87B38F|        |      ;
-                       db $22,$B3,$D4,$86,$22,$9A,$C0,$86   ;87B397|        |86D4B3;
-                       db $8B,$4B,$AB,$A0,$AC,$B3,$22,$CA   ;87B39F|        |      ;
-                       db $A0,$80,$AB,$80,$08,$00,$20,$7E   ;87B3A7|        |      ;
-                       db $00,$08,$80,$00,$70               ;87B3AF|        |      ;
+                     + LDA.W $02CA                          ;87B33F|ADCA02  |8702CA;
+                       INC A                                ;87B342|1A      |      ;
+                       STA.W $0322                          ;87B343|8D2203  |870322;
  
-                     + LDA.W $02A8                          ;87B3B4|ADA802  |8702A8;
+                     - JSL.L CODE_FL_8481CD                 ;87B346|22CD8184|8481CD;
+                       AND.W #$000F                         ;87B34A|290F00  |      ;
+                       CMP.W #$000E                         ;87B34D|C90E00  |      ;
+                       BCS -                                ;87B350|B0F4    |87B346;
+                       STA.B $00                            ;87B352|8500    |000000;
+                       ASL A                                ;87B354|0A      |      ;
+                       ASL A                                ;87B355|0A      |      ;
+                       CLC                                  ;87B356|18      |      ;
+                       ADC.B $00                            ;87B357|6500    |000000;
+                       CLC                                  ;87B359|18      |      ;
+                       ADC.B $00                            ;87B35A|6500    |000000;
+                       STA.W $03F6                          ;87B35C|8DF603  |8703F6;
+                       LDA.W #$D52F                         ;87B35F|A92FD5  |      ;
+                       STA.B $24                            ;87B362|8524    |000024;
+                       LDA.W #$00E2                         ;87B364|A9E200  |      ;
+                       JSL.L CODE_FL_86D4B3                 ;87B367|22B3D486|86D4B3;
+                       JSL.L CODE_FL_86BC5C                 ;87B36B|225CBC86|86BC5C;
+                       LDA.W $02CC                          ;87B36F|ADCC02  |8702CC;
+                       INC A                                ;87B372|1A      |      ;
+                       STA.W $0322                          ;87B373|8D2203  |870322;
+ 
+                     - JSL.L CODE_FL_8481CD                 ;87B376|22CD8184|8481CD;
+                       AND.W #$000F                         ;87B37A|290F00  |      ;
+                       CMP.W #$000E                         ;87B37D|C90E00  |      ;
+                       BCS -                                ;87B380|B0F4    |87B376;
+                       STA.B $00                            ;87B382|8500    |000000;
+                       ASL A                                ;87B384|0A      |      ;
+                       ASL A                                ;87B385|0A      |      ;
+                       CLC                                  ;87B386|18      |      ;
+                       ADC.B $00                            ;87B387|6500    |000000;
+                       CLC                                  ;87B389|18      |      ;
+                       ADC.B $00                            ;87B38A|6500    |000000;
+                       STA.W $03F6                          ;87B38C|8DF603  |8703F6;
+                       LDA.W #$D52F                         ;87B38F|A92FD5  |      ;
+                       STA.B $24                            ;87B392|8524    |000024;
+                       LDA.W #$01E2                         ;87B394|A9E201  |      ;
+                       JSL.L CODE_FL_86D4B3                 ;87B397|22B3D486|86D4B3;
+                       JSL.L CODE_FL_86C09A                 ;87B39B|229AC086|86C09A;
+                       PHB                                  ;87B39F|8B      |      ;
+                       PHK                                  ;87B3A0|4B      |      ;
+                       PLB                                  ;87B3A1|AB      |      ;
+                       LDY.W #$B3AC                         ;87B3A2|A0ACB3  |      ;
+                       JSL.L DMA_QueueVRAMCommand           ;87B3A5|22CAA080|80A0CA;
+                       PLB                                  ;87B3A9|AB      |      ;
+                       BRA ++                               ;87B3AA|8008    |87B3B4;
+ 
+                       db $00,$20,$7E,$00,$08,$80,$00,$70   ;87B3AC|        |      ;
+ 
+                    ++ LDA.W $02A8                          ;87B3B4|ADA802  |8702A8;
                        CMP.W #$0001                         ;87B3B7|C90100  |      ;
                        BEQ CODE_JP_87B3C8                   ;87B3BA|F00C    |87B3C8;
-                       LDA.L $7E38FE                        ;87B3BC|AFFE387E|7E38FE;
+                       LDA.L GameMode                       ;87B3BC|AFFE387E|7E38FE;
                        BEQ CODE_JP_87B3C8                   ;87B3C0|F006    |87B3C8;
                        LDA.W #$000A                         ;87B3C2|A90A00  |      ;
                        STA.W Game_State_State               ;87B3C5|8DA202  |8702A2;
@@ -5409,7 +5600,7 @@
                        STA.W Game_State                     ;87B5EB|8DA002  |8702A0;
                        STZ.W Game_State_State               ;87B5EE|9CA202  |8702A2;
                        LDA.W #$0001                         ;87B5F1|A90100  |      ;
-                       STA.W $0380                          ;87B5F4|8D8003  |870380;
+                       STA.W TimerEnabled                   ;87B5F4|8D8003  |870380;
                        STZ.B $A7                            ;87B5F7|64A7    |0000A7;
                        STZ.B $AB                            ;87B5F9|64AB    |0000AB;
                        STZ.B $AD                            ;87B5FB|64AD    |0000AD;
@@ -5435,7 +5626,7 @@
                        JSL.L DMA_QueueCGRAMCommand          ;87B62B|227FA080|80A07F;
                        PLB                                  ;87B62F|AB      |      ;
                        BRA +                                ;87B630|8006    |87B638;
-                       db $F6,$86,$7E,$00,$02,$00           ;87B632|        |000086;
+                       db $F6,$86,$7E,$00,$02,$00           ;87B632|        |      ;
  
                      + LDA.W $0366                          ;87B638|AD6603  |870366;
                        BNE +                                ;87B63B|D067    |87B6A4;
@@ -5452,7 +5643,7 @@
                        LDA.W #$0020                         ;87B65D|A92000  |      ;
                        STA.L $7E8EC6                        ;87B660|8FC68E7E|7E8EC6;
                        LDA.L TimeSet_Selection              ;87B664|AF62947E|7E9462;
-                       BNE UNREACH_87B686                   ;87B668|D01C    |87B686;
+                       BNE ++                               ;87B668|D01C    |87B686;
                        LDX.W #$0028                         ;87B66A|A22800  |      ;
                        LDY.W #$0060                         ;87B66D|A06000  |      ;
                        LDA.W #$D0B0                         ;87B670|A9B0D0  |      ;
@@ -5461,21 +5652,24 @@
                        LDY.W #$0060                         ;87B67A|A06000  |      ;
                        LDA.W #$D0B6                         ;87B67D|A9B6D0  |      ;
                        JSL.L CODE_FL_80C66B                 ;87B680|226BC680|80C66B;
-                       BRA ++                               ;87B684|801A    |87B6A0;
+                       BRA +++                              ;87B684|801A    |87B6A0;
  
-       UNREACH_87B686:
-                       db $A2,$28,$00,$A0,$60,$00,$A9,$C2   ;87B686|        |      ;
-                       db $D0,$22,$6B,$C6,$80,$A2,$B8,$00   ;87B68E|        |87B6B2;
-                       db $A0,$60,$00,$A9,$C8,$D0,$22,$6B   ;87B696|        |      ;
-                       db $C6,$80                           ;87B69E|        |000080;
+                    ++ LDX.W #$0028                         ;87B686|A22800  |      ;
+                       LDY.W #$0060                         ;87B689|A06000  |      ;
+                       LDA.W #$D0C2                         ;87B68C|A9C2D0  |      ;
+                       JSL.L CODE_FL_80C66B                 ;87B68F|226BC680|80C66B;
+                       LDX.W #$00B8                         ;87B693|A2B800  |      ;
+                       LDY.W #$0060                         ;87B696|A06000  |      ;
+                       LDA.W #$D0C8                         ;87B699|A9C8D0  |      ;
+                       JSL.L CODE_FL_80C66B                 ;87B69C|226BC680|80C66B;
  
-                    ++ JSL.L CODE_FL_80C61F                 ;87B6A0|221FC680|80C61F;
+                   +++ JSL.L CODE_FL_80C61F                 ;87B6A0|221FC680|80C61F;
  
                      + RTS                                  ;87B6A4|60      |      ;
  
           CODE_87B6A5:
                        REP #$30                             ;87B6A5|C230    |      ;
-                       LDA.W $038E                          ;87B6A7|AD8E03  |87038E;
+                       LDA.W TimeTrial_Minutes              ;87B6A7|AD8E03  |87038E;
                        BEQ +                                ;87B6AA|F049    |87B6F5;
                        LDA.W #$0000                         ;87B6AC|A90000  |      ;
                        STA.L $7E655F                        ;87B6AF|8F5F657E|7E655F;
@@ -5583,7 +5777,7 @@
                        STA.W $02E6                          ;87B7DA|8DE602  |8202E6;
                        LDY.W Difficulty_1P                  ;87B7DD|ACAC02  |8202AC;
                        DEY                                  ;87B7E0|88      |      ;
-                       LDA.L $7E38FE                        ;87B7E1|AFFE387E|7E38FE;
+                       LDA.L GameMode                       ;87B7E1|AFFE387E|7E38FE;
                        BEQ +                                ;87B7E5|F005    |87B7EC;
                        LDA.W UNREACH_8283F1,Y               ;87B7E7|B9F183  |8283F1;
                        BRA ++                               ;87B7EA|8003    |87B7EF;
@@ -5596,7 +5790,7 @@
                        STA.W $02E8                          ;87B7F8|8DE802  |8202E8;
                        LDY.W Difficulty_2P                  ;87B7FB|ACAE02  |8202AE;
                        DEY                                  ;87B7FE|88      |      ;
-                       LDA.L $7E38FE                        ;87B7FF|AFFE387E|7E38FE;
+                       LDA.L GameMode                       ;87B7FF|AFFE387E|7E38FE;
                        BEQ +                                ;87B803|F005    |87B80A;
                        LDA.W UNREACH_8283F1,Y               ;87B805|B9F183  |8283F1;
                        BRA ++                               ;87B808|8003    |87B80D;
@@ -5608,7 +5802,7 @@
                        REP #$20                             ;87B813|C220    |      ;
                        PLB                                  ;87B815|AB      |      ;
                        PLB                                  ;87B816|AB      |      ;
-                       LDA.L $7E38FE                        ;87B817|AFFE387E|7E38FE;
+                       LDA.L GameMode                       ;87B817|AFFE387E|7E38FE;
                        BEQ +                                ;87B81B|F00C    |87B829;
                        STZ.W $02E2                          ;87B81D|9CE202  |8702E2;
                        STZ.W $02E4                          ;87B820|9CE402  |8702E4;
@@ -5619,7 +5813,7 @@
          PTR16_87B82A:
                        dw CODE_87B830                       ;87B82A|        |87B830;
                        dw CODE_87B847                       ;87B82C|        |87B847;
-                       dw UNREACH_87B84C                    ;87B82E|        |87B84C;
+                       dw CODE_87B84C                       ;87B82E|        |87B84C;
  
           CODE_87B830:
                        JSL.L CODE_FL_8A88F3                 ;87B830|22F3888A|8A88F3;
@@ -5634,8 +5828,10 @@
                        JSL.L CODE_FL_8A88F3                 ;87B847|22F3888A|8A88F3;
                        RTS                                  ;87B84B|60      |      ;
  
-       UNREACH_87B84C:
-                       db $22,$F3,$88,$8A,$60               ;87B84C|        |8A88F3;
+          CODE_87B84C:
+                       JSL.L CODE_FL_8A88F3                 ;87B84C|22F3888A|8A88F3;
+                       RTS                                  ;87B850|60      |      ;
+ 
  
        CODE_FN_87B851:
                        ASL A                                ;87B851|0A      |      ;
@@ -5922,7 +6118,7 @@
           CODE_87BB3B:
                        LDA.W #$0001                         ;87BB3B|A90100  |      ;
                        STA.W $04E4                          ;87BB3E|8DE404  |8704E4;
-                       LDA.L $7E38FE                        ;87BB41|AFFE387E|7E38FE;
+                       LDA.L GameMode                       ;87BB41|AFFE387E|7E38FE;
                        ASL A                                ;87BB45|0A      |      ;
                        TAX                                  ;87BB46|AA      |      ;
                        JSR.W (PTR16_87BB4B,X)               ;87BB47|FC4BBB  |87BB4B;
@@ -5953,7 +6149,7 @@
  
           CODE_87BB70:
                        LDY.W #$0001                         ;87BB70|A00100  |      ;
-                       JSL.L CODE_FL_80AF18                 ;87BB73|2218AF80|80AF18;
+                       JSL.L DoFadeOut                      ;87BB73|2218AF80|80AF18;
                        BCC +                                ;87BB77|900A    |87BB83;
                        JSL.L CODE_FL_80A145                 ;87BB79|2245A180|80A145;
                        REP #$20                             ;87BB7D|C220    |      ;
@@ -6058,7 +6254,7 @@
  
           CODE_87BC29:
                        LDY.W #$0001                         ;87BC29|A00100  |      ;
-                       JSL.L CODE_FL_80AF18                 ;87BC2C|2218AF80|80AF18;
+                       JSL.L DoFadeOut                      ;87BC2C|2218AF80|80AF18;
                        BCC +                                ;87BC30|900E    |87BC40;
                        JSL.L CODE_FL_80A145                 ;87BC32|2245A180|80A145;
                        REP #$20                             ;87BC36|C220    |      ;
@@ -6072,8 +6268,8 @@
          PTR16_87BC43:
                        dw CODE_87BC4B                       ;87BC43|        |87BC4B;
                        dw CODE_87BC63                       ;87BC45|        |87BC63;
-                       dw UNREACH_87BC74                    ;87BC47|        |87BC74;
-                       dw UNREACH_87BC7E                    ;87BC49|        |87BC7E;
+                       dw CODE_87BC74                       ;87BC47|        |87BC74;
+                       dw CODE_87BC7E                       ;87BC49|        |87BC7E;
  
           CODE_87BC4B:
                        LDA.W #$0002                         ;87BC4B|A90200  |      ;
@@ -6093,17 +6289,24 @@
                        STA.L $7E8F50                        ;87BC6F|8F508F7E|7E8F50;
                        RTS                                  ;87BC73|60      |      ;
  
-       UNREACH_87BC74:
-                       db $A9,$03,$00,$8D,$A0,$02,$9C,$A2   ;87BC74|        |      ;
-                       db $02,$60                           ;87BC7C|        |      ;
+          CODE_87BC74:
+                       LDA.W #$0003                         ;87BC74|A90300  |      ;
+                       STA.W Game_State                     ;87BC77|8DA002  |8702A0;
+                       STZ.W Game_State_State               ;87BC7A|9CA202  |8702A2;
+                       RTS                                  ;87BC7D|60      |      ;
  
-       UNREACH_87BC7E:
-                       db $A9,$00,$00,$8D,$A0,$02,$9C,$A2   ;87BC7E|        |      ;
-                       db $02,$A9,$00,$00,$8F,$50,$8F,$7E   ;87BC86|        |      ;
-                       db $60                               ;87BC8E|        |      ;
+ 
+          CODE_87BC7E:
+                       LDA.W #$0000                         ;87BC7E|A90000  |      ;
+                       STA.W Game_State                     ;87BC81|8DA002  |8702A0;
+                       STZ.W Game_State_State               ;87BC84|9CA202  |8702A2;
+                       LDA.W #$0000                         ;87BC87|A90000  |      ;
+                       STA.L $7E8F50                        ;87BC8A|8F508F7E|7E8F50;
+                       RTS                                  ;87BC8E|60      |      ;
+ 
  
           CODE_87BC8F:
-                       LDA.L $7E38FE                        ;87BC8F|AFFE387E|7E38FE;
+                       LDA.L GameMode                       ;87BC8F|AFFE387E|7E38FE;
                        ASL A                                ;87BC93|0A      |      ;
                        TAX                                  ;87BC94|AA      |      ;
                        JSR.W (PTR16_87BCBA,X)               ;87BC95|FCBABC  |87BCBA;
@@ -6123,7 +6326,7 @@
                      + RTS                                  ;87BCB9|60      |      ;
          PTR16_87BCBA:
                        dw CODE_87BCBE                       ;87BCBA|        |87BCBE;
-                       dw UNREACH_87BD01                    ;87BCBC|        |87BD01;
+                       dw CODE_87BD01                       ;87BCBC|        |87BD01;
  
           CODE_87BCBE:
                        LDA.W Game_State_State               ;87BCBE|ADA202  |8702A2;
@@ -6148,7 +6351,7 @@
                        dw CODE_87F0CD                       ;87BCE1|        |87F0CD;
                        dw CODE_87F271                       ;87BCE3|        |87F271;
                        dw CODE_87BD3D                       ;87BCE5|        |87BD3D;
-                       dw UNREACH_87F3C2                    ;87BCE7|        |87F3C2;
+                       dw CODE_87F3C2                       ;87BCE7|        |87F3C2;
                        dw CODE_87F5CA                       ;87BCE9|        |87F5CA;
                        dw CODE_87BD38                       ;87BCEB|        |87BD38;
                        dw CODE_87F832                       ;87BCED|        |87F832;
@@ -6162,14 +6365,37 @@
                        dw CODE_87FC1D                       ;87BCFD|        |87FC1D;
                        dw CODE_87FCA7                       ;87BCFF|        |87FCA7;
  
-       UNREACH_87BD01:
-                       db $AD,$A2,$02,$0A,$AA,$FC,$0A,$BD   ;87BD01|        |0002A2;
-                       db $60,$0F,$E6,$11,$E8,$CB,$E8,$D5   ;87BD09|        |      ;
-                       db $E8,$70,$E8,$97,$E8,$36,$E9,$15   ;87BD11|        |      ;
-                       db $E9,$96,$E9,$EB,$EB,$29,$EF,$35   ;87BD19|        |      ;
-                       db $EF,$73,$EF,$CD,$F0,$71,$F2,$3D   ;87BD21|        |CDEF73;
-                       db $BD,$C2,$F3,$A4,$F4,$B7,$F4,$34   ;87BD29|        |00F3C2;
-                       db $F5,$56,$F5,$90,$F5,$A7,$FC       ;87BD31|        |000056;
+          CODE_87BD01:
+                       LDA.W Game_State_State               ;87BD01|ADA202  |0002A2;
+                       ASL A                                ;87BD04|0A      |      ;
+                       TAX                                  ;87BD05|AA      |      ;
+                       JSR.W (PTR16_87BD0A,X)               ;87BD06|FC0ABD  |87BD0A;
+                       RTS                                  ;87BD09|60      |      ;
+ 
+         PTR16_87BD0A:
+                       dw CODE_87E60F                       ;87BD0A|        |87E60F;
+                       dw CODE_87E811                       ;87BD0C|        |87E811;
+                       dw CODE_87E8CB                       ;87BD0E|        |87E8CB;
+                       dw CODE_87E8D5                       ;87BD10|        |87E8D5;
+                       dw CODE_87E870                       ;87BD12|        |87E870;
+                       dw CODE_87E897                       ;87BD14|        |87E897;
+                       dw CODE_87E936                       ;87BD16|        |87E936;
+                       dw CODE_87E915                       ;87BD18|        |87E915;
+                       dw CODE_87E996                       ;87BD1A|        |87E996;
+                       dw CODE_87EBEB                       ;87BD1C|        |87EBEB;
+                       dw CODE_87EF29                       ;87BD1E|        |87EF29;
+                       dw CODE_87EF35                       ;87BD20|        |87EF35;
+                       dw CODE_87EF73                       ;87BD22|        |87EF73;
+                       dw CODE_87F0CD                       ;87BD24|        |87F0CD;
+                       dw CODE_87F271                       ;87BD26|        |87F271;
+                       dw CODE_87BD3D                       ;87BD28|        |87BD3D;
+                       dw CODE_87F3C2                       ;87BD2A|        |87F3C2;
+                       dw CODE_87F4A4                       ;87BD2C|        |87F4A4;
+                       dw CODE_87F4B7                       ;87BD2E|        |87F4B7;
+                       dw CODE_87F534                       ;87BD30|        |87F534;
+                       dw CODE_87F556                       ;87BD32|        |87F556;
+                       dw CODE_87F590                       ;87BD34|        |87F590;
+                       dw CODE_87FCA7                       ;87BD36|        |87FCA7;
  
           CODE_87BD38:
                        JSL.L Common_FadeIn                  ;87BD38|227DD686|86D67D;
@@ -6177,7 +6403,7 @@
  
           CODE_87BD3D:
                        LDY.W #$0001                         ;87BD3D|A00100  |      ;
-                       JSL.L CODE_FL_80AF18                 ;87BD40|2218AF80|80AF18;
+                       JSL.L DoFadeOut                      ;87BD40|2218AF80|80AF18;
                        BCC +                                ;87BD44|900E    |87BD54;
                        JSL.L CODE_FL_80A145                 ;87BD46|2245A180|80A145;
                        REP #$20                             ;87BD4A|C220    |      ;
@@ -6192,7 +6418,7 @@
                        dw CODE_87BD5F                       ;87BD57|        |87BD5F;
                        dw CODE_87BD69                       ;87BD59|        |87BD69;
                        dw CODE_87BD70                       ;87BD5B|        |87BD70;
-                       dw UNREACH_87BD7E                    ;87BD5D|        |87BD7E;
+                       dw CODE_87BD7E                       ;87BD5D|        |87BD7E;
  
           CODE_87BD5F:
                        LDA.W #$0003                         ;87BD5F|A90300  |      ;
@@ -6212,10 +6438,14 @@
                        JSL.L CODE_FL_8A89E1                 ;87BD79|22E1898A|8A89E1;
                        RTS                                  ;87BD7D|60      |      ;
  
-       UNREACH_87BD7E:
-                       db $A9,$00,$00,$8D,$A0,$02,$9C,$A2   ;87BD7E|        |      ;
-                       db $02,$A9,$01,$00,$8F,$50,$8F,$7E   ;87BD86|        |      ;
-                       db $60                               ;87BD8E|        |      ;
+          CODE_87BD7E:
+                       LDA.W #$0000                         ;87BD7E|A90000  |      ;
+                       STA.W Game_State                     ;87BD81|8DA002  |8702A0;
+                       STZ.W Game_State_State               ;87BD84|9CA202  |8702A2;
+                       LDA.W #$0001                         ;87BD87|A90100  |      ;
+                       STA.L $7E8F50                        ;87BD8A|8F508F7E|7E8F50;
+                       RTS                                  ;87BD8E|60      |      ;
+ 
  
           CODE_87BD8F:
                        PHB                                  ;87BD8F|8B      |      ;
@@ -6231,7 +6461,8 @@
                        JSL.L CODE_FL_85B629                 ;87BDA8|2229B685|85B629;
                        LDA.L $7E9349                        ;87BDAC|AF49937E|7E9349;
                        BEQ +                                ;87BDB0|F003    |87BDB5;
-                       db $4C,$1F,$BE                       ;87BDB2|        |87BE1F;
+                       JMP.W CODE_JP_87BE1F                 ;87BDB2|4C1FBE  |87BE1F;
+ 
  
                      + JSL.L CODE_FL_8A8000                 ;87BDB5|2200808A|8A8000;
                        LDA.L $7E3906                        ;87BDB9|AF06397E|7E3906;
@@ -6254,7 +6485,7 @@
                        JSL.L CODE_FL_85BAA7                 ;87BDEA|22A7BA85|85BAA7;
  
                      + LDA.L $7E390A                        ;87BDEE|AF0A397E|7E390A;
-                       BEQ +                                ;87BDF2|F02B    |87BE1F;
+                       BEQ CODE_JP_87BE1F                   ;87BDF2|F02B    |87BE1F;
                        LDX.W #$0088                         ;87BDF4|A28800  |      ;
                        LDY.W #$0060                         ;87BDF7|A06000  |      ;
                        LDA.W #$0000                         ;87BDFA|A90000  |      ;
@@ -6271,7 +6502,8 @@
                        JSL.L CODE_FL_85BAFB                 ;87BE17|22FBBA85|85BAFB;
                        STA.L $7E390E                        ;87BE1B|8F0E397E|7E390E;
  
-                     + RTS                                  ;87BE1F|60      |      ;
+       CODE_JP_87BE1F:
+                       RTS                                  ;87BE1F|60      |      ;
  
           CODE_87BE20:
                        LDA.L $7E64A3                        ;87BE20|AFA3647E|7E64A3;
@@ -6306,7 +6538,8 @@
  
                      + LDA.L $7E9349                        ;87BE6D|AF49937E|7E9349;
                        BEQ +                                ;87BE71|F003    |87BE76;
-                       db $4C,$E5,$BE                       ;87BE73|        |87BEE5;
+                       JMP.W CODE_JP_87BEE5                 ;87BE73|4CE5BE  |87BEE5;
+ 
  
                      + LDA.L $7E64A3                        ;87BE76|AFA3647E|7E64A3;
                        BEQ +                                ;87BE7A|F003    |87BE7F;
@@ -6332,15 +6565,25 @@
                        JSL.L CODE_FL_85BAA7                 ;87BEB0|22A7BA85|85BAA7;
  
                      + LDA.L $7E3908                        ;87BEB4|AF08397E|7E3908;
-                       BEQ +                                ;87BEB8|F02B    |87BEE5;
-                       db $A2,$C5,$00,$A0,$C0,$00,$A9,$00   ;87BEBA|        |      ;
-                       db $02,$85,$00,$A9,$E7,$02,$85,$02   ;87BEC2|        |      ;
-                       db $A9,$00,$00,$85,$08,$A9,$00,$81   ;87BECA|        |      ;
-                       db $85,$D6,$A9,$00,$80,$85,$D5,$AF   ;87BED2|        |0000D6;
-                       db $10,$39,$7E,$22,$FB,$BA,$85,$8F   ;87BEDA|        |87BF15;
-                       db $10,$39,$7E                       ;87BEE2|        |87BF1D;
+                       BEQ CODE_JP_87BEE5                   ;87BEB8|F02B    |87BEE5;
+                       LDX.W #$00C5                         ;87BEBA|A2C500  |      ;
+                       LDY.W #$00C0                         ;87BEBD|A0C000  |      ;
+                       LDA.W #$0200                         ;87BEC0|A90002  |      ;
+                       STA.B $00                            ;87BEC3|8500    |000000;
+                       LDA.W #$02E7                         ;87BEC5|A9E702  |      ;
+                       STA.B $02                            ;87BEC8|8502    |000002;
+                       LDA.W #$0000                         ;87BECA|A90000  |      ;
+                       STA.B $08                            ;87BECD|8508    |000008;
+                       LDA.W #$8100                         ;87BECF|A90081  |      ;
+                       STA.B $D6                            ;87BED2|85D6    |0000D6;
+                       LDA.W #$8000                         ;87BED4|A90080  |      ;
+                       STA.B $D5                            ;87BED7|85D5    |0000D5;
+                       LDA.L $7E3910                        ;87BED9|AF10397E|7E3910;
+                       JSL.L CODE_FL_85BAFB                 ;87BEDD|22FBBA85|85BAFB;
+                       STA.L $7E3910                        ;87BEE1|8F10397E|7E3910;
  
-                     + LDA.L $7E649F                        ;87BEE5|AF9F647E|7E649F;
+       CODE_JP_87BEE5:
+                       LDA.L $7E649F                        ;87BEE5|AF9F647E|7E649F;
                        BEQ CODE_JP_87BEF2                   ;87BEE9|F007    |87BEF2;
                        STZ.W $04E2                          ;87BEEB|9CE204  |8704E2;
                        JSL.L CODE_FL_85D724                 ;87BEEE|2224D785|85D724;
@@ -6421,7 +6664,8 @@
  
                      + LDA.L $7E9349                        ;87BFAF|AF49937E|7E9349;
                        BEQ +                                ;87BFB3|F003    |87BFB8;
-                       db $4C,$1E,$C0                       ;87BFB5|        |87C01E;
+                       JMP.W CODE_JP_87C01E                 ;87BFB5|4C1EC0  |87C01E;
+ 
  
                      + LDA.L $7E3906                        ;87BFB8|AF06397E|7E3906;
                        BEQ +                                ;87BFBC|F02F    |87BFED;
@@ -6443,7 +6687,7 @@
                        JSL.L CODE_FL_85BAA7                 ;87BFE9|22A7BA85|85BAA7;
  
                      + LDA.L $7E3908                        ;87BFED|AF08397E|7E3908;
-                       BEQ +                                ;87BFF1|F02B    |87C01E;
+                       BEQ CODE_JP_87C01E                   ;87BFF1|F02B    |87C01E;
                        LDX.W #$00C5                         ;87BFF3|A2C500  |      ;
                        LDY.W #$00C0                         ;87BFF6|A0C000  |      ;
                        LDA.W #$0200                         ;87BFF9|A90002  |      ;
@@ -6460,29 +6704,50 @@
                        JSL.L CODE_FL_85BAFB                 ;87C016|22FBBA85|85BAFB;
                        STA.L $7E3910                        ;87C01A|8F10397E|7E3910;
  
-                     + LDA.L $7E9349                        ;87C01E|AF49937E|7E9349;
+       CODE_JP_87C01E:
+                       LDA.L $7E9349                        ;87C01E|AF49937E|7E9349;
                        BEQ +                                ;87C022|F003    |87C027;
-                       db $4C,$89,$C0                       ;87C024|        |87C089;
+                       JMP.W CODE_JP_87C089                 ;87C024|4C89C0  |87C089;
+ 
  
                      + LDA.L $7E390A                        ;87C027|AF0A397E|7E390A;
                        BEQ +                                ;87C02B|F02B    |87C058;
-                       db $A2,$38,$00,$A0,$60,$00,$A9,$00   ;87C02D|        |      ;
-                       db $00,$85,$00,$A9,$E8,$02,$85,$02   ;87C035|        |      ;
-                       db $A9,$00,$00,$85,$08,$A9,$00,$81   ;87C03D|        |      ;
-                       db $85,$D6,$A9,$00,$80,$85,$D5,$AF   ;87C045|        |0000D6;
-                       db $0E,$39,$7E,$22,$FB,$BA,$85,$8F   ;87C04D|        |007E39;
-                       db $0E,$39,$7E                       ;87C055|        |007E39;
+                       LDX.W #$0038                         ;87C02D|A23800  |      ;
+                       LDY.W #$0060                         ;87C030|A06000  |      ;
+                       LDA.W #$0000                         ;87C033|A90000  |      ;
+                       STA.B $00                            ;87C036|8500    |000000;
+                       LDA.W #$02E8                         ;87C038|A9E802  |      ;
+                       STA.B $02                            ;87C03B|8502    |000002;
+                       LDA.W #$0000                         ;87C03D|A90000  |      ;
+                       STA.B $08                            ;87C040|8508    |000008;
+                       LDA.W #$8100                         ;87C042|A90081  |      ;
+                       STA.B $D6                            ;87C045|85D6    |0000D6;
+                       LDA.W #$8000                         ;87C047|A90080  |      ;
+                       STA.B $D5                            ;87C04A|85D5    |0000D5;
+                       LDA.L $7E390E                        ;87C04C|AF0E397E|7E390E;
+                       JSL.L CODE_FL_85BAFB                 ;87C050|22FBBA85|85BAFB;
+                       STA.L $7E390E                        ;87C054|8F0E397E|7E390E;
  
                      + LDA.L $7E390C                        ;87C058|AF0C397E|7E390C;
-                       BEQ +                                ;87C05C|F02B    |87C089;
-                       db $A2,$C8,$00,$A0,$60,$00,$A9,$00   ;87C05E|        |      ;
-                       db $00,$85,$00,$A9,$E8,$02,$85,$02   ;87C066|        |      ;
-                       db $A9,$00,$00,$85,$08,$A9,$00,$81   ;87C06E|        |      ;
-                       db $85,$D6,$A9,$00,$80,$85,$D5,$AF   ;87C076|        |0000D6;
-                       db $10,$39,$7E,$22,$FB,$BA,$85,$8F   ;87C07E|        |87C0B9;
-                       db $10,$39,$7E                       ;87C086|        |87C0C1;
+                       BEQ CODE_JP_87C089                   ;87C05C|F02B    |87C089;
+                       LDX.W #$00C8                         ;87C05E|A2C800  |      ;
+                       LDY.W #$0060                         ;87C061|A06000  |      ;
+                       LDA.W #$0000                         ;87C064|A90000  |      ;
+                       STA.B $00                            ;87C067|8500    |000000;
+                       LDA.W #$02E8                         ;87C069|A9E802  |      ;
+                       STA.B $02                            ;87C06C|8502    |000002;
+                       LDA.W #$0000                         ;87C06E|A90000  |      ;
+                       STA.B $08                            ;87C071|8508    |000008;
+                       LDA.W #$8100                         ;87C073|A90081  |      ;
+                       STA.B $D6                            ;87C076|85D6    |0000D6;
+                       LDA.W #$8000                         ;87C078|A90080  |      ;
+                       STA.B $D5                            ;87C07B|85D5    |0000D5;
+                       LDA.L $7E3910                        ;87C07D|AF10397E|7E3910;
+                       JSL.L CODE_FL_85BAFB                 ;87C081|22FBBA85|85BAFB;
+                       STA.L $7E3910                        ;87C085|8F10397E|7E3910;
  
-                     + LDA.L $7E649F                        ;87C089|AF9F647E|7E649F;
+       CODE_JP_87C089:
+                       LDA.L $7E649F                        ;87C089|AF9F647E|7E649F;
                        BEQ +                                ;87C08D|F007    |87C096;
                        STZ.W $04E2                          ;87C08F|9CE204  |8704E2;
                        JSL.L CODE_FL_85D724                 ;87C092|2224D785|85D724;
@@ -6559,7 +6824,7 @@
                        LDY.W #$0032                         ;87C13D|A03200  |      ;
                        LDX.W #$0001                         ;87C140|A20100  |      ;
                        JSR.W CODE_FN_87C269                 ;87C143|2069C2  |87C269;
-                       LDA.L $7E38FE                        ;87C146|AFFE387E|7E38FE;
+                       LDA.L GameMode                       ;87C146|AFFE387E|7E38FE;
                        BNE +                                ;87C14A|D01C    |87C168;
                        LDY.W #$00F2                         ;87C14C|A0F200  |      ;
                        JSR.W CODE_FN_87C169                 ;87C14F|2069C1  |87C169;
@@ -6692,7 +6957,10 @@
                        STZ.B $02                            ;87C26E|6402    |000002;
                        TXA                                  ;87C270|8A      |      ;
                        BNE +                                ;87C271|D007    |87C27A;
-                       db $A9,$00,$00,$85,$00,$80,$1B       ;87C273|        |      ;
+                       LDA.W #$0000                         ;87C273|A90000  |      ;
+                       STA.B $00                            ;87C276|8500    |000000;
+                       BRA ++                               ;87C278|801B    |87C295;
+ 
  
                      + DEC A                                ;87C27A|3A      |      ;
                        BNE +                                ;87C27B|D007    |87C284;
@@ -6701,15 +6969,15 @@
                        BRA ++                               ;87C282|8011    |87C295;
  
                      + DEC A                                ;87C284|3A      |      ;
-                       BNE UNREACH_87C293                   ;87C285|D00C    |87C293;
+                       BNE +                                ;87C285|D00C    |87C293;
                        LDA.W #$0000                         ;87C287|A90000  |      ;
                        STA.B $00                            ;87C28A|8500    |000000;
                        LDA.W #$0001                         ;87C28C|A90100  |      ;
                        STA.B $02                            ;87C28F|8502    |000002;
                        BRA ++                               ;87C291|8002    |87C295;
  
-       UNREACH_87C293:
-                       db $80,$FE                           ;87C293|        |87C293;
+                     + BRA $FE                              ;87C293|80FE    |87C293;
+ 
  
                     ++ LDA.W #$000C                         ;87C295|A90C00  |      ;
                        STA.W $03FC                          ;87C298|8DFC03  |8703FC;
@@ -7107,7 +7375,7 @@
  
           CODE_87C5A6:
                        REP #$30                             ;87C5A6|C230    |      ;
-                       LDA.L $7E38FE                        ;87C5A8|AFFE387E|7E38FE;
+                       LDA.L GameMode                       ;87C5A8|AFFE387E|7E38FE;
                        ASL A                                ;87C5AC|0A      |      ;
                        TAX                                  ;87C5AD|AA      |      ;
                        JSR.W (PTR16_87C5B2,X)               ;87C5AE|FCB2C5  |87C5B2;
@@ -7246,7 +7514,7 @@
                        STA.L $7E9052                        ;87C6D8|8F52907E|7E9052;
                        LDA.W #$8000                         ;87C6DC|A90080  |      ;
                        STA.L $7E52D8                        ;87C6DF|8FD8527E|7E52D8;
-                       LDA.L $7E38FE                        ;87C6E3|AFFE387E|7E38FE;
+                       LDA.L GameMode                       ;87C6E3|AFFE387E|7E38FE;
                        CMP.W #$0003                         ;87C6E7|C90300  |      ;
                        BEQ +                                ;87C6EA|F00F    |87C6FB;
                        JSL.L CODE_FL_8297E1                 ;87C6EC|22E19782|8297E1;
@@ -7258,14 +7526,14 @@
                        BNE +                                ;87C6FF|D035    |87C736;
                        PHP                                  ;87C701|08      |      ;
                        REP #$30                             ;87C702|C230    |      ;
-                       LDA.L $7E38FE                        ;87C704|AFFE387E|7E38FE;
+                       LDA.L GameMode                       ;87C704|AFFE387E|7E38FE;
                        ASL A                                ;87C708|0A      |      ;
                        CLC                                  ;87C709|18      |      ;
-                       ADC.L $7E38FE                        ;87C70A|6FFE387E|7E38FE;
+                       ADC.L GameMode                       ;87C70A|6FFE387E|7E38FE;
                        TAX                                  ;87C70E|AA      |      ;
-                       LDA.W DATA8_87C72A,X                 ;87C70F|BD2AC7  |87C72A;
+                       LDA.W PTR24_87C72A,X                 ;87C70F|BD2AC7  |87C72A;
                        STA.B $00                            ;87C712|8500    |000000;
-                       LDA.W DATA8_87C72B,X                 ;87C714|BD2BC7  |87C72B;
+                       LDA.W PTR24_87C72B,X                 ;87C714|BD2BC7  |87C72B;
                        STA.B $01                            ;87C717|8501    |000001;
                        SEP #$20                             ;87C719|E220    |      ;
                        LDA.B #$87                           ;87C71B|A987    |      ;
@@ -7276,15 +7544,13 @@
                        JML.W [$0000]                        ;87C724|DC0000  |000000;
                        PLP                                  ;87C727|28      |      ;
                        BRA +                                ;87C728|800C    |87C736;
+         PTR24_87C72A:
+                       dl CODE_85BC25                       ;87C72A|        |85BC25;
+                       dl CODE_85BEC6                       ;87C72D|        |85BEC6;
+                       dl CODE_85C19A                       ;87C730|        |85C19A;
+                       dl CODE_85C19B                       ;87C733|        |85C19B;
  
-         DATA8_87C72A:
-                       db $25                               ;87C72A|        |      ;
- 
-         DATA8_87C72B:
-                       db $BC,$85,$C6,$BE,$85,$9A,$C1,$85   ;87C72B|        |      ;
-                       db $9B,$C1,$85                       ;87C733|        |      ;
- 
-                     + LDA.L $7E38FE                        ;87C736|AFFE387E|7E38FE;
+                     + LDA.L GameMode                       ;87C736|AFFE387E|7E38FE;
                        CMP.W #$0002                         ;87C73A|C90200  |      ;
                        BNE +                                ;87C73D|D01C    |87C75B;
                        JSL.L CODE_FL_80C635                 ;87C73F|2235C680|80C635;
@@ -7323,7 +7589,7 @@
                        LDA.W #$001F                         ;87C7A4|A91F00  |      ;
                        STA.W $198A                          ;87C7A7|8D8A19  |87198A;
  
-                     + LDA.L $7E38FE                        ;87C7AA|AFFE387E|7E38FE;
+                     + LDA.L GameMode                       ;87C7AA|AFFE387E|7E38FE;
                        ASL A                                ;87C7AE|0A      |      ;
                        TAX                                  ;87C7AF|AA      |      ;
                        JSR.W (PTR16_87C7B5,X)               ;87C7B0|FCB5C7  |87C7B5;
@@ -7354,14 +7620,16 @@
  
           CODE_87C7E2:
                        LDA.W $04D2                          ;87C7E2|ADD204  |8704D2;
-                       BNE UNREACH_87C7EE                   ;87C7E5|D007    |87C7EE;
+                       BNE +                                ;87C7E5|D007    |87C7EE;
                        LDA.W #$0009                         ;87C7E7|A90900  |      ;
                        STA.W Game_State_State               ;87C7EA|8DA202  |8702A2;
                        RTS                                  ;87C7ED|60      |      ;
  
-       UNREACH_87C7EE:
-                       db $A9,$FE,$00,$8D,$88,$19,$EE,$A2   ;87C7EE|        |      ;
-                       db $02,$60                           ;87C7F6|        |      ;
+                     + LDA.W #$00FE                         ;87C7EE|A9FE00  |      ;
+                       STA.W $1988                          ;87C7F1|8D8819  |871988;
+                       INC.W Game_State_State               ;87C7F4|EEA202  |8702A2;
+                       RTS                                  ;87C7F7|60      |      ;
+ 
  
           CODE_87C7F8:
                        LDA.W #$0000                         ;87C7F8|A90000  |      ;
@@ -7632,14 +7900,22 @@
                        REP #$30                             ;87CA4F|C230    |      ;
                        LDA.L TimeSet_Selection              ;87CA51|AF62947E|7E9462;
                        BEQ +                                ;87CA55|F01F    |87CA76;
-                       db $A5,$AD,$C9,$05,$00,$D0,$31,$22   ;87CA57|        |0000AD;
-                       db $02,$C6,$80,$A9,$00,$00,$8F,$0A   ;87CA5F|        |      ;
-                       db $39,$7E,$A9,$13,$00,$8D,$A2,$02   ;87CA67|        |00A97E;
-                       db $A9,$00,$00,$8D,$7A,$03,$60       ;87CA6F|        |      ;
+                       LDA.B $AD                            ;87CA57|A5AD    |0000AD;
+                       CMP.W #$0005                         ;87CA59|C90500  |      ;
+                       BNE ++                               ;87CA5C|D031    |87CA8F;
+                       JSL.L CODE_FL_80C602                 ;87CA5E|2202C680|80C602;
+                       LDA.W #$0000                         ;87CA62|A90000  |      ;
+                       STA.L $7E390A                        ;87CA65|8F0A397E|7E390A;
+                       LDA.W #$0013                         ;87CA69|A91300  |      ;
+                       STA.W Game_State_State               ;87CA6C|8DA202  |8702A2;
+                       LDA.W #$0000                         ;87CA6F|A90000  |      ;
+                       STA.W $037A                          ;87CA72|8D7A03  |87037A;
+                       RTS                                  ;87CA75|60      |      ;
+ 
  
                      + LDA.B $AD                            ;87CA76|A5AD    |0000AD;
                        CMP.W #$0002                         ;87CA78|C90200  |      ;
-                       BNE +                                ;87CA7B|D012    |87CA8F;
+                       BNE ++                               ;87CA7B|D012    |87CA8F;
                        JSL.L CODE_FL_80C602                 ;87CA7D|2202C680|80C602;
                        LDA.W #$0000                         ;87CA81|A90000  |      ;
                        STA.L $7E390A                        ;87CA84|8F0A397E|7E390A;
@@ -7647,7 +7923,7 @@
                        STZ.B $AD                            ;87CA8A|64AD    |0000AD;
                        INC.W Game_State_State               ;87CA8C|EEA202  |8702A2;
  
-                     + RTS                                  ;87CA8F|60      |      ;
+                    ++ RTS                                  ;87CA8F|60      |      ;
  
           CODE_87CA90:
                        LDA.L $7E6411                        ;87CA90|AF11647E|7E6411;
@@ -7970,7 +8246,7 @@
                        LDA.W #$0000                         ;87CD48|A90000  |      ;
                        STA.L $7E3904                        ;87CD4B|8F04397E|7E3904;
                        INC.W Game_State_State               ;87CD4F|EEA202  |8702A2;
-                       LDA.L $7E38FE                        ;87CD52|AFFE387E|7E38FE;
+                       LDA.L GameMode                       ;87CD52|AFFE387E|7E38FE;
                        CMP.W #$0002                         ;87CD56|C90200  |      ;
                        BNE +                                ;87CD59|D012    |87CD6D;
                        LDA.W $0346                          ;87CD5B|AD4603  |870346;
@@ -8064,20 +8340,19 @@
  
           CODE_87CDFE:
                        LDY.W #$0001                         ;87CDFE|A00100  |      ;
-                       JSL.L CODE_FL_80AF18                 ;87CE01|2218AF80|80AF18;
+                       JSL.L DoFadeOut                      ;87CE01|2218AF80|80AF18;
                        BCC +                                ;87CE05|901E    |87CE25;
                        JSL.L CODE_FL_80A145                 ;87CE07|2245A180|80A145;
                        REP #$30                             ;87CE0B|C230    |      ;
                        LDA.W #$0000                         ;87CE0D|A90000  |      ;
                        STA.L $7E8F50                        ;87CE10|8F508F7E|7E8F50;
                        LDA.L CPU_Selection_1P               ;87CE14|AF64947E|7E9464;
-                       BEQ UNREACH_87CE21                   ;87CE18|F007    |87CE21;
+                       BEQ ++                               ;87CE18|F007    |87CE21;
                        JSL.L CODE_FL_86D8E3                 ;87CE1A|22E3D886|86D8E3;
                        REP #$20                             ;87CE1E|C220    |      ;
                        RTS                                  ;87CE20|60      |      ;
  
-       UNREACH_87CE21:
-                       db $22,$31,$F1,$84                   ;87CE21|        |84F131;
+                    ++ JSL.L CODE_FL_84F131                 ;87CE21|2231F184|84F131;
  
                      + REP #$20                             ;87CE25|C220    |      ;
                        RTS                                  ;87CE27|60      |      ;
@@ -8393,7 +8668,10 @@
  
                      + LDA.L $7E9349                        ;87D10B|AF49937E|7E9349;
                        BEQ +                                ;87D10F|F008    |87D119;
-                       db $A9,$0E,$00,$8F,$04,$39,$7E,$60   ;87D111|        |      ;
+                       LDA.W #$000E                         ;87D111|A90E00  |      ;
+                       STA.L $7E3904                        ;87D114|8F04397E|7E3904;
+                       RTS                                  ;87D118|60      |      ;
+ 
  
                      + LDA.L $7E3904                        ;87D119|AF04397E|7E3904;
                        INC A                                ;87D11D|1A      |      ;
@@ -8556,7 +8834,7 @@
           CODE_87D272:
                        LDA.W #$0000                         ;87D272|A90000  |      ;
                        STA.L $7E3904                        ;87D275|8F04397E|7E3904;
-                       LDA.L $7E38FE                        ;87D279|AFFE387E|7E38FE;
+                       LDA.L GameMode                       ;87D279|AFFE387E|7E38FE;
                        CMP.W #$0002                         ;87D27D|C90200  |      ;
                        BNE +                                ;87D280|D00E    |87D290;
                        LDA.W $0346                          ;87D282|AD4603  |870346;
@@ -8620,7 +8898,7 @@
                        STA.W $0404                          ;87D301|8D0404  |820404;
                        STA.B $AD                            ;87D304|85AD    |0000AD;
                        STA.B $A7                            ;87D306|85A7    |0000A7;
-                       LDA.L $7E38FE                        ;87D308|AFFE387E|7E38FE;
+                       LDA.L GameMode                       ;87D308|AFFE387E|7E38FE;
                        CMP.W #$0002                         ;87D30C|C90200  |      ;
                        BNE +                                ;87D30F|D011    |87D322;
                        LDA.W $0346                          ;87D311|AD4603  |820346;
@@ -8654,7 +8932,7 @@
  
           CODE_87D342:
                        REP #$30                             ;87D342|C230    |      ;
-                       LDA.L $7E38FE                        ;87D344|AFFE387E|7E38FE;
+                       LDA.L GameMode                       ;87D344|AFFE387E|7E38FE;
                        CMP.W #$0002                         ;87D348|C90200  |      ;
                        BNE +                                ;87D34B|D032    |87D37F;
                        LDA.W $0346                          ;87D34D|AD4603  |870346;
@@ -8663,7 +8941,9 @@
                        LDA.W StageClear_LevelLo             ;87D355|AD3C03  |00033C;
                        CMP.W #$0001                         ;87D358|C90100  |      ;
                        BNE ++                               ;87D35B|D008    |87D365;
-                       db $AD,$3E,$03,$C9,$02,$00,$90,$1A   ;87D35D|        |00033E;
+                       LDA.W StageClear_LevelHi             ;87D35D|AD3E03  |00033E;
+                       CMP.W #$0002                         ;87D360|C90200  |      ;
+                       BCC +                                ;87D363|901A    |87D37F;
  
                     ++ LDX.W #$0080                         ;87D365|A28000  |      ;
                        LDY.W #$00CA                         ;87D368|A0CA00  |      ;
@@ -8674,7 +8954,7 @@
                        JSL.L CODE_FL_89D69F                 ;87D379|229FD689|89D69F;
                        BRA ++                               ;87D37D|8031    |87D3B0;
  
-                     + LDA.L $7E38FE                        ;87D37F|AFFE387E|7E38FE;
+                     + LDA.L GameMode                       ;87D37F|AFFE387E|7E38FE;
                        CMP.W #$0003                         ;87D383|C90300  |      ;
                        BNE ++                               ;87D386|D028    |87D3B0;
                        LDA.W Puzzle_LevelHi                 ;87D388|AD4E03  |87034E;
@@ -8690,7 +8970,7 @@
                        LDY.W #$00CD                         ;87D3A9|A0CD00  |      ;
                        JSL.L CODE_FL_89D69F                 ;87D3AC|229FD689|89D69F;
  
-                    ++ LDA.L $7E38FE                        ;87D3B0|AFFE387E|7E38FE;
+                    ++ LDA.L GameMode                       ;87D3B0|AFFE387E|7E38FE;
                        CMP.W #$0002                         ;87D3B4|C90200  |      ;
                        BNE +                                ;87D3B7|D055    |87D40E;
                        LDA.W $0346                          ;87D3B9|AD4603  |870346;
@@ -8736,7 +9016,7 @@
                     ++ LDA.W #$0000                         ;87D427|A90000  |      ;
                        STA.L $7E63A7                        ;87D42A|8FA7637E|7E63A7;
                        STA.L $7E9444                        ;87D42E|8F44947E|7E9444;
-                       LDA.L $7E38FE                        ;87D432|AFFE387E|7E38FE;
+                       LDA.L GameMode                       ;87D432|AFFE387E|7E38FE;
                        ASL A                                ;87D436|0A      |      ;
                        TAX                                  ;87D437|AA      |      ;
                        JSR.W (PTR16_87D43D,X)               ;87D438|FC3DD4  |87D43D;
@@ -8769,7 +9049,7 @@
  
                      + LDA.W #$0000                         ;87D46A|A90000  |      ;
                        STA.L $7E9052                        ;87D46D|8F52907E|7E9052;
-                       LDA.L $7E38FE                        ;87D471|AFFE387E|7E38FE;
+                       LDA.L GameMode                       ;87D471|AFFE387E|7E38FE;
                        CMP.W #$0002                         ;87D475|C90200  |      ;
                        BNE +                                ;87D478|D035    |87D4AF;
                        LDA.W $0346                          ;87D47A|AD4603  |870346;
@@ -8840,7 +9120,7 @@
  
        CODE_JP_87D511:
                        JSR.W CODE_FN_87D52C                 ;87D511|202CD5  |87D52C;
-                       LDA.L $7E38FE                        ;87D514|AFFE387E|7E38FE;
+                       LDA.L GameMode                       ;87D514|AFFE387E|7E38FE;
                        CMP.W #$0002                         ;87D518|C90200  |      ;
                        BNE +                                ;87D51B|D005    |87D522;
                        JSL.L CODE_FL_838403                 ;87D51D|22038483|838403;
@@ -8979,13 +9259,18 @@
                        REP #$02                             ;87D62D|C202    |      ;
  
                      + BCC +                                ;87D62F|9013    |87D644;
-                       db $A9,$1A,$00,$8D,$9C,$19,$A9,$01   ;87D631|        |      ;
-                       db $00,$8F,$48,$94,$7E,$8F,$44,$94   ;87D639|        |      ;
-                       db $7E,$80,$06                       ;87D641|        |000680;
+                       LDA.W #$001A                         ;87D631|A91A00  |      ;
+                       STA.W $199C                          ;87D634|8D9C19  |87199C;
+                       LDA.W #$0001                         ;87D637|A90100  |      ;
+                       STA.L $7E9448                        ;87D63A|8F48947E|7E9448;
+                       STA.L $7E9444                        ;87D63E|8F44947E|7E9444;
+                       BRA ++                               ;87D642|8006    |87D64A;
+ 
  
                      + LDA.W #$0004                         ;87D644|A90400  |      ;
                        STA.W $199C                          ;87D647|8D9C19  |87199C;
-                       LDA.L $7E3904                        ;87D64A|AF04397E|7E3904;
+ 
+                    ++ LDA.L $7E3904                        ;87D64A|AF04397E|7E3904;
                        INC A                                ;87D64E|1A      |      ;
                        STA.L $7E3904                        ;87D64F|8F04397E|7E3904;
                        RTS                                  ;87D653|60      |      ;
@@ -9529,7 +9814,7 @@
                      + DEC A                                ;87DBF3|3A      |      ;
                        ASL A                                ;87DBF4|0A      |      ;
                        TAX                                  ;87DBF5|AA      |      ;
-                       LDA.W UNREACH_87DC25,X               ;87DBF6|BD25DC  |87DC25;
+                       LDA.W DATA8_87DC25,X                 ;87DBF6|BD25DC  |87DC25;
                        STA.L $7E6399                        ;87DBF9|8F99637E|7E6399;
                        LDA.W #$0001                         ;87DBFD|A90100  |      ;
                        STA.L $7E639B                        ;87DC00|8F9B637E|7E639B;
@@ -9550,10 +9835,8 @@
  
                      + RTS                                  ;87DC24|60      |      ;
  
-       UNREACH_87DC25:
-                       db $6A,$00                           ;87DC25|        |      ;
-                       db $7A,$00                           ;87DC27|        |      ;
-                       db $8A,$00,$9A,$00                   ;87DC29|        |      ;
+         DATA8_87DC25:
+                       db $6A,$00,$7A,$00,$8A,$00,$9A,$00   ;87DC25|        |      ;
                        db $AA,$00                           ;87DC2D|        |      ;
  
           CODE_87DC2F:
@@ -9681,7 +9964,7 @@
                        CLC                                  ;87DD3F|18      |      ;
                        ADC.B $00                            ;87DD40|6500    |000000;
                        TAX                                  ;87DD42|AA      |      ;
-                       LDA.W UNREACH_87DD90,X               ;87DD43|BD90DD  |87DD90;
+                       LDA.W DATA8_87DD90,X                 ;87DD43|BD90DD  |87DD90;
                        TAX                                  ;87DD46|AA      |      ;
                        LDA.W $0394                          ;87DD47|AD9403  |870394;
                        CLC                                  ;87DD4A|18      |      ;
@@ -9712,7 +9995,7 @@
                        CLC                                  ;87DD7C|18      |      ;
                        ADC.B $00                            ;87DD7D|6500    |000000;
                        TAX                                  ;87DD7F|AA      |      ;
-                       LDA.W UNREACH_87DD90,X               ;87DD80|BD90DD  |87DD90;
+                       LDA.W DATA8_87DD90,X                 ;87DD80|BD90DD  |87DD90;
                        TAX                                  ;87DD83|AA      |      ;
                        LDA.W $0394                          ;87DD84|AD9403  |870394;
                        CLC                                  ;87DD87|18      |      ;
@@ -9720,13 +10003,12 @@
                        STA.L $7E2000,X                      ;87DD8B|9F00207E|7E2000;
                        RTS                                  ;87DD8F|60      |      ;
  
-       UNREACH_87DD90:
-                       db $66,$03,$68,$03,$6A,$03,$00,$00   ;87DD90|        |000003;
-                       db $E6,$03,$E8,$03,$EA,$03           ;87DD98|        |      ;
-                       db $00,$00,$66,$04,$68,$04,$6A,$04   ;87DD9E|        |      ;
-                       db $00,$00,$E6,$04,$E8,$04,$EA,$04   ;87DDA6|        |      ;
-                       db $00,$00,$66,$05,$68,$05,$6A,$05   ;87DDAE|        |      ;
-                       db $00,$00                           ;87DDB6|        |      ;
+         DATA8_87DD90:
+                       db $66,$03,$68,$03,$6A,$03,$00,$00   ;87DD90|        |      ;
+                       db $E6,$03,$E8,$03,$EA,$03,$00,$00   ;87DD98|        |      ;
+                       db $66,$04,$68,$04,$6A,$04,$00,$00   ;87DDA0|        |      ;
+                       db $E6,$04,$E8,$04,$EA,$04,$00,$00   ;87DDA8|        |      ;
+                       db $66,$05,$68,$05,$6A,$05,$00,$00   ;87DDB0|        |      ;
  
           CODE_87DDB8:
                        REP #$30                             ;87DDB8|C230    |      ;
@@ -10107,7 +10389,7 @@
                      + LDA.W #$0000                         ;87E0C4|A90000  |      ;
                        STA.L $7E3904                        ;87E0C7|8F04397E|7E3904;
                        STA.L $7E63AB                        ;87E0CB|8FAB637E|7E63AB;
-                       LDA.L $7E38FE                        ;87E0CF|AFFE387E|7E38FE;
+                       LDA.L GameMode                       ;87E0CF|AFFE387E|7E38FE;
                        CMP.W #$0002                         ;87E0D3|C90200  |      ;
                        BNE +                                ;87E0D6|D006    |87E0DE;
                        LDA.W #$0004                         ;87E0D8|A90400  |      ;
@@ -10124,7 +10406,7 @@
                        INC.W Game_State_State               ;87E0F5|EEA202  |8702A2;
  
                      + INC.W Game_State_State               ;87E0F8|EEA202  |8702A2;
-                       LDA.L $7E38FE                        ;87E0FB|AFFE387E|7E38FE;
+                       LDA.L GameMode                       ;87E0FB|AFFE387E|7E38FE;
                        CMP.W #$0003                         ;87E0FF|C90300  |      ;
                        BNE +                                ;87E102|D019    |87E11D;
                        LDA.W $0348                          ;87E104|AD4803  |870348;
@@ -10164,7 +10446,7 @@
  
           CODE_87E16F:
                        REP #$30                             ;87E16F|C230    |      ;
-                       LDA.L $7E38FE                        ;87E171|AFFE387E|7E38FE;
+                       LDA.L GameMode                       ;87E171|AFFE387E|7E38FE;
                        ASL A                                ;87E175|0A      |      ;
                        TAX                                  ;87E176|AA      |      ;
                        JSR.W (PTR16_87E1DE,X)               ;87E177|FCDEE1  |87E1DE;
@@ -10180,7 +10462,7 @@
                     ++ LDA.W #$0000                         ;87E18D|A90000  |      ;
                        STA.L $7E390E                        ;87E190|8F0E397E|7E390E;
                        STA.L $7E52D8                        ;87E194|8FD8527E|7E52D8;
-                       LDA.L $7E38FE                        ;87E198|AFFE387E|7E38FE;
+                       LDA.L GameMode                       ;87E198|AFFE387E|7E38FE;
                        CMP.W #$0002                         ;87E19C|C90200  |      ;
                        BNE +                                ;87E19F|D00A    |87E1AB;
                        JSL.L CODE_FL_89D306                 ;87E1A1|2206D389|89D306;
@@ -10208,13 +10490,14 @@
  
                     ++ RTS                                  ;87E1DD|60      |      ;
          PTR16_87E1DE:
-                       dw UNREACH_87E1E6                    ;87E1DE|        |87E1E6;
-                       dw UNREACH_87E1E6                    ;87E1E0|        |87E1E6;
+                       dw CODE_87E1E6                       ;87E1DE|        |87E1E6;
+                       dw CODE_87E1E6                       ;87E1E0|        |87E1E6;
                        dw CODE_87E1E8                       ;87E1E2|        |87E1E8;
                        dw CODE_87E233                       ;87E1E4|        |87E233;
  
-       UNREACH_87E1E6:
-                       db $80,$FE                           ;87E1E6|        |87E1E6;
+          CODE_87E1E6:
+                       BRA CODE_87E1E6                      ;87E1E6|80FE    |87E1E6;
+ 
  
           CODE_87E1E8:
                        LDA.W $0346                          ;87E1E8|AD4603  |870346;
@@ -10373,7 +10656,7 @@
                        STA.L $7E889A                        ;87E352|8F9A887E|7E889A;
  
        CODE_JP_87E356:
-                       LDA.L $7E38FE                        ;87E356|AFFE387E|7E38FE;
+                       LDA.L GameMode                       ;87E356|AFFE387E|7E38FE;
                        CMP.W #$0002                         ;87E35A|C90200  |      ;
                        BNE +                                ;87E35D|D021    |87E380;
                        LDA.W $0346                          ;87E35F|AD4603  |870346;
@@ -10388,19 +10671,23 @@
                        JSL.L CODE_FL_85BB97                 ;87E378|2297BB85|85BB97;
                        JSL.L CODE_FL_86D68E                 ;87E37C|228ED686|86D68E;
  
-                     + LDA.L $7E38FE                        ;87E380|AFFE387E|7E38FE;
+                     + LDA.L GameMode                       ;87E380|AFFE387E|7E38FE;
                        CMP.W #$0003                         ;87E384|C90300  |      ;
                        BNE +                                ;87E387|D017    |87E3A0;
                        LDA.W $034A                          ;87E389|AD4A03  |87034A;
                        CMP.W #$003C                         ;87E38C|C93C00  |      ;
                        BNE +                                ;87E38F|D00F    |87E3A0;
-                       db $A9,$00,$00,$8F,$06,$39,$7E,$AF   ;87E391|        |      ;
-                       db $D8,$52,$7E,$10,$40,$80,$76       ;87E399|        |      ;
+                       LDA.W #$0000                         ;87E391|A90000  |      ;
+                       STA.L $7E3906                        ;87E394|8F06397E|7E3906;
+                       LDA.L $7E52D8                        ;87E398|AFD8527E|7E52D8;
+                       BPL ++                               ;87E39C|1040    |87E3DE;
+                       BRA +++                              ;87E39E|8076    |87E416;
+ 
  
                      + LDX.W #$0088                         ;87E3A0|A28800  |      ;
                        LDY.W #$0098                         ;87E3A3|A09800  |      ;
                        JSL.L CODE_FL_89D5F7                 ;87E3A6|22F7D589|89D5F7;
-                       LDA.L $7E38FE                        ;87E3AA|AFFE387E|7E38FE;
+                       LDA.L GameMode                       ;87E3AA|AFFE387E|7E38FE;
                        CMP.W #$0002                         ;87E3AE|C90200  |      ;
                        BNE +                                ;87E3B1|D014    |87E3C7;
                        JSL.L CODE_FL_89D306                 ;87E3B3|2206D389|89D306;
@@ -10428,7 +10715,7 @@
  
                     ++ LDA.W #$0000                         ;87E3F1|A90000  |      ;
                        STA.L $7E63B1                        ;87E3F4|8FB1637E|7E63B1;
-                       LDA.L $7E38FE                        ;87E3F8|AFFE387E|7E38FE;
+                       LDA.L GameMode                       ;87E3F8|AFFE387E|7E38FE;
                        CMP.W #$0002                         ;87E3FC|C90200  |      ;
                        BNE +                                ;87E3FF|D007    |87E408;
                        LDA.W #$0001                         ;87E401|A90100  |      ;
@@ -10441,14 +10728,18 @@
  
                      + LDA.W #$0005                         ;87E410|A90500  |      ;
                        STA.W $1988                          ;87E413|8D8819  |871988;
-                       LDA.W #$0000                         ;87E416|A90000  |      ;
+ 
+                   +++ LDA.W #$0000                         ;87E416|A90000  |      ;
                        STA.L $7E9444                        ;87E419|8F44947E|7E9444;
-                       LDA.L $7E38FE                        ;87E41D|AFFE387E|7E38FE;
+                       LDA.L GameMode                       ;87E41D|AFFE387E|7E38FE;
                        CMP.W #$0002                         ;87E421|C90200  |      ;
                        BEQ +                                ;87E424|F007    |87E42D;
                        CMP.W #$0003                         ;87E426|C90300  |      ;
                        BEQ ++                               ;87E429|F006    |87E431;
-                       db $80,$FE                           ;87E42B|        |87E42B;
+ 
+          CODE_87E42B:
+                       BRA CODE_87E42B                      ;87E42B|80FE    |87E42B;
+ 
  
                      + JSR.W CODE_FN_87E435                 ;87E42D|2035E4  |87E435;
                        RTS                                  ;87E430|60      |      ;
@@ -10471,12 +10762,15 @@
                        BEQ ++                               ;87E452|F00A    |87E45E;
                        CMP.W #$0006                         ;87E454|C90600  |      ;
                        BNE +                                ;87E457|D017    |87E470;
-                       db $A9,$00,$00,$80,$08               ;87E459|        |      ;
+                       LDA.W #$0000                         ;87E459|A90000  |      ;
+                       BRA +++                              ;87E45C|8008    |87E466;
+ 
  
                     ++ LDA.W $0340                          ;87E45E|AD4003  |870340;
                        BNE +                                ;87E461|D00D    |87E470;
                        LDA.W #$0001                         ;87E463|A90100  |      ;
-                       STA.W $0346                          ;87E466|8D4603  |870346;
+ 
+                   +++ STA.W $0346                          ;87E466|8D4603  |870346;
                        LDA.W #$0001                         ;87E469|A90100  |      ;
                        STA.L $7E9446                        ;87E46C|8F46947E|7E9446;
  
@@ -10583,7 +10877,7 @@
           CODE_87E541:
                        REP #$30                             ;87E541|C230    |      ;
                        LDY.W #$0001                         ;87E543|A00100  |      ;
-                       JSL.L CODE_FL_80AF18                 ;87E546|2218AF80|80AF18;
+                       JSL.L DoFadeOut                      ;87E546|2218AF80|80AF18;
                        BCC +                                ;87E54A|900F    |87E55B;
                        JSL.L CODE_FL_80A145                 ;87E54C|2245A180|80A145;
                        REP #$20                             ;87E550|C220    |      ;
@@ -10608,7 +10902,7 @@
           CODE_87E574:
                        REP #$30                             ;87E574|C230    |      ;
                        LDY.W #$0001                         ;87E576|A00100  |      ;
-                       JSL.L CODE_FL_80AF18                 ;87E579|2218AF80|80AF18;
+                       JSL.L DoFadeOut                      ;87E579|2218AF80|80AF18;
                        BCC +                                ;87E57D|902A    |87E5A9;
                        JSL.L CODE_FL_80A145                 ;87E57F|2245A180|80A145;
                        REP #$30                             ;87E583|C230    |      ;
@@ -10756,8 +11050,10 @@
                        REP #$02                             ;87E6FB|C202    |      ;
  
                      + BCC +                                ;87E6FD|900C    |87E70B;
-                       db $A9,$9F,$86,$8D,$1A,$03,$A9,$01   ;87E6FF|        |      ;
-                       db $00,$8D,$1C,$03                   ;87E707|        |      ;
+                       LDA.W #$869F                         ;87E6FF|A99F86  |      ;
+                       STA.W $031A                          ;87E702|8D1A03  |87031A;
+                       LDA.W #$0001                         ;87E705|A90100  |      ;
+                       STA.W $031C                          ;87E708|8D1C03  |87031C;
  
                      + LDA.W $0312                          ;87E70B|AD1203  |870312;
                        STA.W $031E                          ;87E70E|8D1E03  |87031E;
@@ -10783,30 +11079,72 @@
                        REP #$02                             ;87E741|C202    |      ;
  
                      + BCC +                                ;87E743|900C    |87E751;
-                       db $A9,$9F,$86,$8D,$1E,$03,$A9,$01   ;87E745|        |      ;
-                       db $00,$8D,$20,$03                   ;87E74D|        |      ;
+                       LDA.W #$869F                         ;87E745|A99F86  |      ;
+                       STA.W $031E                          ;87E748|8D1E03  |87031E;
+                       LDA.W #$0001                         ;87E74B|A90100  |      ;
+                       STA.W $0320                          ;87E74E|8D2003  |870320;
  
-                     + LDA.L $7E38FE                        ;87E751|AFFE387E|7E38FE;
-                       BNE UNREACH_87E75A                   ;87E755|D003    |87E75A;
+                     + LDA.L GameMode                       ;87E751|AFFE387E|7E38FE;
+                       BNE +                                ;87E755|D003    |87E75A;
                        JMP.W CODE_JP_87E7D3                 ;87E757|4CD3E7  |87E7D3;
  
-       UNREACH_87E75A:
-                       db $AD,$D2,$04,$F0,$03,$4C,$D3,$E7   ;87E75A|        |0004D2;
-                       db $AD,$D4,$04,$F0,$03,$4C,$D3,$E7   ;87E762|        |0004D4;
-                       db $A9,$00,$00,$8F,$17,$65,$7E,$38   ;87E76A|        |      ;
-                       db $AD,$1A,$03,$ED,$1E,$03,$85,$56   ;87E772|        |00031A;
-                       db $AD,$1C,$03,$ED,$20,$03,$85,$54   ;87E77A|        |00031C;
-                       db $05,$56,$F0,$04,$A5,$54,$C2,$02   ;87E782|        |000056;
-                       db $F0,$1E,$90,$0E,$9C,$D2,$04,$A9   ;87E78A|        |87E7AA;
-                       db $01,$00,$8D,$D4,$04,$EE,$FE,$02   ;87E792|        |000000;
-                       db $80,$14,$A9,$01,$00,$8D,$D2,$04   ;87E79A|        |87E7B0;
-                       db $9C,$D4,$04,$EE,$00,$03,$80,$06   ;87E7A2|        |0004D4;
-                       db $A9,$01,$00,$8D,$D6,$04,$A9,$0F   ;87E7AA|        |      ;
-                       db $99,$A0,$32,$00,$A2,$02,$00,$20   ;87E7B2|        |0032A0;
-                       db $69,$C2,$A9,$0F,$9A,$A0,$32,$01   ;87E7BA|        |      ;
-                       db $A2,$02,$00,$20,$69,$C2,$64,$AD   ;87E7C2|        |      ;
-                       db $64,$A7,$A9,$11,$00,$8D,$A2,$02   ;87E7CA|        |0000A7;
-                       db $60                               ;87E7D2|        |      ;
+                     + LDA.W $04D2                          ;87E75A|ADD204  |8704D2;
+                       BEQ +                                ;87E75D|F003    |87E762;
+                       JMP.W CODE_JP_87E7D3                 ;87E75F|4CD3E7  |87E7D3;
+ 
+ 
+                     + LDA.W $04D4                          ;87E762|ADD404  |8704D4;
+                       BEQ +                                ;87E765|F003    |87E76A;
+                       JMP.W CODE_JP_87E7D3                 ;87E767|4CD3E7  |87E7D3;
+ 
+ 
+                     + LDA.W #$0000                         ;87E76A|A90000  |      ;
+                       STA.L $7E6517                        ;87E76D|8F17657E|7E6517;
+                       SEC                                  ;87E771|38      |      ;
+                       LDA.W $031A                          ;87E772|AD1A03  |87031A;
+                       SBC.W $031E                          ;87E775|ED1E03  |87031E;
+                       STA.B $56                            ;87E778|8556    |000056;
+                       LDA.W $031C                          ;87E77A|AD1C03  |87031C;
+                       SBC.W $0320                          ;87E77D|ED2003  |870320;
+                       STA.B $54                            ;87E780|8554    |000054;
+                       ORA.B $56                            ;87E782|0556    |000056;
+                       BEQ +                                ;87E784|F004    |87E78A;
+                       LDA.B $54                            ;87E786|A554    |000054;
+                       REP #$02                             ;87E788|C202    |      ;
+ 
+                     + BEQ +                                ;87E78A|F01E    |87E7AA;
+                       BCC ++                               ;87E78C|900E    |87E79C;
+                       STZ.W $04D2                          ;87E78E|9CD204  |8704D2;
+                       LDA.W #$0001                         ;87E791|A90100  |      ;
+                       STA.W $04D4                          ;87E794|8DD404  |8704D4;
+                       INC.W $02FE                          ;87E797|EEFE02  |8702FE;
+                       BRA +++                              ;87E79A|8014    |87E7B0;
+ 
+ 
+                    ++ LDA.W #$0001                         ;87E79C|A90100  |      ;
+                       STA.W $04D2                          ;87E79F|8DD204  |8704D2;
+                       STZ.W $04D4                          ;87E7A2|9CD404  |8704D4;
+                       INC.W $0300                          ;87E7A5|EE0003  |870300;
+                       BRA +++                              ;87E7A8|8006    |87E7B0;
+ 
+ 
+                     + LDA.W #$0001                         ;87E7AA|A90100  |      ;
+                       STA.W $04D6                          ;87E7AD|8DD604  |8704D6;
+ 
+                   +++ LDA.W #$990F                         ;87E7B0|A90F99  |      ;
+                       LDY.W #$0032                         ;87E7B3|A03200  |      ;
+                       LDX.W #$0002                         ;87E7B6|A20200  |      ;
+                       JSR.W CODE_FN_87C269                 ;87E7B9|2069C2  |87C269;
+                       LDA.W #$9A0F                         ;87E7BC|A90F9A  |      ;
+                       LDY.W #$0132                         ;87E7BF|A03201  |      ;
+                       LDX.W #$0002                         ;87E7C2|A20200  |      ;
+                       JSR.W CODE_FN_87C269                 ;87E7C5|2069C2  |87C269;
+                       STZ.B $AD                            ;87E7C8|64AD    |0000AD;
+                       STZ.B $A7                            ;87E7CA|64A7    |0000A7;
+                       LDA.W #$0011                         ;87E7CC|A91100  |      ;
+                       STA.W Game_State_State               ;87E7CF|8DA202  |0002A2;
+                       RTS                                  ;87E7D2|60      |      ;
+ 
  
        CODE_JP_87E7D3:
                        LDA.W #$0001                         ;87E7D3|A90100  |      ;
@@ -10815,24 +11153,29 @@
                        BEQ +                                ;87E7DD|F015    |87E7F4;
                        LDA.W $04D4                          ;87E7DF|ADD404  |8704D4;
                        BEQ ++                               ;87E7E2|F008    |87E7EC;
-                       db $A9,$01,$00,$8D,$D6,$04,$80,$0E   ;87E7E4|        |      ;
+                       LDA.W #$0001                         ;87E7E4|A90100  |      ;
+                       STA.W $04D6                          ;87E7E7|8DD604  |8704D6;
+                       BRA +++                              ;87E7EA|800E    |87E7FA;
+ 
  
                     ++ STZ.W $04D6                          ;87E7EC|9CD604  |8704D6;
                        INC.W $0300                          ;87E7EF|EE0003  |870300;
-                       BRA ++                               ;87E7F2|8006    |87E7FA;
+                       BRA +++                              ;87E7F2|8006    |87E7FA;
  
                      + STZ.W $04D6                          ;87E7F4|9CD604  |8704D6;
                        INC.W $02FE                          ;87E7F7|EEFE02  |8702FE;
  
-                    ++ LDA.L $7E38FE                        ;87E7FA|AFFE387E|7E38FE;
+                   +++ LDA.L GameMode                       ;87E7FA|AFFE387E|7E38FE;
                        CMP.W #$0001                         ;87E7FE|C90100  |      ;
-                       BEQ UNREACH_87E80A                   ;87E801|F007    |87E80A;
+                       BEQ +                                ;87E801|F007    |87E80A;
                        LDA.W #$001C                         ;87E803|A91C00  |      ;
                        STA.W Game_State_State               ;87E806|8DA202  |8702A2;
                        RTS                                  ;87E809|60      |      ;
  
-       UNREACH_87E80A:
-                       db $A9,$16,$00,$8D,$A2,$02,$60       ;87E80A|        |      ;
+                     + LDA.W #$0016                         ;87E80A|A91600  |      ;
+                       STA.W Game_State_State               ;87E80D|8DA202  |8702A2;
+                       RTS                                  ;87E810|60      |      ;
+ 
  
           CODE_87E811:
                        REP #$30                             ;87E811|C230    |      ;
@@ -10841,35 +11184,44 @@
                        STA.L $7E6537                        ;87E81A|8F37657E|7E6537;
                        STA.W $04E4                          ;87E81E|8DE404  |8704E4;
                        LDA.W $04D6                          ;87E821|ADD604  |8704D6;
-                       BNE UNREACH_87E830                   ;87E824|D00A    |87E830;
+                       BNE +                                ;87E824|D00A    |87E830;
                        LDA.W $04D2                          ;87E826|ADD204  |8704D2;
-                       BEQ +                                ;87E829|F031    |87E85C;
+                       BEQ ++                               ;87E829|F031    |87E85C;
                        LDA.W $04D4                          ;87E82B|ADD404  |8704D4;
-                       BEQ ++                               ;87E82E|F018    |87E848;
+                       BEQ +++                              ;87E82E|F018    |87E848;
  
-       UNREACH_87E830:
-                       db $A9,$1F,$00,$8D,$8A,$19,$A9,$01   ;87E830|        |      ;
-                       db $00,$8F,$35,$65,$7E,$8F,$37,$65   ;87E838|        |      ;
-                       db $7E,$EE,$A2,$02,$4C,$6F,$E8,$60   ;87E840|        |00A2EE;
+                     + LDA.W #$001F                         ;87E830|A91F00  |      ;
+                       STA.W $198A                          ;87E833|8D8A19  |87198A;
+                       LDA.W #$0001                         ;87E836|A90100  |      ;
+                       STA.L $7E6535                        ;87E839|8F35657E|7E6535;
+                       STA.L $7E6537                        ;87E83D|8F37657E|7E6537;
+                       INC.W Game_State_State               ;87E841|EEA202  |8702A2;
+                       JMP.W CODE_JP_87E86F                 ;87E844|4C6FE8  |87E86F;
  
-                    ++ LDA.W #$000E                         ;87E848|A90E00  |      ;
+                       RTS                                  ;87E847|60      |      ;
+ 
+ 
+                   +++ LDA.W #$000E                         ;87E848|A90E00  |      ;
                        STA.W $1988                          ;87E84B|8D8819  |871988;
                        LDA.W #$0001                         ;87E84E|A90100  |      ;
                        STA.L $7E6535                        ;87E851|8F35657E|7E6535;
                        INC.W Game_State_State               ;87E855|EEA202  |8702A2;
                        JMP.W CODE_JP_87E86F                 ;87E858|4C6FE8  |87E86F;
-                       db $60                               ;87E85B|        |      ;
+                       RTS                                  ;87E85B|60      |      ;
  
-                     + LDA.W #$000D                         ;87E85C|A90D00  |      ;
+ 
+                    ++ LDA.W #$000D                         ;87E85C|A90D00  |      ;
                        STA.W $1988                          ;87E85F|8D8819  |871988;
                        LDA.W #$0001                         ;87E862|A90100  |      ;
                        STA.L $7E6537                        ;87E865|8F37657E|7E6537;
                        INC.W Game_State_State               ;87E869|EEA202  |8702A2;
                        BRA CODE_JP_87E86F                   ;87E86C|8001    |87E86F;
-                       db $60                               ;87E86E|        |      ;
+                       RTS                                  ;87E86E|60      |      ;
+ 
  
        CODE_JP_87E86F:
                        RTS                                  ;87E86F|60      |      ;
+ 
  
           CODE_87E870:
                        REP #$30                             ;87E870|C230    |      ;
@@ -10897,8 +11249,11 @@
                        BNE +                                ;87E8A3|D025    |87E8CA;
                        LDA.W $04D6                          ;87E8A5|ADD604  |8704D6;
                        BEQ ++                               ;87E8A8|F00A    |87E8B4;
-                       db $EE,$A2,$02,$9C,$1C,$04,$9C,$1E   ;87E8AA|        |0002A2;
-                       db $04,$60                           ;87E8B2|        |000060;
+                       INC.W Game_State_State               ;87E8AA|EEA202  |8702A2;
+                       STZ.W $041C                          ;87E8AD|9C1C04  |87041C;
+                       STZ.W $041E                          ;87E8B0|9C1E04  |87041E;
+                       RTS                                  ;87E8B3|60      |      ;
+ 
  
                     ++ LDA.W #$00F5                         ;87E8B4|A9F500  |      ;
                        STA.W $1988                          ;87E8B7|8D8819  |871988;
@@ -10925,9 +11280,14 @@
                        BCS +                                ;87E8DA|B038    |87E914;
                        LDA.W $04D6                          ;87E8DC|ADD604  |8704D6;
                        BEQ ++                               ;87E8DF|F015    |87E8F6;
-                       db $A9,$0F,$99,$8D,$F2,$03,$22,$67   ;87E8E1|        |      ;
-                       db $D6,$85,$A9,$0F,$9A,$8D,$F2,$03   ;87E8E9|        |000085;
-                       db $22,$B8,$D6,$85,$60               ;87E8F1|        |85D6B8;
+                       LDA.W #$990F                         ;87E8E1|A90F99  |      ;
+                       STA.W $03F2                          ;87E8E4|8DF203  |8703F2;
+                       JSL.L CODE_FL_85D667                 ;87E8E7|2267D685|85D667;
+                       LDA.W #$9A0F                         ;87E8EB|A90F9A  |      ;
+                       STA.W $03F2                          ;87E8EE|8DF203  |8703F2;
+                       JSL.L CODE_FL_85D6B8                 ;87E8F1|22B8D685|85D6B8;
+                       RTS                                  ;87E8F5|60      |      ;
+ 
  
                     ++ LDA.W $04D2                          ;87E8F6|ADD204  |8704D2;
                        BEQ ++                               ;87E8F9|F00A    |87E905;
@@ -10972,7 +11332,12 @@
                        STA.B $00                            ;87E94D|8500    |000000;
                        LDA.W $04D6                          ;87E94F|ADD604  |8204D6;
                        BEQ +++                              ;87E952|F008    |87E95C;
-                       db $EE,$A2,$02,$C2,$20,$AB,$AB,$60   ;87E954|        |0002A2;
+                       INC.W Game_State_State               ;87E954|EEA202  |8202A2;
+                       REP #$20                             ;87E957|C220    |      ;
+                       PLB                                  ;87E959|AB      |      ;
+                       PLB                                  ;87E95A|AB      |      ;
+                       RTS                                  ;87E95B|60      |      ;
+ 
  
                    +++ LDA.W $04D2                          ;87E95C|ADD204  |8204D2;
                        BNE +++                              ;87E95F|D003    |87E964;
@@ -11239,7 +11604,8 @@
           CODE_87EB7E:
                        LDA.L $7E9349                        ;87EB7E|AF49937E|7E9349;
                        BEQ +                                ;87EB82|F003    |87EB87;
-                       db $4C,$E0,$EB                       ;87EB84|        |87EBE0;
+                       JMP.W CODE_JP_87EBE0                 ;87EB84|4CE0EB  |87EBE0;
+ 
  
                      + JSL.L StartDecompression             ;87EB87|222DBB80|80BB2D;
                        dl CompGFX_PushAnyKeyTimeOver        ;87EB8B|        |8CE813;
@@ -11281,10 +11647,11 @@
                        LDY.W #$EBD8                         ;87EBCE|A0D8EB  |      ;
                        JSL.L DMA_QueueVRAMCommand           ;87EBD1|22CAA080|80A0CA;
                        PLB                                  ;87EBD5|AB      |      ;
-                       BRA +                                ;87EBD6|8008    |87EBE0;
+                       BRA CODE_JP_87EBE0                   ;87EBD6|8008    |87EBE0;
                        db $00,$61,$7F,$00,$02,$80,$00,$02   ;87EBD8|        |      ;
  
-                     + LDA.W #$0000                         ;87EBE0|A90000  |      ;
+       CODE_JP_87EBE0:
+                       LDA.W #$0000                         ;87EBE0|A90000  |      ;
                        STA.L $7E3904                        ;87EBE3|8F04397E|7E3904;
                        INC.W Game_State_State               ;87EBE7|EEA202  |8702A2;
                        RTS                                  ;87EBEA|60      |      ;
@@ -11292,39 +11659,92 @@
           CODE_87EBEB:
                        REP #$30                             ;87EBEB|C230    |      ;
                        STZ.W $041C                          ;87EBED|9C1C04  |87041C;
-                       LDA.W $0392                          ;87EBF0|AD9203  |870392;
+                       LDA.W TimeTrial_Finished             ;87EBF0|AD9203  |870392;
                        BEQ +                                ;87EBF3|F010    |87EC05;
-                       db $22,$49,$D0,$85,$A9,$04,$00,$8D   ;87EBF5|        |85D049;
-                       db $9C,$19,$A9,$D1,$00,$8D,$86,$19   ;87EBFD|        |00A919;
+                       JSL.L CODE_FL_85D049                 ;87EBF5|2249D085|85D049;
+                       LDA.W #$0004                         ;87EBF9|A90400  |      ;
+                       STA.W $199C                          ;87EBFC|8D9C19  |87199C;
+                       LDA.W #$00D1                         ;87EBFF|A9D100  |      ;
+                       STA.W $1986                          ;87EC02|8D8619  |871986;
  
                      + LDA.W $04D6                          ;87EC05|ADD604  |8704D6;
-                       BNE UNREACH_87EC1A                   ;87EC08|D010    |87EC1A;
+                       BNE +                                ;87EC08|D010    |87EC1A;
                        LDA.W $04D2                          ;87EC0A|ADD204  |8704D2;
-                       BNE +                                ;87EC0D|D003    |87EC12;
+                       BNE ++                               ;87EC0D|D003    |87EC12;
                        JMP.W CODE_JP_87ED23                 ;87EC0F|4C23ED  |87ED23;
  
-                     + LDA.W $04D4                          ;87EC12|ADD404  |8704D4;
-                       BNE UNREACH_87EC1A                   ;87EC15|D003    |87EC1A;
+                    ++ LDA.W $04D4                          ;87EC12|ADD404  |8704D4;
+                       BNE +                                ;87EC15|D003    |87EC1A;
                        JMP.W CODE_JP_87EC9D                 ;87EC17|4C9DEC  |87EC9D;
  
-       UNREACH_87EC1A:
-                       db $A9,$06,$00,$85,$00,$A2,$00,$00   ;87EC1A|        |      ;
-                       db $86,$02,$86,$04,$A0,$18,$00,$A6   ;87EC22|        |000002;
-                       db $02,$BF,$99,$EE,$87,$09,$00,$04   ;87EC2A|        |      ;
-                       db $09,$00,$20,$A6,$04,$9F,$66,$21   ;87EC32|        |      ;
-                       db $7E,$A6,$02,$E8,$E8,$86,$02,$A6   ;87EC3A|        |0002A6;
-                       db $04,$E8,$E8,$86,$04,$88,$88,$D0   ;87EC42|        |0000E8;
-                       db $DE,$A5,$04,$18,$69,$28,$00,$18   ;87EC4A|        |0004A5;
-                       db $85,$04,$C6,$00,$D0,$CE,$A9,$06   ;87EC52|        |000004;
-                       db $00,$85,$00,$A2,$00,$00,$86,$02   ;87EC5A|        |      ;
-                       db $86,$04,$A0,$18,$00,$A6,$02,$BF   ;87EC62|        |000004;
-                       db $99,$EE,$87,$09,$00,$04,$09,$00   ;87EC6A|        |0087EE;
-                       db $20,$A6,$04,$9F,$42,$21,$7E,$A6   ;87EC72|        |8704A6;
-                       db $02,$E8,$E8,$86,$02,$A6,$04,$E8   ;87EC7A|        |      ;
-                       db $E8,$86,$04,$88,$88,$D0,$DE,$A5   ;87EC82|        |      ;
-                       db $04,$18,$69,$28,$00,$18,$85,$04   ;87EC8A|        |000018;
-                       db $C6,$00,$D0,$CE,$A9,$10,$00,$8D   ;87EC92|        |000000;
-                       db $A2,$02,$60                       ;87EC9A|        |      ;
+                     + LDA.W #$0006                         ;87EC1A|A90600  |      ;
+                       STA.B $00                            ;87EC1D|8500    |000000;
+                       LDX.W #$0000                         ;87EC1F|A20000  |      ;
+                       STX.B $02                            ;87EC22|8602    |000002;
+                       STX.B $04                            ;87EC24|8604    |000004;
+ 
+                     - LDY.W #$0018                         ;87EC26|A01800  |      ;
+ 
+                    -- LDX.B $02                            ;87EC29|A602    |000002;
+                       LDA.L UNREACH_87EE99,X               ;87EC2B|BF99EE87|87EE99;
+                       ORA.W #$0400                         ;87EC2F|090004  |      ;
+                       ORA.W #$2000                         ;87EC32|090020  |      ;
+                       LDX.B $04                            ;87EC35|A604    |000004;
+                       STA.L $7E2166,X                      ;87EC37|9F66217E|7E2166;
+                       LDX.B $02                            ;87EC3B|A602    |000002;
+                       INX                                  ;87EC3D|E8      |      ;
+                       INX                                  ;87EC3E|E8      |      ;
+                       STX.B $02                            ;87EC3F|8602    |000002;
+                       LDX.B $04                            ;87EC41|A604    |000004;
+                       INX                                  ;87EC43|E8      |      ;
+                       INX                                  ;87EC44|E8      |      ;
+                       STX.B $04                            ;87EC45|8604    |000004;
+                       DEY                                  ;87EC47|88      |      ;
+                       DEY                                  ;87EC48|88      |      ;
+                       BNE --                               ;87EC49|D0DE    |87EC29;
+                       LDA.B $04                            ;87EC4B|A504    |000004;
+                       CLC                                  ;87EC4D|18      |      ;
+                       ADC.W #$0028                         ;87EC4E|692800  |      ;
+                       CLC                                  ;87EC51|18      |      ;
+                       STA.B $04                            ;87EC52|8504    |000004;
+                       DEC.B $00                            ;87EC54|C600    |000000;
+                       BNE -                                ;87EC56|D0CE    |87EC26;
+                       LDA.W #$0006                         ;87EC58|A90600  |      ;
+                       STA.B $00                            ;87EC5B|8500    |000000;
+                       LDX.W #$0000                         ;87EC5D|A20000  |      ;
+                       STX.B $02                            ;87EC60|8602    |000002;
+                       STX.B $04                            ;87EC62|8604    |000004;
+ 
+                     - LDY.W #$0018                         ;87EC64|A01800  |      ;
+ 
+                    -- LDX.B $02                            ;87EC67|A602    |000002;
+                       LDA.L UNREACH_87EE99,X               ;87EC69|BF99EE87|87EE99;
+                       ORA.W #$0400                         ;87EC6D|090004  |      ;
+                       ORA.W #$2000                         ;87EC70|090020  |      ;
+                       LDX.B $04                            ;87EC73|A604    |000004;
+                       STA.L $7E2142,X                      ;87EC75|9F42217E|7E2142;
+                       LDX.B $02                            ;87EC79|A602    |000002;
+                       INX                                  ;87EC7B|E8      |      ;
+                       INX                                  ;87EC7C|E8      |      ;
+                       STX.B $02                            ;87EC7D|8602    |000002;
+                       LDX.B $04                            ;87EC7F|A604    |000004;
+                       INX                                  ;87EC81|E8      |      ;
+                       INX                                  ;87EC82|E8      |      ;
+                       STX.B $04                            ;87EC83|8604    |000004;
+                       DEY                                  ;87EC85|88      |      ;
+                       DEY                                  ;87EC86|88      |      ;
+                       BNE --                               ;87EC87|D0DE    |87EC67;
+                       LDA.B $04                            ;87EC89|A504    |000004;
+                       CLC                                  ;87EC8B|18      |      ;
+                       ADC.W #$0028                         ;87EC8C|692800  |      ;
+                       CLC                                  ;87EC8F|18      |      ;
+                       STA.B $04                            ;87EC90|8504    |000004;
+                       DEC.B $00                            ;87EC92|C600    |000000;
+                       BNE -                                ;87EC94|D0CE    |87EC64;
+                       LDA.W #$0010                         ;87EC96|A91000  |      ;
+                       STA.W Game_State_State               ;87EC99|8DA202  |8702A2;
+                       RTS                                  ;87EC9C|60      |      ;
+ 
  
        CODE_JP_87EC9D:
                        LDA.W #$0005                         ;87EC9D|A90500  |      ;
@@ -11499,6 +11919,8 @@
                        db $EC,$00,$ED,$00,$EE,$00,$EF,$00   ;87EE81|        |      ;
                        db $08,$01,$09,$01,$0A,$01,$0B,$01   ;87EE89|        |      ;
                        db $0C,$01,$0D,$01,$0E,$01,$0F,$01   ;87EE91|        |      ;
+ 
+       UNREACH_87EE99:
                        db $A0,$00,$A1,$00,$A2,$00,$A3,$00   ;87EE99|        |      ;
                        db $A4,$00,$A5,$00,$A6,$00,$A7,$00   ;87EEA1|        |000000;
                        db $A8,$00,$A9,$00,$AA,$00,$AB,$00   ;87EEA9|        |      ;
@@ -11562,7 +11984,7 @@
                        REP #$30                             ;87EF73|C230    |      ;
                        LDA.W #$0001                         ;87EF75|A90100  |      ;
                        STA.L $7E649F                        ;87EF78|8F9F647E|7E649F;
-                       LDA.L $7E38FE                        ;87EF7C|AFFE387E|7E38FE;
+                       LDA.L GameMode                       ;87EF7C|AFFE387E|7E38FE;
                        BNE +                                ;87EF80|D053    |87EFD5;
                        LDA.L $7E9458                        ;87EF82|AF58947E|7E9458;
                        PHA                                  ;87EF86|48      |      ;
@@ -11604,7 +12026,8 @@
                      + JSL.L CODE_FL_85D38F                 ;87EFD5|228FD385|85D38F;
                        LDA.W $04D6                          ;87EFD9|ADD604  |8704D6;
                        BEQ +                                ;87EFDC|F003    |87EFE1;
-                       db $4C,$8E,$F0                       ;87EFDE|        |87F08E;
+                       JMP.W CODE_JP_87F08E                 ;87EFDE|4C8EF0  |87F08E;
+ 
  
                      + LDA.W #$0000                         ;87EFE1|A90000  |      ;
                        STA.L $7E52D8                        ;87EFE4|8FD8527E|7E52D8;
@@ -11674,6 +12097,8 @@
  
        CODE_JP_87F08B:
                        JSR.W CODE_FN_87C424                 ;87F08B|2024C4  |87C424;
+ 
+       CODE_JP_87F08E:
                        STZ.B $AD                            ;87F08E|64AD    |0000AD;
                        STZ.B $A7                            ;87F090|64A7    |0000A7;
                        LDA.W #$000F                         ;87F092|A90F00  |      ;
@@ -11681,10 +12106,11 @@
                        LDA.W #$0004                         ;87F099|A90400  |      ;
                        STA.L $7E52E0                        ;87F09C|8FE0527E|7E52E0;
                        INC.W Game_State_State               ;87F0A0|EEA202  |8702A2;
-                       LDA.L $7E38FE                        ;87F0A3|AFFE387E|7E38FE;
+                       LDA.L GameMode                       ;87F0A3|AFFE387E|7E38FE;
                        CMP.W #$0001                         ;87F0A7|C90100  |      ;
                        BNE +                                ;87F0AA|D005    |87F0B1;
-                       db $AD,$92,$03,$D0,$1B               ;87F0AC|        |000392;
+                       LDA.W TimeTrial_Finished             ;87F0AC|AD9203  |870392;
+                       BNE ++                               ;87F0AF|D01B    |87F0CC;
  
                      + LDA.W $02A8                          ;87F0B1|ADA802  |8702A8;
                        CMP.W #$0001                         ;87F0B4|C90100  |      ;
@@ -11781,7 +12207,8 @@
        CODE_FN_87F176:
                        LDA.W $04D6                          ;87F176|ADD604  |8704D6;
                        BEQ +                                ;87F179|F003    |87F17E;
-                       db $4C,$39,$F2                       ;87F17B|        |87F239;
+                       JMP.W CODE_JP_87F239                 ;87F17B|4C39F2  |87F239;
+ 
  
                      + LDA.W $04D2                          ;87F17E|ADD204  |8704D2;
                        BEQ +                                ;87F181|F067    |87F1EA;
@@ -11820,7 +12247,7 @@
                        STA.L $7ED202                        ;87F1E2|8F02D27E|7ED202;
  
                     ++ REP #$20                             ;87F1E6|C220    |      ;
-                       BRA ++                               ;87F1E8|804F    |87F239;
+                       BRA CODE_JP_87F239                   ;87F1E8|804F    |87F239;
  
                      + LDA.L VS_Stage                       ;87F1EA|AFE2D17E|7ED1E2;
                        STA.W $0394                          ;87F1EE|8D9403  |870394;
@@ -11850,7 +12277,8 @@
                        STA.L $7ED1E6,X                      ;87F233|9FE6D17E|7ED1E6;
                        REP #$20                             ;87F237|C220    |      ;
  
-                    ++ RTS                                  ;87F239|60      |      ;
+       CODE_JP_87F239:
+                       RTS                                  ;87F239|60      |      ;
  
          DATA8_87F23A:
                        db $09,$0A,$0B,$0B                   ;87F23A|        |      ;
@@ -11913,44 +12341,53 @@
  
        CODE_FN_87F2B5:
                        LDA.W $04D6                          ;87F2B5|ADD604  |8704D6;
-                       BNE UNREACH_87F2EB                   ;87F2B8|D031    |87F2EB;
+                       BNE +                                ;87F2B8|D031    |87F2EB;
                        LDA.W $04D2                          ;87F2BA|ADD204  |8704D2;
-                       BEQ +                                ;87F2BD|F005    |87F2C4;
+                       BEQ ++                               ;87F2BD|F005    |87F2C4;
                        LDA.W $04D4                          ;87F2BF|ADD404  |8704D4;
-                       BEQ ++                               ;87F2C2|F00D    |87F2D1;
+                       BEQ +++                              ;87F2C2|F00D    |87F2D1;
  
-                     + LDA.L $7E944C                        ;87F2C4|AF4C947E|7E944C;
+                    ++ LDA.L $7E944C                        ;87F2C4|AF4C947E|7E944C;
                        DEC A                                ;87F2C8|3A      |      ;
                        STA.L $7E944C                        ;87F2C9|8F4C947E|7E944C;
-                       BEQ +                                ;87F2CD|F02B    |87F2FA;
-                       db $80,$0B                           ;87F2CF|        |87F2DC;
+                       BEQ ++                               ;87F2CD|F02B    |87F2FA;
+                       BRA ++++                             ;87F2CF|800B    |87F2DC;
  
-                    ++ LDA.L $7E944A                        ;87F2D1|AF4A947E|7E944A;
+ 
+                   +++ LDA.L $7E944A                        ;87F2D1|AF4A947E|7E944A;
                        DEC A                                ;87F2D5|3A      |      ;
                        STA.L $7E944A                        ;87F2D6|8F4A947E|7E944A;
-                       BEQ ++                               ;87F2DA|F033    |87F30F;
-                       db $A9,$01,$00,$8F,$50,$94,$7E,$9C   ;87F2DC|        |      ;
-                       db $7A,$03,$EE,$A2,$02,$80,$34       ;87F2E4|        |      ;
+                       BEQ +++                              ;87F2DA|F033    |87F30F;
  
-       UNREACH_87F2EB:
-                       db $A9,$02,$00,$8F,$50,$94,$7E,$9C   ;87F2EB|        |      ;
-                       db $7A,$03,$EE,$A2,$02,$80,$25       ;87F2F3|        |      ;
+                  ++++ LDA.W #$0001                         ;87F2DC|A90100  |      ;
+                       STA.L $7E9450                        ;87F2DF|8F50947E|7E9450;
+                       STZ.W $037A                          ;87F2E3|9C7A03  |87037A;
+                       INC.W Game_State_State               ;87F2E6|EEA202  |8702A2;
+                       BRA ++++                             ;87F2E9|8034    |87F31F;
  
-                     + LDA.W #$0003                         ;87F2FA|A90300  |      ;
+ 
+                     + LDA.W #$0002                         ;87F2EB|A90200  |      ;
+                       STA.L $7E9450                        ;87F2EE|8F50947E|7E9450;
+                       STZ.W $037A                          ;87F2F2|9C7A03  |87037A;
+                       INC.W Game_State_State               ;87F2F5|EEA202  |8702A2;
+                       BRA ++++                             ;87F2F8|8025    |87F31F;
+ 
+ 
+                    ++ LDA.W #$0003                         ;87F2FA|A90300  |      ;
                        STA.L $7E9450                        ;87F2FD|8F50947E|7E9450;
                        LDA.W #$0002                         ;87F301|A90200  |      ;
                        STA.W $037A                          ;87F304|8D7A03  |87037A;
                        LDA.W #$0015                         ;87F307|A91500  |      ;
                        STA.W Game_State_State               ;87F30A|8DA202  |8702A2;
-                       BRA +                                ;87F30D|8010    |87F31F;
+                       BRA ++++                             ;87F30D|8010    |87F31F;
  
-                    ++ LDA.W #$0004                         ;87F30F|A90400  |      ;
+                   +++ LDA.W #$0004                         ;87F30F|A90400  |      ;
                        STA.L $7E9450                        ;87F312|8F50947E|7E9450;
                        LDA.W #$0001                         ;87F316|A90100  |      ;
                        STA.W $037A                          ;87F319|8D7A03  |87037A;
                        INC.W Game_State_State               ;87F31C|EEA202  |8702A2;
  
-                     + JSL.L CODE_FL_86D7D8                 ;87F31F|22D8D786|86D7D8;
+                  ++++ JSL.L CODE_FL_86D7D8                 ;87F31F|22D8D786|86D7D8;
                        LDA.W #$0000                         ;87F323|A90000  |      ;
                        STA.L $7E3906                        ;87F326|8F06397E|7E3906;
                        STA.L $7E3908                        ;87F32A|8F08397E|7E3908;
@@ -11964,53 +12401,56 @@
                        RTS                                  ;87F338|60      |      ;
  
                      + LDA.W $04D6                          ;87F339|ADD604  |8704D6;
-                       BNE UNREACH_87F38D                   ;87F33C|D04F    |87F38D;
+                       BNE +                                ;87F33C|D04F    |87F38D;
                        LDA.W $04D2                          ;87F33E|ADD204  |8704D2;
-                       BEQ +                                ;87F341|F005    |87F348;
+                       BEQ ++                               ;87F341|F005    |87F348;
                        LDA.W $04D4                          ;87F343|ADD404  |8704D4;
-                       BEQ ++                               ;87F346|F01B    |87F363;
+                       BEQ +++                              ;87F346|F01B    |87F363;
  
-                     + LDA.L $7E9454                        ;87F348|AF54947E|7E9454;
+                    ++ LDA.L $7E9454                        ;87F348|AF54947E|7E9454;
                        DEC A                                ;87F34C|3A      |      ;
                        STA.L $7E9454                        ;87F34D|8F54947E|7E9454;
-                       BNE +                                ;87F351|D02B    |87F37E;
+                       BNE ++                               ;87F351|D02B    |87F37E;
                        LDA.L $7E9458                        ;87F353|AF58947E|7E9458;
                        CMP.W #$0063                         ;87F357|C96300  |      ;
-                       BEQ +++                              ;87F35A|F005    |87F361;
+                       BEQ ++++                             ;87F35A|F005    |87F361;
                        INC A                                ;87F35C|1A      |      ;
                        STA.L $7E9458                        ;87F35D|8F58947E|7E9458;
  
-                   +++ BRA +++                              ;87F361|8039    |87F39C;
+                  ++++ BRA ++++                             ;87F361|8039    |87F39C;
  
-                    ++ LDA.L $7E9456                        ;87F363|AF56947E|7E9456;
+                   +++ LDA.L $7E9456                        ;87F363|AF56947E|7E9456;
                        DEC A                                ;87F367|3A      |      ;
                        STA.L $7E9456                        ;87F368|8F56947E|7E9456;
-                       BNE +                                ;87F36C|D010    |87F37E;
+                       BNE ++                               ;87F36C|D010    |87F37E;
                        LDA.L $7E945A                        ;87F36E|AF5A947E|7E945A;
                        CMP.W #$0063                         ;87F372|C96300  |      ;
-                       BEQ ++                               ;87F375|F005    |87F37C;
+                       BEQ +++                              ;87F375|F005    |87F37C;
                        INC A                                ;87F377|1A      |      ;
                        STA.L $7E945A                        ;87F378|8F5A947E|7E945A;
  
-                    ++ BRA +++                              ;87F37C|801E    |87F39C;
+                   +++ BRA ++++                             ;87F37C|801E    |87F39C;
  
-                     + LDA.W #$0001                         ;87F37E|A90100  |      ;
+                    ++ LDA.W #$0001                         ;87F37E|A90100  |      ;
                        STA.L $7E9452                        ;87F381|8F52947E|7E9452;
                        STZ.W $037A                          ;87F385|9C7A03  |87037A;
                        INC.W Game_State_State               ;87F388|EEA202  |8702A2;
-                       BRA +                                ;87F38B|801F    |87F3AC;
+                       BRA ++                               ;87F38B|801F    |87F3AC;
  
-       UNREACH_87F38D:
-                       db $A9,$02,$00,$8F,$52,$94,$7E,$9C   ;87F38D|        |      ;
-                       db $7A,$03,$EE,$A2,$02,$80,$10       ;87F395|        |      ;
+                     + LDA.W #$0002                         ;87F38D|A90200  |      ;
+                       STA.L $7E9452                        ;87F390|8F52947E|7E9452;
+                       STZ.W $037A                          ;87F394|9C7A03  |87037A;
+                       INC.W Game_State_State               ;87F397|EEA202  |8702A2;
+                       BRA ++                               ;87F39A|8010    |87F3AC;
  
-                   +++ LDA.W #$0000                         ;87F39C|A90000  |      ;
+ 
+                  ++++ LDA.W #$0000                         ;87F39C|A90000  |      ;
                        STA.L $7E944E                        ;87F39F|8F4E947E|7E944E;
                        LDA.W #$0002                         ;87F3A3|A90200  |      ;
                        STA.W $037A                          ;87F3A6|8D7A03  |87037A;
                        INC.W Game_State_State               ;87F3A9|EEA202  |8702A2;
  
-                     + JSL.L CODE_FL_86D7D8                 ;87F3AC|22D8D786|86D7D8;
+                    ++ JSL.L CODE_FL_86D7D8                 ;87F3AC|22D8D786|86D7D8;
                        LDA.W #$0005                         ;87F3B0|A90500  |      ;
                        STA.W $1988                          ;87F3B3|8D8819  |871988;
                        LDA.W #$0000                         ;87F3B6|A90000  |      ;
@@ -12018,72 +12458,265 @@
                        STA.L $7E3908                        ;87F3BD|8F08397E|7E3908;
                        RTS                                  ;87F3C1|60      |      ;
  
-       UNREACH_87F3C2:
-                       db $C2,$30,$AF,$04,$39,$7E,$0A,$AA   ;87F3C2|        |      ;
-                       db $FC,$CE,$F3,$60,$D8,$F3,$1E,$F4   ;87F3CA|        |87F3CE;
-                       db $3D,$F4,$5C,$F4,$7B,$F4,$22,$2D   ;87F3D2|        |005CF4;
-                       db $BB,$80,$A6,$E1,$8C,$00,$5D,$7F   ;87F3DA|        |      ;
-                       db $A0,$1E,$00,$A2,$00,$00,$BF,$00   ;87F3E2|        |      ;
-                       db $F4,$87,$9F,$18,$87,$7E,$E8,$88   ;87F3EA|        |009F87;
-                       db $E8,$88,$D0,$F2,$AF,$04,$39,$7E   ;87F3F2|        |      ;
-                       db $1A,$8F,$04,$39,$7E,$60,$5A,$6B   ;87F3FA|        |      ;
-                       db $9C,$66,$DD,$5D,$B8,$34,$B8,$34   ;87F402|        |00DD66;
+          CODE_87F3C2:
+                       REP #$30                             ;87F3C2|C230    |      ;
+                       LDA.L $7E3904                        ;87F3C4|AF04397E|7E3904;
+                       ASL A                                ;87F3C8|0A      |      ;
+                       TAX                                  ;87F3C9|AA      |      ;
+                       JSR.W (CODE_87F3CE,X)                ;87F3CA|FCCEF3  |87F3CE;
+                       RTS                                  ;87F3CD|60      |      ;
+ 
+ 
+          CODE_87F3CE:
+                       CLD                                  ;87F3CE|D8      |      ;
+                       SBC.B ($1E,S),Y                      ;87F3CF|F31E    |00001E;
+                       PEA.W CODE_87F43D                    ;87F3D1|F43DF4  |87F43D;
+                       JML.L $F47BF4                        ;87F3D4|5CF47BF4|F47BF4;
+ 
+                       JSL.L StartDecompression             ;87F3D8|222DBB80|80BB2D;
+                       dl UNREACH_8CE1A6                    ;87F3DC|        |8CE1A6;
+                       dl $7F5D00                           ;87F3DF|        |7F5D00;
+                       LDY.W #$001E                         ;87F3E2|A01E00  |      ;
+                       LDX.W #$0000                         ;87F3E5|A20000  |      ;
+ 
+                     - LDA.L CODE_87F400,X                  ;87F3E8|BF00F487|87F400;
+                       STA.L $7E8718,X                      ;87F3EC|9F18877E|7E8718;
+                       INX                                  ;87F3F0|E8      |      ;
+                       DEY                                  ;87F3F1|88      |      ;
+                       INX                                  ;87F3F2|E8      |      ;
+                       DEY                                  ;87F3F3|88      |      ;
+                       BNE -                                ;87F3F4|D0F2    |87F3E8;
+                       LDA.L $7E3904                        ;87F3F6|AF04397E|7E3904;
+                       INC A                                ;87F3FA|1A      |      ;
+                       STA.L $7E3904                        ;87F3FB|8F04397E|7E3904;
+                       RTS                                  ;87F3FF|60      |      ;
+ 
+ 
+          CODE_87F400:
+                       PHY                                  ;87F400|5A      |      ;
+                       RTL                                  ;87F401|6B      |      ;
+ 
+                       db $9C,$66,$DD,$5D,$B8,$34,$B8,$34   ;87F402|        |      ;
                        db $B8,$34,$B8,$34,$B8,$34,$B8,$34   ;87F40A|        |      ;
                        db $B8,$34,$D2,$38,$8F,$2C,$D6,$5A   ;87F412|        |      ;
-                       db $D6,$5A,$00,$00,$8B,$4B,$AB,$A0   ;87F41A|        |00005A;
-                       db $2B,$F4,$22,$CA,$A0,$80,$AB,$80   ;87F422|        |      ;
-                       db $08,$00,$5D,$7F,$00,$02,$80,$00   ;87F42A|        |      ;
-                       db $2A,$AF,$04,$39,$7E,$1A,$8F,$04   ;87F432|        |      ;
-                       db $39,$7E,$60,$8B,$4B,$AB,$A0,$4A   ;87F43A|        |00607E;
-                       db $F4,$22,$CA,$A0,$80,$AB,$80,$08   ;87F442|        |00CA22;
+                       db $D6,$5A,$00,$00                   ;87F41A|        |      ;
+                       PHB                                  ;87F41E|8B      |      ;
+                       PHK                                  ;87F41F|4B      |      ;
+                       PLB                                  ;87F420|AB      |      ;
+                       LDY.W #$F42B                         ;87F421|A02BF4  |      ;
+                       JSL.L DMA_QueueVRAMCommand           ;87F424|22CAA080|80A0CA;
+                       PLB                                  ;87F428|AB      |      ;
+                       BRA +                                ;87F429|8008    |87F433;
+ 
+                       db $00,$5D,$7F,$00,$02,$80,$00,$2A   ;87F42B|        |      ;
+ 
+                     + LDA.L $7E3904                        ;87F433|AF04397E|7E3904;
+                       INC A                                ;87F437|1A      |      ;
+                       STA.L $7E3904                        ;87F438|8F04397E|7E3904;
+                       RTS                                  ;87F43C|60      |      ;
+ 
+ 
+          CODE_87F43D:
+                       PHB                                  ;87F43D|8B      |      ;
+                       PHK                                  ;87F43E|4B      |      ;
+                       PLB                                  ;87F43F|AB      |      ;
+                       LDY.W #$F44A                         ;87F440|A04AF4  |      ;
+                       JSL.L DMA_QueueVRAMCommand           ;87F443|22CAA080|80A0CA;
+                       PLB                                  ;87F447|AB      |      ;
+                       BRA +                                ;87F448|8008    |87F452;
+ 
                        db $00,$5F,$7F,$00,$02,$80,$00,$2B   ;87F44A|        |      ;
-                       db $AF,$04,$39,$7E,$1A,$8F,$04,$39   ;87F452|        |7E3904;
-                       db $7E,$60,$8B,$4B,$AB,$A0,$69,$F4   ;87F45A|        |008B60;
-                       db $22,$CA,$A0,$80,$AB,$80,$08,$00   ;87F462|        |80A0CA;
-                       db $61,$7F,$00,$02,$80,$00,$2C,$AF   ;87F46A|        |00007F;
-                       db $04,$39,$7E,$1A,$8F,$04,$39,$7E   ;87F472|        |000039;
-                       db $60,$8B,$4B,$AB,$A0,$88,$F4,$22   ;87F47A|        |      ;
-                       db $CA,$A0,$80,$AB,$80,$08,$00,$63   ;87F482|        |      ;
-                       db $7F,$00,$03,$80,$00,$2D,$A9,$00   ;87F48A|        |800300;
-                       db $00,$8F,$04,$39,$7E,$A9,$F5,$00   ;87F492|        |      ;
-                       db $8D,$88,$19,$A9,$0A,$00,$8D,$A2   ;87F49A|        |001988;
-                       db $02,$60,$C2,$30,$A5,$AD,$C9,$01   ;87F4A2|        |      ;
-                       db $00,$D0,$09,$A9,$F4,$00,$8D,$88   ;87F4AA|        |      ;
-                       db $19,$EE,$A2,$02,$60,$C2,$30,$AF   ;87F4B2|        |00A2EE;
-                       db $04,$39,$7E,$0A,$AA,$FC,$C3,$F4   ;87F4BA|        |000039;
-                       db $60,$C9,$F4,$DD,$F4,$FC,$F4,$22   ;87F4C2|        |      ;
-                       db $2D,$BB,$80,$13,$E8,$8C,$00,$5D   ;87F4CA|        |0080BB;
-                       db $7F,$AF,$04,$39,$7E,$1A,$8F,$04   ;87F4D2|        |3904AF;
-                       db $39,$7E,$60,$8B,$4B,$AB,$A0,$EA   ;87F4DA|        |00607E;
-                       db $F4,$22,$CA,$A0,$80,$AB,$80,$08   ;87F4E2|        |00CA22;
+ 
+                     + LDA.L $7E3904                        ;87F452|AF04397E|7E3904;
+                       INC A                                ;87F456|1A      |      ;
+                       STA.L $7E3904                        ;87F457|8F04397E|7E3904;
+                       RTS                                  ;87F45B|60      |      ;
+ 
+                       PHB                                  ;87F45C|8B      |      ;
+                       PHK                                  ;87F45D|4B      |      ;
+                       PLB                                  ;87F45E|AB      |      ;
+                       LDY.W #$F469                         ;87F45F|A069F4  |      ;
+                       JSL.L DMA_QueueVRAMCommand           ;87F462|22CAA080|80A0CA;
+                       PLB                                  ;87F466|AB      |      ;
+                       BRA +                                ;87F467|8008    |87F471;
+ 
+                       db $00,$61,$7F,$00,$02,$80,$00,$2C   ;87F469|        |      ;
+ 
+                     + LDA.L $7E3904                        ;87F471|AF04397E|7E3904;
+                       INC A                                ;87F475|1A      |      ;
+                       STA.L $7E3904                        ;87F476|8F04397E|7E3904;
+                       RTS                                  ;87F47A|60      |      ;
+ 
+                       PHB                                  ;87F47B|8B      |      ;
+                       PHK                                  ;87F47C|4B      |      ;
+                       PLB                                  ;87F47D|AB      |      ;
+                       LDY.W #$F488                         ;87F47E|A088F4  |      ;
+                       JSL.L DMA_QueueVRAMCommand           ;87F481|22CAA080|80A0CA;
+                       PLB                                  ;87F485|AB      |      ;
+                       BRA +                                ;87F486|8008    |87F490;
+ 
+                       db $00,$63,$7F,$00,$03,$80,$00,$2D   ;87F488|        |      ;
+ 
+                     + LDA.W #$0000                         ;87F490|A90000  |      ;
+                       STA.L $7E3904                        ;87F493|8F04397E|7E3904;
+                       LDA.W #$00F5                         ;87F497|A9F500  |      ;
+                       STA.W $1988                          ;87F49A|8D8819  |001988;
+                       LDA.W #$000A                         ;87F49D|A90A00  |      ;
+                       STA.W Game_State_State               ;87F4A0|8DA202  |0002A2;
+                       RTS                                  ;87F4A3|60      |      ;
+ 
+ 
+          CODE_87F4A4:
+                       REP #$30                             ;87F4A4|C230    |      ;
+                       LDA.B $AD                            ;87F4A6|A5AD    |0000AD;
+                       CMP.W #$0001                         ;87F4A8|C90100  |      ;
+                       BNE +                                ;87F4AB|D009    |87F4B6;
+                       LDA.W #$00F4                         ;87F4AD|A9F400  |      ;
+                       STA.W $1988                          ;87F4B0|8D8819  |001988;
+                       INC.W Game_State_State               ;87F4B3|EEA202  |0002A2;
+ 
+                     + RTS                                  ;87F4B6|60      |      ;
+ 
+ 
+          CODE_87F4B7:
+                       REP #$30                             ;87F4B7|C230    |      ;
+                       LDA.L $7E3904                        ;87F4B9|AF04397E|7E3904;
+                       ASL A                                ;87F4BD|0A      |      ;
+                       TAX                                  ;87F4BE|AA      |      ;
+                       JSR.W (CODE_87F4C3,X)                ;87F4BF|FCC3F4  |87F4C3;
+                       RTS                                  ;87F4C2|60      |      ;
+ 
+ 
+          CODE_87F4C3:
+                       CMP.W #$DDF4                         ;87F4C3|C9F4DD  |      ;
+                       PEA.W DATA8_00F4FC                   ;87F4C6|F4FCF4  |00F4FC;
+                       JSL.L StartDecompression             ;87F4C9|222DBB80|80BB2D;
+                       dl CompGFX_PushAnyKeyTimeOver        ;87F4CD|        |8CE813;
+                       dl $7F5D00                           ;87F4D0|        |7F5D00;
+                       LDA.L $7E3904                        ;87F4D3|AF04397E|7E3904;
+                       INC A                                ;87F4D7|1A      |      ;
+                       STA.L $7E3904                        ;87F4D8|8F04397E|7E3904;
+                       RTS                                  ;87F4DC|60      |      ;
+ 
+                       PHB                                  ;87F4DD|8B      |      ;
+                       PHK                                  ;87F4DE|4B      |      ;
+                       PLB                                  ;87F4DF|AB      |      ;
+                       LDY.W #$F4EA                         ;87F4E0|A0EAF4  |      ;
+                       JSL.L DMA_QueueVRAMCommand           ;87F4E3|22CAA080|80A0CA;
+                       PLB                                  ;87F4E7|AB      |      ;
+                       BRA +                                ;87F4E8|8008    |87F4F2;
+ 
                        db $00,$63,$7F,$00,$02,$80,$00,$03   ;87F4EA|        |      ;
-                       db $AF,$04,$39,$7E,$1A,$8F,$04,$39   ;87F4F2|        |7E3904;
-                       db $7E,$60,$8B,$4B,$AB,$A0,$09,$F5   ;87F4FA|        |008B60;
-                       db $22,$CA,$A0,$80,$AB,$80,$08,$00   ;87F502|        |80A0CA;
-                       db $65,$7F,$80,$01,$80,$00,$04,$A9   ;87F50A|        |00007F;
-                       db $01,$00,$8F,$0A,$39,$7E,$8F,$0C   ;87F512|        |000000;
-                       db $39,$7E,$A9,$00,$00,$8F,$04,$39   ;87F51A|        |00A97E;
-                       db $7E,$64,$A7,$64,$AD,$9C,$08,$04   ;87F522|        |00A764;
-                       db $9C,$0A,$04,$9C,$1C,$04,$EE,$A2   ;87F52A|        |00040A;
-                       db $02,$60,$C2,$30,$A5,$AD,$C9,$02   ;87F532|        |      ;
-                       db $00,$D0,$18,$22,$02,$C6,$80,$A9   ;87F53A|        |      ;
-                       db $F5,$00,$8D,$88,$19,$A9,$00,$00   ;87F542|        |000000;
-                       db $8F,$0A,$39,$7E,$8F,$0C,$39,$7E   ;87F54A|        |7E390A;
-                       db $EE,$A2,$02,$60,$C2,$30,$8B,$4B   ;87F552|        |0002A2;
-                       db $AB,$AE,$1C,$04,$BD,$B1,$C3,$29   ;87F55A|        |      ;
-                       db $FF,$00,$C9,$80,$00,$D0,$11,$EE   ;87F562|        |80C900;
-                       db $A2,$02,$A9,$7E,$00,$8D,$8A,$19   ;87F56A|        |      ;
-                       db $A9,$AE,$00,$8D,$8C,$19,$AB,$60   ;87F572|        |      ;
-                       db $18,$6D,$08,$04,$29,$FF,$00,$8D   ;87F57A|        |      ;
-                       db $08,$04,$8D,$0A,$04,$AD,$1C,$04   ;87F582|        |      ;
-                       db $1A,$8D,$1C,$04,$AB,$60,$C2,$30   ;87F58A|        |      ;
-                       db $C2,$20,$8B,$A9,$82,$00,$48,$AB   ;87F592|        |      ;
-                       db $AC,$1C,$04,$B9,$8B,$91,$F0,$0F   ;87F59A|        |00041C;
-                       db $C9,$00,$80,$F0,$15,$18,$6D,$08   ;87F5A2|        |      ;
-                       db $04,$8D,$08,$04,$8D,$0A,$04,$EE   ;87F5AA|        |00008D;
-                       db $1C,$04,$EE,$1C,$04,$C2,$20,$AB   ;87F5B2|        |00EE04;
-                       db $AB,$60,$9C,$1C,$04,$A9,$07,$00   ;87F5BA|        |      ;
-                       db $8D,$A2,$02,$C2,$20,$AB,$AB,$60   ;87F5C2|        |0002A2;
+ 
+                     + LDA.L $7E3904                        ;87F4F2|AF04397E|7E3904;
+                       INC A                                ;87F4F6|1A      |      ;
+                       STA.L $7E3904                        ;87F4F7|8F04397E|7E3904;
+                       RTS                                  ;87F4FB|60      |      ;
+ 
+                       PHB                                  ;87F4FC|8B      |      ;
+                       PHK                                  ;87F4FD|4B      |      ;
+                       PLB                                  ;87F4FE|AB      |      ;
+                       LDY.W #$F509                         ;87F4FF|A009F5  |      ;
+                       JSL.L DMA_QueueVRAMCommand           ;87F502|22CAA080|80A0CA;
+                       PLB                                  ;87F506|AB      |      ;
+                       BRA +                                ;87F507|8008    |87F511;
+ 
+                       db $00,$65,$7F,$80,$01,$80,$00,$04   ;87F509|        |      ;
+ 
+                     + LDA.W #$0001                         ;87F511|A90100  |      ;
+                       STA.L $7E390A                        ;87F514|8F0A397E|7E390A;
+                       STA.L $7E390C                        ;87F518|8F0C397E|7E390C;
+                       LDA.W #$0000                         ;87F51C|A90000  |      ;
+                       STA.L $7E3904                        ;87F51F|8F04397E|7E3904;
+                       STZ.B $A7                            ;87F523|64A7    |0000A7;
+                       STZ.B $AD                            ;87F525|64AD    |0000AD;
+                       STZ.W $0408                          ;87F527|9C0804  |000408;
+                       STZ.W $040A                          ;87F52A|9C0A04  |00040A;
+                       STZ.W $041C                          ;87F52D|9C1C04  |00041C;
+                       INC.W Game_State_State               ;87F530|EEA202  |0002A2;
+                       RTS                                  ;87F533|60      |      ;
+ 
+ 
+          CODE_87F534:
+                       REP #$30                             ;87F534|C230    |      ;
+                       LDA.B $AD                            ;87F536|A5AD    |0000AD;
+                       CMP.W #$0002                         ;87F538|C90200  |      ;
+                       BNE +                                ;87F53B|D018    |87F555;
+                       JSL.L CODE_FL_80C602                 ;87F53D|2202C680|80C602;
+                       LDA.W #$00F5                         ;87F541|A9F500  |      ;
+                       STA.W $1988                          ;87F544|8D8819  |001988;
+                       LDA.W #$0000                         ;87F547|A90000  |      ;
+                       STA.L $7E390A                        ;87F54A|8F0A397E|7E390A;
+                       STA.L $7E390C                        ;87F54E|8F0C397E|7E390C;
+                       INC.W Game_State_State               ;87F552|EEA202  |0002A2;
+ 
+                     + RTS                                  ;87F555|60      |      ;
+ 
+ 
+          CODE_87F556:
+                       REP #$30                             ;87F556|C230    |      ;
+                       PHB                                  ;87F558|8B      |      ;
+                       PHK                                  ;87F559|4B      |      ;
+                       PLB                                  ;87F55A|AB      |      ;
+                       LDX.W $041C                          ;87F55B|AE1C04  |00041C;
+                       LDA.W DATA8_00C3B1,X                 ;87F55E|BDB1C3  |00C3B1;
+                       AND.W #$00FF                         ;87F561|29FF00  |      ;
+                       CMP.W #$0080                         ;87F564|C98000  |      ;
+                       BNE +                                ;87F567|D011    |87F57A;
+                       INC.W Game_State_State               ;87F569|EEA202  |0002A2;
+                       LDA.W #$007E                         ;87F56C|A97E00  |      ;
+                       STA.W $198A                          ;87F56F|8D8A19  |00198A;
+                       LDA.W #$00AE                         ;87F572|A9AE00  |      ;
+                       STA.W $198C                          ;87F575|8D8C19  |00198C;
+                       PLB                                  ;87F578|AB      |      ;
+                       RTS                                  ;87F579|60      |      ;
+ 
+ 
+                     + CLC                                  ;87F57A|18      |      ;
+                       ADC.W $0408                          ;87F57B|6D0804  |000408;
+                       AND.W #$00FF                         ;87F57E|29FF00  |      ;
+                       STA.W $0408                          ;87F581|8D0804  |000408;
+                       STA.W $040A                          ;87F584|8D0A04  |00040A;
+                       LDA.W $041C                          ;87F587|AD1C04  |00041C;
+                       INC A                                ;87F58A|1A      |      ;
+                       STA.W $041C                          ;87F58B|8D1C04  |00041C;
+                       PLB                                  ;87F58E|AB      |      ;
+                       RTS                                  ;87F58F|60      |      ;
+ 
+ 
+          CODE_87F590:
+                       REP #$30                             ;87F590|C230    |      ;
+                       REP #$20                             ;87F592|C220    |      ;
+                       PHB                                  ;87F594|8B      |      ;
+                       LDA.W #$0082                         ;87F595|A98200  |      ;
+                       PHA                                  ;87F598|48      |      ;
+                       PLB                                  ;87F599|AB      |      ;
+                       LDY.W $041C                          ;87F59A|AC1C04  |00041C;
+                       LDA.W CODE_00918B,Y                  ;87F59D|B98B91  |00918B;
+                       BEQ +                                ;87F5A0|F00F    |87F5B1;
+                       CMP.W #$8000                         ;87F5A2|C90080  |      ;
+                       BEQ ++                               ;87F5A5|F015    |87F5BC;
+                       CLC                                  ;87F5A7|18      |      ;
+                       ADC.W $0408                          ;87F5A8|6D0804  |000408;
+                       STA.W $0408                          ;87F5AB|8D0804  |000408;
+                       STA.W $040A                          ;87F5AE|8D0A04  |00040A;
+ 
+                     + INC.W $041C                          ;87F5B1|EE1C04  |00041C;
+                       INC.W $041C                          ;87F5B4|EE1C04  |00041C;
+                       REP #$20                             ;87F5B7|C220    |      ;
+                       PLB                                  ;87F5B9|AB      |      ;
+                       PLB                                  ;87F5BA|AB      |      ;
+                       RTS                                  ;87F5BB|60      |      ;
+ 
+ 
+                    ++ STZ.W $041C                          ;87F5BC|9C1C04  |00041C;
+                       LDA.W #$0007                         ;87F5BF|A90700  |      ;
+                       STA.W Game_State_State               ;87F5C2|8DA202  |0002A2;
+                       REP #$20                             ;87F5C5|C220    |      ;
+                       PLB                                  ;87F5C7|AB      |      ;
+                       PLB                                  ;87F5C8|AB      |      ;
+                       RTS                                  ;87F5C9|60      |      ;
+ 
  
           CODE_87F5CA:
                        JSL.L BlankScreen                    ;87F5CA|22F79C80|809CF7;
@@ -12394,7 +13027,7 @@
                        RTS                                  ;87F8D2|60      |      ;
  
                      + LDY.W #$0003                         ;87F8D3|A00300  |      ;
-                       JSL.L CODE_FL_80AF18                 ;87F8D6|2218AF80|80AF18;
+                       JSL.L DoFadeOut                      ;87F8D6|2218AF80|80AF18;
                        BCC +                                ;87F8DA|9042    |87F91E;
                        JSL.L CODE_FL_80A145                 ;87F8DC|2245A180|80A145;
                        REP #$20                             ;87F8E0|C220    |      ;
@@ -12758,8 +13391,11 @@
  
                    +++ DEX                                  ;87FBE3|CA      |      ;
                        BNE +++                              ;87FBE4|D009    |87FBEF;
-                       db $AD,$BC,$02,$C9,$0A,$00,$F0,$09   ;87FBE6|        |0002BC;
-                       db $60                               ;87FBEE|        |      ;
+                       LDA.W Character_2P                   ;87FBE6|ADBC02  |0002BC;
+                       CMP.W #$000A                         ;87FBE9|C90A00  |      ;
+                       BEQ ++++                             ;87FBEC|F009    |87FBF7;
+                       RTS                                  ;87FBEE|60      |      ;
+ 
  
                    +++ LDA.W Character_2P                   ;87FBEF|ADBC02  |0002BC;
                        CMP.W #$000B                         ;87FBF2|C90B00  |      ;

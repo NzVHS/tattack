@@ -1240,176 +1240,227 @@
                        STA.L $001A1B                        ;899FF7|8F1B1A00|001A1B;
  
                     ++ LDA.L $001A1D                        ;899FFB|AF1D1A00|001A1D;
-                       BNE UNREACH_89A010                   ;899FFF|D00F    |89A010;
+                       BNE +                                ;899FFF|D00F    |89A010;
                        LDA.L $0019DD                        ;89A001|AFDD1900|0019DD;
-                       BEQ +                                ;89A005|F00E    |89A015;
-                       db $A8,$A2,$1E,$00,$20,$B8,$A1,$80   ;89A007|        |      ;
-                       db $05                               ;89A00F|        |00003A;
+                       BEQ ++                               ;89A005|F00E    |89A015;
+                       TAY                                  ;89A007|A8      |      ;
+                       LDX.W #$001E                         ;89A008|A21E00  |      ;
+                       JSR.W CODE_FN_89A1B8                 ;89A00B|20B8A1  |89A1B8;
+                       BRA ++                               ;89A00E|8005    |89A015;
  
-       UNREACH_89A010:
-                       db $3A,$8F,$1D,$1A,$00               ;89A010|        |      ;
  
-                     + LDA.L $001A1F                        ;89A015|AF1F1A00|001A1F;
-                       BNE UNREACH_89A02A                   ;89A019|D00F    |89A02A;
+                     + DEC A                                ;89A010|3A      |      ;
+                       STA.L $001A1D                        ;89A011|8F1D1A00|001A1D;
+ 
+                    ++ LDA.L $001A1F                        ;89A015|AF1F1A00|001A1F;
+                       BNE +                                ;89A019|D00F    |89A02A;
                        LDA.L $0019DF                        ;89A01B|AFDF1900|0019DF;
-                       BEQ +                                ;89A01F|F00E    |89A02F;
-                       db $A8,$A2,$20,$00,$20,$B8,$A1,$80   ;89A021|        |      ;
-                       db $05                               ;89A029|        |00003A;
+                       BEQ ++                               ;89A01F|F00E    |89A02F;
+                       TAY                                  ;89A021|A8      |      ;
+                       LDX.W #$0020                         ;89A022|A22000  |      ;
+                       JSR.W CODE_FN_89A1B8                 ;89A025|20B8A1  |89A1B8;
+                       BRA ++                               ;89A028|8005    |89A02F;
  
-       UNREACH_89A02A:
-                       db $3A,$8F,$1F,$1A,$00               ;89A02A|        |      ;
  
-                     + LDA.L $001A21                        ;89A02F|AF211A00|001A21;
-                       BNE UNREACH_89A044                   ;89A033|D00F    |89A044;
+                     + DEC A                                ;89A02A|3A      |      ;
+                       STA.L $001A1F                        ;89A02B|8F1F1A00|001A1F;
+ 
+                    ++ LDA.L $001A21                        ;89A02F|AF211A00|001A21;
+                       BNE +                                ;89A033|D00F    |89A044;
                        LDA.L $0019E1                        ;89A035|AFE11900|0019E1;
-                       BEQ +                                ;89A039|F00E    |89A049;
-                       db $A8,$A2,$22,$00,$20,$B8,$A1,$80   ;89A03B|        |      ;
-                       db $05                               ;89A043|        |00003A;
+                       BEQ ++                               ;89A039|F00E    |89A049;
+                       TAY                                  ;89A03B|A8      |      ;
+                       LDX.W #$0022                         ;89A03C|A22200  |      ;
+                       JSR.W CODE_FN_89A1B8                 ;89A03F|20B8A1  |89A1B8;
+                       BRA ++                               ;89A042|8005    |89A049;
  
-       UNREACH_89A044:
-                       db $3A,$8F,$21,$1A,$00               ;89A044|        |      ;
  
-                     + LDA.L $001A23                        ;89A049|AF231A00|001A23;
-                       BNE UNREACH_89A05E                   ;89A04D|D00F    |89A05E;
+                     + DEC A                                ;89A044|3A      |      ;
+                       STA.L $001A21                        ;89A045|8F211A00|001A21;
+ 
+                    ++ LDA.L $001A23                        ;89A049|AF231A00|001A23;
+                       BNE +                                ;89A04D|D00F    |89A05E;
                        LDA.L $0019E3                        ;89A04F|AFE31900|0019E3;
-                       BEQ +                                ;89A053|F00E    |89A063;
-                       db $A8,$A2,$24,$00,$20,$B8,$A1,$80   ;89A055|        |      ;
-                       db $05                               ;89A05D|        |00003A;
+                       BEQ ++                               ;89A053|F00E    |89A063;
+                       TAY                                  ;89A055|A8      |      ;
+                       LDX.W #$0024                         ;89A056|A22400  |      ;
+                       JSR.W CODE_FN_89A1B8                 ;89A059|20B8A1  |89A1B8;
+                       BRA ++                               ;89A05C|8005    |89A063;
  
-       UNREACH_89A05E:
-                       db $3A,$8F,$23,$1A,$00               ;89A05E|        |      ;
  
-                     + LDA.L $001A25                        ;89A063|AF251A00|001A25;
-                       BNE UNREACH_89A078                   ;89A067|D00F    |89A078;
+                     + DEC A                                ;89A05E|3A      |      ;
+                       STA.L $001A23                        ;89A05F|8F231A00|001A23;
+ 
+                    ++ LDA.L $001A25                        ;89A063|AF251A00|001A25;
+                       BNE +                                ;89A067|D00F    |89A078;
                        LDA.L $0019E5                        ;89A069|AFE51900|0019E5;
-                       BEQ +                                ;89A06D|F00E    |89A07D;
-                       db $A8,$A2,$26,$00,$20,$B8,$A1,$80   ;89A06F|        |      ;
-                       db $05                               ;89A077|        |00003A;
+                       BEQ ++                               ;89A06D|F00E    |89A07D;
+                       TAY                                  ;89A06F|A8      |      ;
+                       LDX.W #$0026                         ;89A070|A22600  |      ;
+                       JSR.W CODE_FN_89A1B8                 ;89A073|20B8A1  |89A1B8;
+                       BRA ++                               ;89A076|8005    |89A07D;
  
-       UNREACH_89A078:
-                       db $3A,$8F,$25,$1A,$00               ;89A078|        |      ;
  
-                     + LDA.L $001A27                        ;89A07D|AF271A00|001A27;
-                       BNE UNREACH_89A092                   ;89A081|D00F    |89A092;
+                     + DEC A                                ;89A078|3A      |      ;
+                       STA.L $001A25                        ;89A079|8F251A00|001A25;
+ 
+                    ++ LDA.L $001A27                        ;89A07D|AF271A00|001A27;
+                       BNE +                                ;89A081|D00F    |89A092;
                        LDA.L $0019E7                        ;89A083|AFE71900|0019E7;
-                       BEQ +                                ;89A087|F00E    |89A097;
-                       db $A8,$A2,$28,$00,$20,$B8,$A1,$80   ;89A089|        |      ;
-                       db $05                               ;89A091|        |00003A;
+                       BEQ ++                               ;89A087|F00E    |89A097;
+                       TAY                                  ;89A089|A8      |      ;
+                       LDX.W #$0028                         ;89A08A|A22800  |      ;
+                       JSR.W CODE_FN_89A1B8                 ;89A08D|20B8A1  |89A1B8;
+                       BRA ++                               ;89A090|8005    |89A097;
  
-       UNREACH_89A092:
-                       db $3A,$8F,$27,$1A,$00               ;89A092|        |      ;
  
-                     + LDA.L $001A29                        ;89A097|AF291A00|001A29;
-                       BNE UNREACH_89A0AC                   ;89A09B|D00F    |89A0AC;
+                     + DEC A                                ;89A092|3A      |      ;
+                       STA.L $001A27                        ;89A093|8F271A00|001A27;
+ 
+                    ++ LDA.L $001A29                        ;89A097|AF291A00|001A29;
+                       BNE +                                ;89A09B|D00F    |89A0AC;
                        LDA.L $0019E9                        ;89A09D|AFE91900|0019E9;
-                       BEQ +                                ;89A0A1|F00E    |89A0B1;
-                       db $A8,$A2,$2A,$00,$20,$B8,$A1,$80   ;89A0A3|        |      ;
-                       db $05                               ;89A0AB|        |00003A;
+                       BEQ ++                               ;89A0A1|F00E    |89A0B1;
+                       TAY                                  ;89A0A3|A8      |      ;
+                       LDX.W #$002A                         ;89A0A4|A22A00  |      ;
+                       JSR.W CODE_FN_89A1B8                 ;89A0A7|20B8A1  |89A1B8;
+                       BRA ++                               ;89A0AA|8005    |89A0B1;
  
-       UNREACH_89A0AC:
-                       db $3A,$8F,$29,$1A,$00               ;89A0AC|        |      ;
  
-                     + LDA.L $001A2B                        ;89A0B1|AF2B1A00|001A2B;
-                       BNE UNREACH_89A0C6                   ;89A0B5|D00F    |89A0C6;
+                     + DEC A                                ;89A0AC|3A      |      ;
+                       STA.L $001A29                        ;89A0AD|8F291A00|001A29;
+ 
+                    ++ LDA.L $001A2B                        ;89A0B1|AF2B1A00|001A2B;
+                       BNE +                                ;89A0B5|D00F    |89A0C6;
                        LDA.L $0019EB                        ;89A0B7|AFEB1900|0019EB;
-                       BEQ +                                ;89A0BB|F00E    |89A0CB;
-                       db $A8,$A2,$2C,$00,$20,$B8,$A1,$80   ;89A0BD|        |      ;
-                       db $05                               ;89A0C5|        |00003A;
+                       BEQ ++                               ;89A0BB|F00E    |89A0CB;
+                       TAY                                  ;89A0BD|A8      |      ;
+                       LDX.W #$002C                         ;89A0BE|A22C00  |      ;
+                       JSR.W CODE_FN_89A1B8                 ;89A0C1|20B8A1  |89A1B8;
+                       BRA ++                               ;89A0C4|8005    |89A0CB;
  
-       UNREACH_89A0C6:
-                       db $3A,$8F,$2B,$1A,$00               ;89A0C6|        |      ;
  
-                     + LDA.L $001A2D                        ;89A0CB|AF2D1A00|001A2D;
-                       BNE UNREACH_89A0E0                   ;89A0CF|D00F    |89A0E0;
+                     + DEC A                                ;89A0C6|3A      |      ;
+                       STA.L $001A2B                        ;89A0C7|8F2B1A00|001A2B;
+ 
+                    ++ LDA.L $001A2D                        ;89A0CB|AF2D1A00|001A2D;
+                       BNE +                                ;89A0CF|D00F    |89A0E0;
                        LDA.L $0019ED                        ;89A0D1|AFED1900|0019ED;
-                       BEQ +                                ;89A0D5|F00E    |89A0E5;
-                       db $A8,$A2,$2E,$00,$20,$B8,$A1,$80   ;89A0D7|        |      ;
-                       db $05                               ;89A0DF|        |00003A;
+                       BEQ ++                               ;89A0D5|F00E    |89A0E5;
+                       TAY                                  ;89A0D7|A8      |      ;
+                       LDX.W #$002E                         ;89A0D8|A22E00  |      ;
+                       JSR.W CODE_FN_89A1B8                 ;89A0DB|20B8A1  |89A1B8;
+                       BRA ++                               ;89A0DE|8005    |89A0E5;
  
-       UNREACH_89A0E0:
-                       db $3A,$8F,$2D,$1A,$00               ;89A0E0|        |      ;
  
-                     + LDA.L $001A2F                        ;89A0E5|AF2F1A00|001A2F;
-                       BNE UNREACH_89A0FA                   ;89A0E9|D00F    |89A0FA;
+                     + DEC A                                ;89A0E0|3A      |      ;
+                       STA.L $001A2D                        ;89A0E1|8F2D1A00|001A2D;
+ 
+                    ++ LDA.L $001A2F                        ;89A0E5|AF2F1A00|001A2F;
+                       BNE +                                ;89A0E9|D00F    |89A0FA;
                        LDA.L $0019EF                        ;89A0EB|AFEF1900|0019EF;
-                       BEQ +                                ;89A0EF|F00E    |89A0FF;
-                       db $A8,$A2,$30,$00,$20,$B8,$A1,$80   ;89A0F1|        |      ;
-                       db $05                               ;89A0F9|        |00003A;
+                       BEQ ++                               ;89A0EF|F00E    |89A0FF;
+                       TAY                                  ;89A0F1|A8      |      ;
+                       LDX.W #$0030                         ;89A0F2|A23000  |      ;
+                       JSR.W CODE_FN_89A1B8                 ;89A0F5|20B8A1  |89A1B8;
+                       BRA ++                               ;89A0F8|8005    |89A0FF;
  
-       UNREACH_89A0FA:
-                       db $3A,$8F,$2F,$1A,$00               ;89A0FA|        |      ;
  
-                     + LDA.L $001A31                        ;89A0FF|AF311A00|001A31;
-                       BNE UNREACH_89A114                   ;89A103|D00F    |89A114;
+                     + DEC A                                ;89A0FA|3A      |      ;
+                       STA.L $001A2F                        ;89A0FB|8F2F1A00|001A2F;
+ 
+                    ++ LDA.L $001A31                        ;89A0FF|AF311A00|001A31;
+                       BNE +                                ;89A103|D00F    |89A114;
                        LDA.L $0019F1                        ;89A105|AFF11900|0019F1;
-                       BEQ +                                ;89A109|F00E    |89A119;
-                       db $A8,$A2,$32,$00,$20,$B8,$A1,$80   ;89A10B|        |      ;
-                       db $05                               ;89A113|        |00003A;
+                       BEQ ++                               ;89A109|F00E    |89A119;
+                       TAY                                  ;89A10B|A8      |      ;
+                       LDX.W #$0032                         ;89A10C|A23200  |      ;
+                       JSR.W CODE_FN_89A1B8                 ;89A10F|20B8A1  |89A1B8;
+                       BRA ++                               ;89A112|8005    |89A119;
  
-       UNREACH_89A114:
-                       db $3A,$8F,$31,$1A,$00               ;89A114|        |      ;
  
-                     + LDA.L $001A33                        ;89A119|AF331A00|001A33;
-                       BNE UNREACH_89A12E                   ;89A11D|D00F    |89A12E;
+                     + DEC A                                ;89A114|3A      |      ;
+                       STA.L $001A31                        ;89A115|8F311A00|001A31;
+ 
+                    ++ LDA.L $001A33                        ;89A119|AF331A00|001A33;
+                       BNE +                                ;89A11D|D00F    |89A12E;
                        LDA.L $0019F3                        ;89A11F|AFF31900|0019F3;
-                       BEQ +                                ;89A123|F00E    |89A133;
-                       db $A8,$A2,$34,$00,$20,$B8,$A1,$80   ;89A125|        |      ;
-                       db $05                               ;89A12D|        |00003A;
+                       BEQ ++                               ;89A123|F00E    |89A133;
+                       TAY                                  ;89A125|A8      |      ;
+                       LDX.W #$0034                         ;89A126|A23400  |      ;
+                       JSR.W CODE_FN_89A1B8                 ;89A129|20B8A1  |89A1B8;
+                       BRA ++                               ;89A12C|8005    |89A133;
  
-       UNREACH_89A12E:
-                       db $3A,$8F,$33,$1A,$00               ;89A12E|        |      ;
  
-                     + LDA.L $001A35                        ;89A133|AF351A00|001A35;
-                       BNE UNREACH_89A148                   ;89A137|D00F    |89A148;
+                     + DEC A                                ;89A12E|3A      |      ;
+                       STA.L $001A33                        ;89A12F|8F331A00|001A33;
+ 
+                    ++ LDA.L $001A35                        ;89A133|AF351A00|001A35;
+                       BNE +                                ;89A137|D00F    |89A148;
                        LDA.L $0019F5                        ;89A139|AFF51900|0019F5;
-                       BEQ +                                ;89A13D|F00E    |89A14D;
-                       db $A8,$A2,$36,$00,$20,$B8,$A1,$80   ;89A13F|        |      ;
-                       db $05                               ;89A147|        |00003A;
+                       BEQ ++                               ;89A13D|F00E    |89A14D;
+                       TAY                                  ;89A13F|A8      |      ;
+                       LDX.W #$0036                         ;89A140|A23600  |      ;
+                       JSR.W CODE_FN_89A1B8                 ;89A143|20B8A1  |89A1B8;
+                       BRA ++                               ;89A146|8005    |89A14D;
  
-       UNREACH_89A148:
-                       db $3A,$8F,$35,$1A,$00               ;89A148|        |      ;
  
-                     + LDA.L $001A37                        ;89A14D|AF371A00|001A37;
-                       BNE UNREACH_89A162                   ;89A151|D00F    |89A162;
+                     + DEC A                                ;89A148|3A      |      ;
+                       STA.L $001A35                        ;89A149|8F351A00|001A35;
+ 
+                    ++ LDA.L $001A37                        ;89A14D|AF371A00|001A37;
+                       BNE +                                ;89A151|D00F    |89A162;
                        LDA.L $0019F7                        ;89A153|AFF71900|0019F7;
-                       BEQ +                                ;89A157|F00E    |89A167;
-                       db $A8,$A2,$38,$00,$20,$B8,$A1,$80   ;89A159|        |      ;
-                       db $05                               ;89A161|        |00003A;
+                       BEQ ++                               ;89A157|F00E    |89A167;
+                       TAY                                  ;89A159|A8      |      ;
+                       LDX.W #$0038                         ;89A15A|A23800  |      ;
+                       JSR.W CODE_FN_89A1B8                 ;89A15D|20B8A1  |89A1B8;
+                       BRA ++                               ;89A160|8005    |89A167;
  
-       UNREACH_89A162:
-                       db $3A,$8F,$37,$1A,$00               ;89A162|        |      ;
  
-                     + LDA.L $001A39                        ;89A167|AF391A00|001A39;
-                       BNE UNREACH_89A17C                   ;89A16B|D00F    |89A17C;
+                     + DEC A                                ;89A162|3A      |      ;
+                       STA.L $001A37                        ;89A163|8F371A00|001A37;
+ 
+                    ++ LDA.L $001A39                        ;89A167|AF391A00|001A39;
+                       BNE +                                ;89A16B|D00F    |89A17C;
                        LDA.L $0019F9                        ;89A16D|AFF91900|0019F9;
-                       BEQ +                                ;89A171|F00E    |89A181;
-                       db $A8,$A2,$3A,$00,$20,$B8,$A1,$80   ;89A173|        |      ;
-                       db $05                               ;89A17B|        |00003A;
+                       BEQ ++                               ;89A171|F00E    |89A181;
+                       TAY                                  ;89A173|A8      |      ;
+                       LDX.W #$003A                         ;89A174|A23A00  |      ;
+                       JSR.W CODE_FN_89A1B8                 ;89A177|20B8A1  |89A1B8;
+                       BRA ++                               ;89A17A|8005    |89A181;
  
-       UNREACH_89A17C:
-                       db $3A,$8F,$39,$1A,$00               ;89A17C|        |      ;
  
-                     + LDA.L $001A3B                        ;89A181|AF3B1A00|001A3B;
-                       BNE UNREACH_89A196                   ;89A185|D00F    |89A196;
+                     + DEC A                                ;89A17C|3A      |      ;
+                       STA.L $001A39                        ;89A17D|8F391A00|001A39;
+ 
+                    ++ LDA.L $001A3B                        ;89A181|AF3B1A00|001A3B;
+                       BNE +                                ;89A185|D00F    |89A196;
                        LDA.L $0019FB                        ;89A187|AFFB1900|0019FB;
-                       BEQ +                                ;89A18B|F00E    |89A19B;
-                       db $A8,$A2,$3C,$00,$20,$B8,$A1,$80   ;89A18D|        |      ;
-                       db $05                               ;89A195|        |00003A;
+                       BEQ ++                               ;89A18B|F00E    |89A19B;
+                       TAY                                  ;89A18D|A8      |      ;
+                       LDX.W #$003C                         ;89A18E|A23C00  |      ;
+                       JSR.W CODE_FN_89A1B8                 ;89A191|20B8A1  |89A1B8;
+                       BRA ++                               ;89A194|8005    |89A19B;
  
-       UNREACH_89A196:
-                       db $3A,$8F,$3B,$1A,$00               ;89A196|        |      ;
  
-                     + LDA.L $001A3D                        ;89A19B|AF3D1A00|001A3D;
-                       BNE UNREACH_89A1B0                   ;89A19F|D00F    |89A1B0;
+                     + DEC A                                ;89A196|3A      |      ;
+                       STA.L $001A3B                        ;89A197|8F3B1A00|001A3B;
+ 
+                    ++ LDA.L $001A3D                        ;89A19B|AF3D1A00|001A3D;
+                       BNE +                                ;89A19F|D00F    |89A1B0;
                        LDA.L $0019FD                        ;89A1A1|AFFD1900|0019FD;
-                       BEQ +                                ;89A1A5|F00E    |89A1B5;
-                       db $A8,$A2,$3E,$00,$20,$B8,$A1,$80   ;89A1A7|        |      ;
-                       db $05                               ;89A1AF|        |00003A;
+                       BEQ ++                               ;89A1A5|F00E    |89A1B5;
+                       TAY                                  ;89A1A7|A8      |      ;
+                       LDX.W #$003E                         ;89A1A8|A23E00  |      ;
+                       JSR.W CODE_FN_89A1B8                 ;89A1AB|20B8A1  |89A1B8;
+                       BRA ++                               ;89A1AE|8005    |89A1B5;
  
-       UNREACH_89A1B0:
-                       db $3A,$8F,$3D,$1A,$00               ;89A1B0|        |      ;
  
-                     + PLB                                  ;89A1B5|AB      |      ;
+                     + DEC A                                ;89A1B0|3A      |      ;
+                       STA.L $001A3D                        ;89A1B1|8F3D1A00|001A3D;
+ 
+                    ++ PLB                                  ;89A1B5|AB      |      ;
                        PLP                                  ;89A1B6|28      |      ;
                        RTL                                  ;89A1B7|6B      |      ;
  
@@ -1435,9 +1486,9 @@
                        RTS                                  ;89A1E1|60      |      ;
          PTR16_89A1E2:
                        dw CODE_89A2A2                       ;89A1E2|        |89A2A2;
-                       dw UNREACH_89A2A8                    ;89A1E4|        |89A2A8;
-                       dw UNREACH_89A2C0                    ;89A1E6|        |89A2C0;
-                       dw UNREACH_89A2E5                    ;89A1E8|        |89A2E5;
+                       dw CODE_89A2A8                       ;89A1E4|        |89A2A8;
+                       dw CODE_89A2C0                       ;89A1E6|        |89A2C0;
+                       dw CODE_89A2E5                       ;89A1E8|        |89A2E5;
                        dw CODE_89A2F2                       ;89A1EA|        |89A2F2;
                        dw CODE_89A304                       ;89A1EC|        |89A304;
  
@@ -1488,24 +1539,47 @@
  
        CODE_FN_89A24B:
                        LDA.W $0000,Y                        ;89A24B|B90000  |7E0000;
-                       BEQ UNREACH_89A257                   ;89A24E|F007    |89A257;
+                       BEQ +                                ;89A24E|F007    |89A257;
                        TYA                                  ;89A250|98      |      ;
                        CLC                                  ;89A251|18      |      ;
                        ADC.W $0000,Y                        ;89A252|790000  |7E0000;
                        TAY                                  ;89A255|A8      |      ;
                        RTS                                  ;89A256|60      |      ;
  
-       UNREACH_89A257:
-                       db $C8,$C8,$B9,$00,$00,$29,$FF,$00   ;89A257|        |      ;
-                       db $AA,$BF,$3F,$1A,$00,$29,$FF,$00   ;89A25F|        |      ;
-                       db $8F,$63,$1A,$00,$C8,$B9,$00,$00   ;89A267|        |001A63;
-                       db $29,$FF,$00,$8F,$61,$1A,$00,$C8   ;89A26F|        |      ;
-                       db $98,$8F,$5F,$1A,$00,$E2,$20,$BF   ;89A277|        |      ;
-                       db $3F,$1A,$00,$1A,$CF,$61,$1A,$00   ;89A27F|        |1A001A;
-                       db $D0,$02,$A9,$00,$9F,$3F,$1A,$00   ;89A287|        |89A28B;
-                       db $C2,$20,$AF,$63,$1A,$00,$0A,$18   ;89A28F|        |      ;
-                       db $6F,$5F,$1A,$00,$A8,$18,$79,$00   ;89A297|        |001A5F;
-                       db $00,$A8,$60                       ;89A29F|        |      ;
+                     + INY                                  ;89A257|C8      |      ;
+                       INY                                  ;89A258|C8      |      ;
+                       LDA.W $0000,Y                        ;89A259|B90000  |7E0000;
+                       AND.W #$00FF                         ;89A25C|29FF00  |      ;
+                       TAX                                  ;89A25F|AA      |      ;
+                       LDA.L $001A3F,X                      ;89A260|BF3F1A00|001A3F;
+                       AND.W #$00FF                         ;89A264|29FF00  |      ;
+                       STA.L $001A63                        ;89A267|8F631A00|001A63;
+                       INY                                  ;89A26B|C8      |      ;
+                       LDA.W $0000,Y                        ;89A26C|B90000  |7E0000;
+                       AND.W #$00FF                         ;89A26F|29FF00  |      ;
+                       STA.L $001A61                        ;89A272|8F611A00|001A61;
+                       INY                                  ;89A276|C8      |      ;
+                       TYA                                  ;89A277|98      |      ;
+                       STA.L $001A5F                        ;89A278|8F5F1A00|001A5F;
+                       SEP #$20                             ;89A27C|E220    |      ;
+                       LDA.L $001A3F,X                      ;89A27E|BF3F1A00|001A3F;
+                       INC A                                ;89A282|1A      |      ;
+                       CMP.L $001A61                        ;89A283|CF611A00|001A61;
+                       BNE +                                ;89A287|D002    |89A28B;
+                       LDA.B #$00                           ;89A289|A900    |      ;
+ 
+                     + STA.L $001A3F,X                      ;89A28B|9F3F1A00|001A3F;
+                       REP #$20                             ;89A28F|C220    |      ;
+                       LDA.L $001A63                        ;89A291|AF631A00|001A63;
+                       ASL A                                ;89A295|0A      |      ;
+                       CLC                                  ;89A296|18      |      ;
+                       ADC.L $001A5F                        ;89A297|6F5F1A00|001A5F;
+                       TAY                                  ;89A29B|A8      |      ;
+                       CLC                                  ;89A29C|18      |      ;
+                       ADC.W $0000,Y                        ;89A29D|790000  |7E0000;
+                       TAY                                  ;89A2A0|A8      |      ;
+                       RTS                                  ;89A2A1|60      |      ;
+ 
  
           CODE_89A2A2:
                        INY                                  ;89A2A2|C8      |      ;
@@ -1513,21 +1587,56 @@
                        JSR.W CODE_FN_89A24B                 ;89A2A4|204BA2  |89A24B;
                        RTS                                  ;89A2A7|60      |      ;
  
-       UNREACH_89A2A8:
-                       db $C8,$C8,$B9,$00,$00,$29,$FF,$00   ;89A2A8|        |      ;
-                       db $AA,$C8,$DA,$20,$EE,$A1,$FA,$E2   ;89A2B0|        |      ;
-                       db $20,$9F,$3F,$1A,$00,$C2,$20,$60   ;89A2B8|        |893F9F;
+          CODE_89A2A8:
+                       INY                                  ;89A2A8|C8      |      ;
+                       INY                                  ;89A2A9|C8      |      ;
+                       LDA.W $0000,Y                        ;89A2AA|B90000  |7E0000;
+                       AND.W #$00FF                         ;89A2AD|29FF00  |      ;
+                       TAX                                  ;89A2B0|AA      |      ;
+                       INY                                  ;89A2B1|C8      |      ;
+                       PHX                                  ;89A2B2|DA      |      ;
+                       JSR.W CODE_FN_89A1EE                 ;89A2B3|20EEA1  |89A1EE;
+                       PLX                                  ;89A2B6|FA      |      ;
+                       SEP #$20                             ;89A2B7|E220    |      ;
+                       STA.L $001A3F,X                      ;89A2B9|9F3F1A00|001A3F;
+                       REP #$20                             ;89A2BD|C220    |      ;
+                       RTS                                  ;89A2BF|60      |      ;
  
-       UNREACH_89A2C0:
-                       db $C8,$C8,$B9,$00,$00,$29,$FF,$00   ;89A2C0|        |      ;
-                       db $AA,$C8,$E2,$20,$BF,$3F,$1A,$00   ;89A2C8|        |      ;
-                       db $3A,$9F,$3F,$1A,$00,$F0,$09,$C2   ;89A2D0|        |      ;
-                       db $20,$98,$18,$79,$00,$00,$A8,$60   ;89A2D8|        |891898;
-                       db $C2,$20,$C8,$C8,$60               ;89A2E0|        |      ;
  
-       UNREACH_89A2E5:
-                       db $C8,$C8,$20,$EE,$A1,$AE,$65,$1A   ;89A2E5|        |      ;
-                       db $9F,$FF,$19,$00,$60               ;89A2ED|        |0019FF;
+          CODE_89A2C0:
+                       INY                                  ;89A2C0|C8      |      ;
+                       INY                                  ;89A2C1|C8      |      ;
+                       LDA.W $0000,Y                        ;89A2C2|B90000  |7E0000;
+                       AND.W #$00FF                         ;89A2C5|29FF00  |      ;
+                       TAX                                  ;89A2C8|AA      |      ;
+                       INY                                  ;89A2C9|C8      |      ;
+                       SEP #$20                             ;89A2CA|E220    |      ;
+                       LDA.L $001A3F,X                      ;89A2CC|BF3F1A00|001A3F;
+                       DEC A                                ;89A2D0|3A      |      ;
+                       STA.L $001A3F,X                      ;89A2D1|9F3F1A00|001A3F;
+                       BEQ +                                ;89A2D5|F009    |89A2E0;
+                       REP #$20                             ;89A2D7|C220    |      ;
+                       TYA                                  ;89A2D9|98      |      ;
+                       CLC                                  ;89A2DA|18      |      ;
+                       ADC.W $0000,Y                        ;89A2DB|790000  |7E0000;
+                       TAY                                  ;89A2DE|A8      |      ;
+                       RTS                                  ;89A2DF|60      |      ;
+ 
+ 
+                     + REP #$20                             ;89A2E0|C220    |      ;
+                       INY                                  ;89A2E2|C8      |      ;
+                       INY                                  ;89A2E3|C8      |      ;
+                       RTS                                  ;89A2E4|60      |      ;
+ 
+ 
+          CODE_89A2E5:
+                       INY                                  ;89A2E5|C8      |      ;
+                       INY                                  ;89A2E6|C8      |      ;
+                       JSR.W CODE_FN_89A1EE                 ;89A2E7|20EEA1  |89A1EE;
+                       LDX.W $1A65                          ;89A2EA|AE651A  |7E1A65;
+                       STA.L $0019FF,X                      ;89A2ED|9FFF1900|0019FF;
+                       RTS                                  ;89A2F1|60      |      ;
+ 
  
           CODE_89A2F2:
                        LDX.W $1A65                          ;89A2F2|AE651A  |7E1A65;
@@ -1759,16 +1868,54 @@ LittleGuy_ChangeAnimation:
                        STA.W $0006,X                        ;89A481|9D0600  |7E0006;
                        PLB                                  ;89A484|AB      |      ;
                        RTL                                  ;89A485|6B      |      ;
-                       db $08,$C2,$30,$8B,$DA,$E2,$20,$A3   ;89A486|        |      ;
-                       db $07,$48,$AB,$C2,$20,$A3,$05,$AA   ;89A48E|        |000048;
-                       db $18,$69,$03,$00,$83,$05,$BD,$02   ;89A496|        |      ;
-                       db $00,$85,$97,$BD,$01,$00,$85,$96   ;89A49E|        |      ;
-                       db $FA,$AB,$28,$22,$50,$A4,$89,$6B   ;89A4A6|        |      ;
-                       db $08,$C2,$30,$8B,$DA,$E2,$20,$A3   ;89A4AE|        |      ;
-                       db $07,$48,$AB,$C2,$20,$A3,$05,$AA   ;89A4B6|        |000048;
-                       db $18,$69,$03,$00,$83,$05,$BD,$02   ;89A4BE|        |      ;
-                       db $00,$85,$97,$BD,$01,$00,$85,$96   ;89A4C6|        |      ;
-                       db $FA,$AB,$28,$22,$66,$A3,$89,$6B   ;89A4CE|        |      ;
+                       PHP                                  ;89A486|08      |      ;
+                       REP #$30                             ;89A487|C230    |      ;
+                       PHB                                  ;89A489|8B      |      ;
+                       PHX                                  ;89A48A|DA      |      ;
+                       SEP #$20                             ;89A48B|E220    |      ;
+                       LDA.B $07,S                          ;89A48D|A307    |000007;
+                       PHA                                  ;89A48F|48      |      ;
+                       PLB                                  ;89A490|AB      |      ;
+                       REP #$20                             ;89A491|C220    |      ;
+                       LDA.B $05,S                          ;89A493|A305    |000005;
+                       TAX                                  ;89A495|AA      |      ;
+                       CLC                                  ;89A496|18      |      ;
+                       ADC.W #$0003                         ;89A497|690300  |      ;
+                       STA.B $05,S                          ;89A49A|8305    |000005;
+                       LDA.W $0002,X                        ;89A49C|BD0200  |880002;
+                       STA.B $97                            ;89A49F|8597    |000097;
+                       LDA.W $0001,X                        ;89A4A1|BD0100  |880001;
+                       STA.B $96                            ;89A4A4|8596    |000096;
+                       PLX                                  ;89A4A6|FA      |      ;
+                       PLB                                  ;89A4A7|AB      |      ;
+                       PLP                                  ;89A4A8|28      |      ;
+                       JSL.L CODE_FL_89A450                 ;89A4A9|2250A489|89A450;
+                       RTL                                  ;89A4AD|6B      |      ;
+ 
+                       PHP                                  ;89A4AE|08      |      ;
+                       REP #$30                             ;89A4AF|C230    |      ;
+                       PHB                                  ;89A4B1|8B      |      ;
+                       PHX                                  ;89A4B2|DA      |      ;
+                       SEP #$20                             ;89A4B3|E220    |      ;
+                       LDA.B $07,S                          ;89A4B5|A307    |000007;
+                       PHA                                  ;89A4B7|48      |      ;
+                       PLB                                  ;89A4B8|AB      |      ;
+                       REP #$20                             ;89A4B9|C220    |      ;
+                       LDA.B $05,S                          ;89A4BB|A305    |000005;
+                       TAX                                  ;89A4BD|AA      |      ;
+                       CLC                                  ;89A4BE|18      |      ;
+                       ADC.W #$0003                         ;89A4BF|690300  |      ;
+                       STA.B $05,S                          ;89A4C2|8305    |000005;
+                       LDA.W $0002,X                        ;89A4C4|BD0200  |880002;
+                       STA.B $97                            ;89A4C7|8597    |000097;
+                       LDA.W $0001,X                        ;89A4C9|BD0100  |880001;
+                       STA.B $96                            ;89A4CC|8596    |000096;
+                       PLX                                  ;89A4CE|FA      |      ;
+                       PLB                                  ;89A4CF|AB      |      ;
+                       PLP                                  ;89A4D0|28      |      ;
+                       JSL.L LittleGuy_FrameCountdown       ;89A4D1|2266A389|89A366;
+                       RTL                                  ;89A4D5|6B      |      ;
+ 
  
        CODE_JP_89A4D6:
                        LDY.W #$0000                         ;89A4D6|A00000  |      ;
@@ -1845,6 +1992,7 @@ LittleGuy_ChangeAnimation:
  
        CODE_FL_89A55A:
                        JML.W [$009C]                        ;89A55A|DC9C00  |00009C;
+ 
                        JSR.W CODE_FN_89A591                 ;89A55D|2091A5  |89A591;
                        SEP #$20                             ;89A560|E220    |      ;
                        LDA.B [$99]                          ;89A562|A799    |000099;
@@ -1858,9 +2006,17 @@ LittleGuy_ChangeAnimation:
                        INC.B $99                            ;89A574|E699    |000099;
                        INC.B $99                            ;89A576|E699    |000099;
                        JMP.W CODE_JP_89A5A0                 ;89A578|4CA0A5  |89A5A0;
-                       db $20,$91,$A5,$A7,$99,$87,$9C,$E6   ;89A57B|        |89A591;
-                       db $99,$E6,$9C,$A7,$99,$87,$9C,$E6   ;89A583|        |009CE6;
-                       db $99,$E6,$99,$4C,$A0,$A5           ;89A58B|        |0099E6;
+                       JSR.W CODE_FN_89A591                 ;89A57B|2091A5  |89A591;
+                       LDA.B [$99]                          ;89A57E|A799    |000099;
+                       STA.B [$9C]                          ;89A580|879C    |00009C;
+                       INC.B $99                            ;89A582|E699    |000099;
+                       INC.B $9C                            ;89A584|E69C    |00009C;
+                       LDA.B [$99]                          ;89A586|A799    |000099;
+                       STA.B [$9C]                          ;89A588|879C    |00009C;
+                       INC.B $99                            ;89A58A|E699    |000099;
+                       INC.B $99                            ;89A58C|E699    |000099;
+                       JMP.W CODE_JP_89A5A0                 ;89A58E|4CA0A5  |89A5A0;
+ 
  
        CODE_FN_89A591:
                        LDA.B [$99]                          ;89A591|A799    |000099;
@@ -2223,7 +2379,7 @@ LittleGuy_ChangeAnimation:
                        STA.B $24                            ;89A7B1|8524    |000024;
                        LDA.L $0002A8                        ;89A7B3|AFA80200|0002A8;
                        BNE +                                ;89A7B7|D01B    |89A7D4;
-                       LDA.L $7E38FE                        ;89A7B9|AFFE387E|7E38FE;
+                       LDA.L GameMode                       ;89A7B9|AFFE387E|7E38FE;
                        BEQ +                                ;89A7BD|F015    |89A7D4;
                        LDA.L Character_1P-$7E0000           ;89A7BF|AFBA0200|0002BA;
                        CMP.W #$0006                         ;89A7C3|C90600  |      ;
@@ -2287,31 +2443,38 @@ LittleGuy_ChangeAnimation:
  
                      + LDA.W $CAF2                          ;89A843|ADF2CA  |7ECAF2;
                        BEQ +                                ;89A846|F006    |89A84E;
-                       db $A2,$20,$01,$20,$55,$A9           ;89A848|        |      ;
+                       LDX.W #$0120                         ;89A848|A22001  |      ;
+                       JSR.W CODE_FN_89A955                 ;89A84B|2055A9  |89A955;
  
                      + LDA.W $CB12                          ;89A84E|AD12CB  |7ECB12;
                        BEQ +                                ;89A851|F006    |89A859;
-                       db $A2,$40,$01,$20,$55,$A9           ;89A853|        |      ;
+                       LDX.W #$0140                         ;89A853|A24001  |      ;
+                       JSR.W CODE_FN_89A955                 ;89A856|2055A9  |89A955;
  
                      + LDA.W $CB32                          ;89A859|AD32CB  |7ECB32;
                        BEQ +                                ;89A85C|F006    |89A864;
-                       db $A2,$60,$01,$20,$55,$A9           ;89A85E|        |      ;
+                       LDX.W #$0160                         ;89A85E|A26001  |      ;
+                       JSR.W CODE_FN_89A955                 ;89A861|2055A9  |89A955;
  
                      + LDA.W $CB52                          ;89A864|AD52CB  |7ECB52;
                        BEQ +                                ;89A867|F006    |89A86F;
-                       db $A2,$80,$01,$20,$55,$A9           ;89A869|        |      ;
+                       LDX.W #$0180                         ;89A869|A28001  |      ;
+                       JSR.W CODE_FN_89A955                 ;89A86C|2055A9  |89A955;
  
                      + LDA.W $CB72                          ;89A86F|AD72CB  |7ECB72;
                        BEQ +                                ;89A872|F006    |89A87A;
-                       db $A2,$A0,$01,$20,$55,$A9           ;89A874|        |      ;
+                       LDX.W #$01A0                         ;89A874|A2A001  |      ;
+                       JSR.W CODE_FN_89A955                 ;89A877|2055A9  |89A955;
  
                      + LDA.W $CB92                          ;89A87A|AD92CB  |7ECB92;
                        BEQ +                                ;89A87D|F006    |89A885;
-                       db $A2,$C0,$01,$20,$55,$A9           ;89A87F|        |      ;
+                       LDX.W #$01C0                         ;89A87F|A2C001  |      ;
+                       JSR.W CODE_FN_89A955                 ;89A882|2055A9  |89A955;
  
                      + LDA.W $CBB2                          ;89A885|ADB2CB  |7ECBB2;
                        BEQ +                                ;89A888|F006    |89A890;
-                       db $A2,$E0,$01,$20,$55,$A9           ;89A88A|        |      ;
+                       LDX.W #$01E0                         ;89A88A|A2E001  |      ;
+                       JSR.W CODE_FN_89A955                 ;89A88D|2055A9  |89A955;
  
                      + LDA.W #$8900                         ;89A890|A90089  |      ;
                        STA.B $25                            ;89A893|8525    |000025;
@@ -2353,43 +2516,53 @@ LittleGuy_ChangeAnimation:
  
                      + LDA.W $CC92                          ;89A8E6|AD92CC  |7ECC92;
                        BEQ +                                ;89A8E9|F006    |89A8F1;
-                       db $A2,$C0,$02,$20,$55,$A9           ;89A8EB|        |      ;
+                       LDX.W #$02C0                         ;89A8EB|A2C002  |      ;
+                       JSR.W CODE_FN_89A955                 ;89A8EE|2055A9  |89A955;
  
                      + LDA.W $CCB2                          ;89A8F1|ADB2CC  |7ECCB2;
                        BEQ +                                ;89A8F4|F006    |89A8FC;
-                       db $A2,$E0,$02,$20,$55,$A9           ;89A8F6|        |      ;
+                       LDX.W #$02E0                         ;89A8F6|A2E002  |      ;
+                       JSR.W CODE_FN_89A955                 ;89A8F9|2055A9  |89A955;
  
                      + LDA.W $CCD2                          ;89A8FC|ADD2CC  |7ECCD2;
                        BEQ +                                ;89A8FF|F006    |89A907;
-                       db $A2,$00,$03,$20,$55,$A9           ;89A901|        |      ;
+                       LDX.W #$0300                         ;89A901|A20003  |      ;
+                       JSR.W CODE_FN_89A955                 ;89A904|2055A9  |89A955;
  
                      + LDA.W $CCF2                          ;89A907|ADF2CC  |7ECCF2;
                        BEQ +                                ;89A90A|F006    |89A912;
-                       db $A2,$20,$03,$20,$55,$A9           ;89A90C|        |      ;
+                       LDX.W #$0320                         ;89A90C|A22003  |      ;
+                       JSR.W CODE_FN_89A955                 ;89A90F|2055A9  |89A955;
  
                      + LDA.W $CD12                          ;89A912|AD12CD  |7ECD12;
                        BEQ +                                ;89A915|F006    |89A91D;
-                       db $A2,$40,$03,$20,$55,$A9           ;89A917|        |      ;
+                       LDX.W #$0340                         ;89A917|A24003  |      ;
+                       JSR.W CODE_FN_89A955                 ;89A91A|2055A9  |89A955;
  
                      + LDA.W $CD32                          ;89A91D|AD32CD  |7ECD32;
                        BEQ +                                ;89A920|F006    |89A928;
-                       db $A2,$60,$03,$20,$55,$A9           ;89A922|        |      ;
+                       LDX.W #$0360                         ;89A922|A26003  |      ;
+                       JSR.W CODE_FN_89A955                 ;89A925|2055A9  |89A955;
  
                      + LDA.W $CD52                          ;89A928|AD52CD  |7ECD52;
                        BEQ +                                ;89A92B|F006    |89A933;
-                       db $A2,$80,$03,$20,$55,$A9           ;89A92D|        |      ;
+                       LDX.W #$0380                         ;89A92D|A28003  |      ;
+                       JSR.W CODE_FN_89A955                 ;89A930|2055A9  |89A955;
  
                      + LDA.W $CD72                          ;89A933|AD72CD  |7ECD72;
                        BEQ +                                ;89A936|F006    |89A93E;
-                       db $A2,$A0,$03,$20,$55,$A9           ;89A938|        |      ;
+                       LDX.W #$03A0                         ;89A938|A2A003  |      ;
+                       JSR.W CODE_FN_89A955                 ;89A93B|2055A9  |89A955;
  
                      + LDA.W $CD92                          ;89A93E|AD92CD  |7ECD92;
                        BEQ +                                ;89A941|F006    |89A949;
-                       db $A2,$C0,$03,$20,$55,$A9           ;89A943|        |      ;
+                       LDX.W #$03C0                         ;89A943|A2C003  |      ;
+                       JSR.W CODE_FN_89A955                 ;89A946|2055A9  |89A955;
  
                      + LDA.W $CDB2                          ;89A949|ADB2CD  |7ECDB2;
                        BEQ +                                ;89A94C|F006    |89A954;
-                       db $A2,$E0,$03,$20,$55,$A9           ;89A94E|        |      ;
+                       LDX.W #$03E0                         ;89A94E|A2E003  |      ;
+                       JSR.W CODE_FN_89A955                 ;89A951|2055A9  |89A955;
  
                      + RTS                                  ;89A954|60      |      ;
  
@@ -2468,7 +2641,7 @@ LittleGuy_ChangeAnimation:
  
                      + LDA.W $02A8                          ;89A9D6|ADA802  |7E02A8;
                        BEQ +                                ;89A9D9|F00C    |89A9E7;
-                       LDA.L $7E38FE                        ;89A9DB|AFFE387E|7E38FE;
+                       LDA.L GameMode                       ;89A9DB|AFFE387E|7E38FE;
                        BNE ++                               ;89A9DF|D00F    |89A9F0;
  
                      - INC.W $C9D2,X                        ;89A9E1|FED2C9  |7EC9D2;
@@ -2485,9 +2658,19 @@ LittleGuy_ChangeAnimation:
        CODE_FN_89A9F7:
                        LDA.W Mark_Selection                 ;89A9F7|AD841A  |7E1A84;
                        BEQ +                                ;89A9FA|F011    |89AA0D;
-                       db $B9,$DE,$C9,$C9,$00,$20,$10,$04   ;89A9FC|        |00C9DE;
-                       db $A5,$A9,$80,$03,$A5,$A9,$1A,$4A   ;89AA04|        |0000A9;
-                       db $60                               ;89AA0C|        |      ;
+                       LDA.W $C9DE,Y                        ;89A9FC|B9DEC9  |7EC9DE;
+                       CMP.W #$2000                         ;89A9FF|C90020  |      ;
+                       BPL ++                               ;89AA02|1004    |89AA08;
+                       LDA.B $A9                            ;89AA04|A5A9    |0000A9;
+                       BRA +++                              ;89AA06|8003    |89AA0B;
+ 
+ 
+                    ++ LDA.B $A9                            ;89AA08|A5A9    |0000A9;
+                       INC A                                ;89AA0A|1A      |      ;
+ 
+                   +++ LSR A                                ;89AA0B|4A      |      ;
+                       RTS                                  ;89AA0C|60      |      ;
+ 
  
                      + CLC                                  ;89AA0D|18      |      ;
                        RTS                                  ;89AA0E|60      |      ;
@@ -2606,9 +2789,8 @@ LittleGuy_ChangeAnimation:
                        db $FC,$FF,$FC,$FF,$FC,$FF,$FC,$FF   ;89AB1F|        |      ;
                        db $FC,$FF,$FC,$FF,$FC,$FF,$FC,$FF   ;89AB27|        |      ;
                        db $FC,$FF,$FC,$FF,$FC,$FF,$FC,$FF   ;89AB2F|        |      ;
-                       db $FC,$FF                           ;89AB37|        |      ;
-                       db $FC,$FF,$FC,$FF,$FC,$FF,$FC,$FF   ;89AB39|        |89FCFF;
-                       db $FC,$FF,$FC,$FF,$FC,$FF           ;89AB41|        |89FCFF;
+                       db $FC,$FF,$FC,$FF,$FC,$FF,$FC,$FF   ;89AB37|        |      ;
+                       db $FC,$FF,$FC,$FF,$FC,$FF,$FC,$FF   ;89AB3F|        |      ;
  
        CODE_JP_89AB47:
                        LDX.W $D1D2                          ;89AB47|AED2D1  |7ED1D2;
@@ -2752,8 +2934,14 @@ LittleGuy_ChangeAnimation:
                     ++ STA.B $00                            ;89AC6B|8500    |000000;
                        LDA.W $C9E0,Y                        ;89AC6D|B9E0C9  |7EC9E0;
                        BPL +                                ;89AC70|100E    |89AC80;
-                       db $EB,$0A,$69,$00,$00,$0A,$69,$00   ;89AC72|        |      ;
-                       db $00,$09,$00,$FC,$80,$0C           ;89AC7A|        |      ;
+                       XBA                                  ;89AC72|EB      |      ;
+                       ASL A                                ;89AC73|0A      |      ;
+                       ADC.W #$0000                         ;89AC74|690000  |      ;
+                       ASL A                                ;89AC77|0A      |      ;
+                       ADC.W #$0000                         ;89AC78|690000  |      ;
+                       ORA.W #$FC00                         ;89AC7B|0900FC  |      ;
+                       BRA ++                               ;89AC7E|800C    |89AC8C;
+ 
  
                      + XBA                                  ;89AC80|EB      |      ;
                        ASL A                                ;89AC81|0A      |      ;
@@ -2761,11 +2949,18 @@ LittleGuy_ChangeAnimation:
                        ASL A                                ;89AC85|0A      |      ;
                        ADC.W #$0000                         ;89AC86|690000  |      ;
                        AND.W #$03FF                         ;89AC89|29FF03  |      ;
-                       STA.B $02                            ;89AC8C|8502    |000002;
+ 
+                    ++ STA.B $02                            ;89AC8C|8502    |000002;
                        LDA.B $10                            ;89AC8E|A510    |000010;
                        BPL +                                ;89AC90|100E    |89ACA0;
-                       db $EB,$0A,$69,$00,$00,$0A,$69,$00   ;89AC92|        |      ;
-                       db $00,$09,$00,$FC,$80,$0C           ;89AC9A|        |      ;
+                       XBA                                  ;89AC92|EB      |      ;
+                       ASL A                                ;89AC93|0A      |      ;
+                       ADC.W #$0000                         ;89AC94|690000  |      ;
+                       ASL A                                ;89AC97|0A      |      ;
+                       ADC.W #$0000                         ;89AC98|690000  |      ;
+                       ORA.W #$FC00                         ;89AC9B|0900FC  |      ;
+                       BRA ++                               ;89AC9E|800C    |89ACAC;
+ 
  
                      + XBA                                  ;89ACA0|EB      |      ;
                        ASL A                                ;89ACA1|0A      |      ;
@@ -2773,11 +2968,18 @@ LittleGuy_ChangeAnimation:
                        ASL A                                ;89ACA5|0A      |      ;
                        ADC.W #$0000                         ;89ACA6|690000  |      ;
                        AND.W #$03FF                         ;89ACA9|29FF03  |      ;
-                       STA.B $04                            ;89ACAC|8504    |000004;
+ 
+                    ++ STA.B $04                            ;89ACAC|8504    |000004;
                        LDA.B $12                            ;89ACAE|A512    |000012;
                        BPL +                                ;89ACB0|100E    |89ACC0;
-                       db $EB,$0A,$69,$00,$00,$0A,$69,$00   ;89ACB2|        |      ;
-                       db $00,$09,$00,$FC,$80,$0C           ;89ACBA|        |      ;
+                       XBA                                  ;89ACB2|EB      |      ;
+                       ASL A                                ;89ACB3|0A      |      ;
+                       ADC.W #$0000                         ;89ACB4|690000  |      ;
+                       ASL A                                ;89ACB7|0A      |      ;
+                       ADC.W #$0000                         ;89ACB8|690000  |      ;
+                       ORA.W #$FC00                         ;89ACBB|0900FC  |      ;
+                       BRA ++                               ;89ACBE|800C    |89ACCC;
+ 
  
                      + XBA                                  ;89ACC0|EB      |      ;
                        ASL A                                ;89ACC1|0A      |      ;
@@ -2785,7 +2987,8 @@ LittleGuy_ChangeAnimation:
                        ASL A                                ;89ACC5|0A      |      ;
                        ADC.W #$0000                         ;89ACC6|690000  |      ;
                        AND.W #$03FF                         ;89ACC9|29FF03  |      ;
-                       STA.B $06                            ;89ACCC|8506    |000006;
+ 
+                    ++ STA.B $06                            ;89ACCC|8506    |000006;
                        JSL.L CODE_FL_89BE42                 ;89ACCE|2242BE89|89BE42;
                        XBA                                  ;89ACD2|EB      |      ;
                        AND.W #$3F00                         ;89ACD3|29003F  |      ;
@@ -2865,7 +3068,7 @@ LittleGuy_ChangeAnimation:
  
                     ++ LDA.L $0002A8                        ;89AD5B|AFA80200|0002A8;
                        BNE +                                ;89AD5F|D01E    |89AD7F;
-                       LDA.L $7E38FE                        ;89AD61|AFFE387E|7E38FE;
+                       LDA.L GameMode                       ;89AD61|AFFE387E|7E38FE;
                        BEQ +                                ;89AD65|F018    |89AD7F;
                        LDA.L Character_1P-$7E0000           ;89AD67|AFBA0200|0002BA;
                        CMP.W #$0006                         ;89AD6B|C90600  |      ;
@@ -3021,7 +3224,7 @@ LittleGuy_ChangeAnimation:
                        JMP.W (PTR16_89AEBB,X)               ;89AEB8|7CBBAE  |89AEBB;
          PTR16_89AEBB:
                        dw CODE_89AEC9                       ;89AEBB|        |89AEC9;
-                       dw UNREACH_89AEDB                    ;89AEBD|        |89AEDB;
+                       dw CODE_89AEDB                       ;89AEBD|        |89AEDB;
                        dw CODE_89AEDD                       ;89AEBF|        |89AEDD;
                        dw CODE_89AEE6                       ;89AEC1|        |89AEE6;
                        dw CODE_89AEEF                       ;89AEC3|        |89AEEF;
@@ -3037,8 +3240,9 @@ LittleGuy_ChangeAnimation:
                        STA.W $042E                          ;89AED6|8D2E04  |7E042E;
                        BRA +                                ;89AED9|802F    |89AF0A;
  
-       UNREACH_89AEDB:
-                       db $80,$FE                           ;89AEDB|        |89AEDB;
+          CODE_89AEDB:
+                       BRA CODE_89AEDB                      ;89AEDB|80FE    |89AEDB;
+ 
  
           CODE_89AEDD:
                        LDA.W $0446                          ;89AEDD|AD4604  |7E0446;
@@ -3105,7 +3309,7 @@ LittleGuy_ChangeAnimation:
                        JMP.W (PTR16_89AF42,X)               ;89AF3F|7C42AF  |89AF42;
          PTR16_89AF42:
                        dw CODE_89AF50                       ;89AF42|        |89AF50;
-                       dw UNREACH_89AF62                    ;89AF44|        |89AF62;
+                       dw CODE_89AF62                       ;89AF44|        |89AF62;
                        dw CODE_89AF64                       ;89AF46|        |89AF64;
                        dw CODE_89AF6D                       ;89AF48|        |89AF6D;
                        dw CODE_89AF76                       ;89AF4A|        |89AF76;
@@ -3121,8 +3325,9 @@ LittleGuy_ChangeAnimation:
                        STA.W $042C                          ;89AF5D|8D2C04  |7E042C;
                        BRA +                                ;89AF60|802F    |89AF91;
  
-       UNREACH_89AF62:
-                       db $80,$FE                           ;89AF62|        |89AF62;
+          CODE_89AF62:
+                       BRA CODE_89AF62                      ;89AF62|80FE    |89AF62;
+ 
  
           CODE_89AF64:
                        LDA.W $0444                          ;89AF64|AD4404  |7E0444;
@@ -3214,51 +3419,63 @@ LittleGuy_ChangeAnimation:
  
                      + LDA.L $7ECA52                        ;89AFFB|AF52CA7E|7ECA52;
                        BEQ +                                ;89AFFF|F006    |89B007;
-                       db $A2,$80,$00,$20,$4F,$B1           ;89B001|        |      ;
+                       LDX.W #$0080                         ;89B001|A28000  |      ;
+                       JSR.W CODE_FN_89B14F                 ;89B004|204FB1  |89B14F;
  
                      + LDA.L $7ECA72                        ;89B007|AF72CA7E|7ECA72;
                        BEQ +                                ;89B00B|F006    |89B013;
-                       db $A2,$A0,$00,$20,$4F,$B1           ;89B00D|        |      ;
+                       LDX.W #$00A0                         ;89B00D|A2A000  |      ;
+                       JSR.W CODE_FN_89B14F                 ;89B010|204FB1  |89B14F;
  
                      + LDA.L $7ECA92                        ;89B013|AF92CA7E|7ECA92;
                        BEQ +                                ;89B017|F006    |89B01F;
-                       db $A2,$C0,$00,$20,$4F,$B1           ;89B019|        |      ;
+                       LDX.W #$00C0                         ;89B019|A2C000  |      ;
+                       JSR.W CODE_FN_89B14F                 ;89B01C|204FB1  |89B14F;
  
                      + LDA.L $7ECAB2                        ;89B01F|AFB2CA7E|7ECAB2;
                        BEQ +                                ;89B023|F006    |89B02B;
-                       db $A2,$E0,$00,$20,$4F,$B1           ;89B025|        |      ;
+                       LDX.W #$00E0                         ;89B025|A2E000  |      ;
+                       JSR.W CODE_FN_89B14F                 ;89B028|204FB1  |89B14F;
  
                      + LDA.L $7ECAD2                        ;89B02B|AFD2CA7E|7ECAD2;
                        BEQ +                                ;89B02F|F006    |89B037;
-                       db $A2,$00,$01,$20,$4F,$B1           ;89B031|        |      ;
+                       LDX.W #$0100                         ;89B031|A20001  |      ;
+                       JSR.W CODE_FN_89B14F                 ;89B034|204FB1  |89B14F;
  
                      + LDA.L $7ECAF2                        ;89B037|AFF2CA7E|7ECAF2;
                        BEQ +                                ;89B03B|F006    |89B043;
-                       db $A2,$20,$01,$20,$4F,$B1           ;89B03D|        |      ;
+                       LDX.W #$0120                         ;89B03D|A22001  |      ;
+                       JSR.W CODE_FN_89B14F                 ;89B040|204FB1  |89B14F;
  
                      + LDA.L $7ECB12                        ;89B043|AF12CB7E|7ECB12;
                        BEQ +                                ;89B047|F006    |89B04F;
-                       db $A2,$40,$01,$20,$4F,$B1           ;89B049|        |      ;
+                       LDX.W #$0140                         ;89B049|A24001  |      ;
+                       JSR.W CODE_FN_89B14F                 ;89B04C|204FB1  |89B14F;
  
                      + LDA.L $7ECB32                        ;89B04F|AF32CB7E|7ECB32;
                        BEQ +                                ;89B053|F006    |89B05B;
-                       db $A2,$60,$01,$20,$4F,$B1           ;89B055|        |      ;
+                       LDX.W #$0160                         ;89B055|A26001  |      ;
+                       JSR.W CODE_FN_89B14F                 ;89B058|204FB1  |89B14F;
  
                      + LDA.L $7ECB52                        ;89B05B|AF52CB7E|7ECB52;
                        BEQ +                                ;89B05F|F006    |89B067;
-                       db $A2,$80,$01,$20,$4F,$B1           ;89B061|        |      ;
+                       LDX.W #$0180                         ;89B061|A28001  |      ;
+                       JSR.W CODE_FN_89B14F                 ;89B064|204FB1  |89B14F;
  
                      + LDA.L $7ECB72                        ;89B067|AF72CB7E|7ECB72;
                        BEQ +                                ;89B06B|F006    |89B073;
-                       db $A2,$A0,$01,$20,$4F,$B1           ;89B06D|        |      ;
+                       LDX.W #$01A0                         ;89B06D|A2A001  |      ;
+                       JSR.W CODE_FN_89B14F                 ;89B070|204FB1  |89B14F;
  
                      + LDA.L $7ECB92                        ;89B073|AF92CB7E|7ECB92;
                        BEQ +                                ;89B077|F006    |89B07F;
-                       db $A2,$C0,$01,$20,$4F,$B1           ;89B079|        |      ;
+                       LDX.W #$01C0                         ;89B079|A2C001  |      ;
+                       JSR.W CODE_FN_89B14F                 ;89B07C|204FB1  |89B14F;
  
                      + LDA.L $7ECBB2                        ;89B07F|AFB2CB7E|7ECBB2;
                        BEQ +                                ;89B083|F006    |89B08B;
-                       db $A2,$E0,$01,$20,$4F,$B1           ;89B085|        |      ;
+                       LDX.W #$01E0                         ;89B085|A2E001  |      ;
+                       JSR.W CODE_FN_89B14F                 ;89B088|204FB1  |89B14F;
  
                      + PLX                                  ;89B08B|FA      |      ;
                        RTS                                  ;89B08C|60      |      ;
@@ -3291,47 +3508,58 @@ LittleGuy_ChangeAnimation:
  
                      + LDA.L $7ECC72                        ;89B0C9|AF72CC7E|7ECC72;
                        BEQ +                                ;89B0CD|F006    |89B0D5;
-                       db $A2,$A0,$02,$20,$65,$B1           ;89B0CF|        |      ;
+                       LDX.W #$02A0                         ;89B0CF|A2A002  |      ;
+                       JSR.W CODE_FN_89B165                 ;89B0D2|2065B1  |89B165;
  
                      + LDA.L $7ECC92                        ;89B0D5|AF92CC7E|7ECC92;
                        BEQ +                                ;89B0D9|F006    |89B0E1;
-                       db $A2,$C0,$02,$20,$65,$B1           ;89B0DB|        |      ;
+                       LDX.W #$02C0                         ;89B0DB|A2C002  |      ;
+                       JSR.W CODE_FN_89B165                 ;89B0DE|2065B1  |89B165;
  
                      + LDA.L $7ECCB2                        ;89B0E1|AFB2CC7E|7ECCB2;
                        BEQ +                                ;89B0E5|F006    |89B0ED;
-                       db $A2,$E0,$02,$20,$65,$B1           ;89B0E7|        |      ;
+                       LDX.W #$02E0                         ;89B0E7|A2E002  |      ;
+                       JSR.W CODE_FN_89B165                 ;89B0EA|2065B1  |89B165;
  
                      + LDA.L $7ECCD2                        ;89B0ED|AFD2CC7E|7ECCD2;
                        BEQ +                                ;89B0F1|F006    |89B0F9;
-                       db $A2,$00,$03,$20,$65,$B1           ;89B0F3|        |      ;
+                       LDX.W #$0300                         ;89B0F3|A20003  |      ;
+                       JSR.W CODE_FN_89B165                 ;89B0F6|2065B1  |89B165;
  
                      + LDA.L $7ECCF2                        ;89B0F9|AFF2CC7E|7ECCF2;
                        BEQ +                                ;89B0FD|F006    |89B105;
-                       db $A2,$20,$03,$20,$65,$B1           ;89B0FF|        |      ;
+                       LDX.W #$0320                         ;89B0FF|A22003  |      ;
+                       JSR.W CODE_FN_89B165                 ;89B102|2065B1  |89B165;
  
                      + LDA.L $7ECD12                        ;89B105|AF12CD7E|7ECD12;
                        BEQ +                                ;89B109|F006    |89B111;
-                       db $A2,$40,$03,$20,$65,$B1           ;89B10B|        |      ;
+                       LDX.W #$0340                         ;89B10B|A24003  |      ;
+                       JSR.W CODE_FN_89B165                 ;89B10E|2065B1  |89B165;
  
                      + LDA.L $7ECD32                        ;89B111|AF32CD7E|7ECD32;
                        BEQ +                                ;89B115|F006    |89B11D;
-                       db $A2,$60,$03,$20,$65,$B1           ;89B117|        |      ;
+                       LDX.W #$0360                         ;89B117|A26003  |      ;
+                       JSR.W CODE_FN_89B165                 ;89B11A|2065B1  |89B165;
  
                      + LDA.L $7ECD52                        ;89B11D|AF52CD7E|7ECD52;
                        BEQ +                                ;89B121|F006    |89B129;
-                       db $A2,$80,$03,$20,$65,$B1           ;89B123|        |      ;
+                       LDX.W #$0380                         ;89B123|A28003  |      ;
+                       JSR.W CODE_FN_89B165                 ;89B126|2065B1  |89B165;
  
                      + LDA.L $7ECD72                        ;89B129|AF72CD7E|7ECD72;
                        BEQ +                                ;89B12D|F006    |89B135;
-                       db $A2,$A0,$03,$20,$65,$B1           ;89B12F|        |      ;
+                       LDX.W #$03A0                         ;89B12F|A2A003  |      ;
+                       JSR.W CODE_FN_89B165                 ;89B132|2065B1  |89B165;
  
                      + LDA.L $7ECD92                        ;89B135|AF92CD7E|7ECD92;
                        BEQ +                                ;89B139|F006    |89B141;
-                       db $A2,$C0,$03,$20,$65,$B1           ;89B13B|        |      ;
+                       LDX.W #$03C0                         ;89B13B|A2C003  |      ;
+                       JSR.W CODE_FN_89B165                 ;89B13E|2065B1  |89B165;
  
                      + LDA.L $7ECDB2                        ;89B141|AFB2CD7E|7ECDB2;
                        BEQ +                                ;89B145|F006    |89B14D;
-                       db $A2,$E0,$03,$20,$65,$B1           ;89B147|        |      ;
+                       LDX.W #$03E0                         ;89B147|A2E003  |      ;
+                       JSR.W CODE_FN_89B165                 ;89B14A|2065B1  |89B165;
  
                      + PLX                                  ;89B14D|FA      |      ;
                        RTS                                  ;89B14E|60      |      ;
@@ -3438,43 +3666,53 @@ LittleGuy_ChangeAnimation:
  
                      + LDA.L $7ECA92                        ;89B1FC|AF92CA7E|7ECA92;
                        BEQ +                                ;89B200|F006    |89B208;
-                       db $A2,$C0,$00,$20,$79,$B2           ;89B202|        |      ;
+                       LDX.W #$00C0                         ;89B202|A2C000  |      ;
+                       JSR.W CODE_FN_89B279                 ;89B205|2079B2  |89B279;
  
                      + LDA.L $7ECAB2                        ;89B208|AFB2CA7E|7ECAB2;
                        BEQ +                                ;89B20C|F006    |89B214;
-                       db $A2,$E0,$00,$20,$79,$B2           ;89B20E|        |      ;
+                       LDX.W #$00E0                         ;89B20E|A2E000  |      ;
+                       JSR.W CODE_FN_89B279                 ;89B211|2079B2  |89B279;
  
                      + LDA.L $7ECAD2                        ;89B214|AFD2CA7E|7ECAD2;
                        BEQ +                                ;89B218|F006    |89B220;
-                       db $A2,$00,$01,$20,$79,$B2           ;89B21A|        |      ;
+                       LDX.W #$0100                         ;89B21A|A20001  |      ;
+                       JSR.W CODE_FN_89B279                 ;89B21D|2079B2  |89B279;
  
                      + LDA.L $7ECAF2                        ;89B220|AFF2CA7E|7ECAF2;
                        BEQ +                                ;89B224|F006    |89B22C;
-                       db $A2,$20,$01,$20,$79,$B2           ;89B226|        |      ;
+                       LDX.W #$0120                         ;89B226|A22001  |      ;
+                       JSR.W CODE_FN_89B279                 ;89B229|2079B2  |89B279;
  
                      + LDA.L $7ECB12                        ;89B22C|AF12CB7E|7ECB12;
                        BEQ +                                ;89B230|F006    |89B238;
-                       db $A2,$40,$01,$20,$79,$B2           ;89B232|        |      ;
+                       LDX.W #$0140                         ;89B232|A24001  |      ;
+                       JSR.W CODE_FN_89B279                 ;89B235|2079B2  |89B279;
  
                      + LDA.L $7ECB32                        ;89B238|AF32CB7E|7ECB32;
                        BEQ +                                ;89B23C|F006    |89B244;
-                       db $A2,$60,$01,$20,$79,$B2           ;89B23E|        |      ;
+                       LDX.W #$0160                         ;89B23E|A26001  |      ;
+                       JSR.W CODE_FN_89B279                 ;89B241|2079B2  |89B279;
  
                      + LDA.L $7ECB52                        ;89B244|AF52CB7E|7ECB52;
                        BEQ +                                ;89B248|F006    |89B250;
-                       db $A2,$80,$01,$20,$79,$B2           ;89B24A|        |      ;
+                       LDX.W #$0180                         ;89B24A|A28001  |      ;
+                       JSR.W CODE_FN_89B279                 ;89B24D|2079B2  |89B279;
  
                      + LDA.L $7ECB72                        ;89B250|AF72CB7E|7ECB72;
                        BEQ +                                ;89B254|F006    |89B25C;
-                       db $A2,$A0,$01,$20,$79,$B2           ;89B256|        |      ;
+                       LDX.W #$01A0                         ;89B256|A2A001  |      ;
+                       JSR.W CODE_FN_89B279                 ;89B259|2079B2  |89B279;
  
                      + LDA.L $7ECB92                        ;89B25C|AF92CB7E|7ECB92;
                        BEQ +                                ;89B260|F006    |89B268;
-                       db $A2,$C0,$01,$20,$79,$B2           ;89B262|        |      ;
+                       LDX.W #$01C0                         ;89B262|A2C001  |      ;
+                       JSR.W CODE_FN_89B279                 ;89B265|2079B2  |89B279;
  
                      + LDA.L $7ECBB2                        ;89B268|AFB2CB7E|7ECBB2;
                        BEQ +                                ;89B26C|F006    |89B274;
-                       db $A2,$E0,$01,$20,$79,$B2           ;89B26E|        |      ;
+                       LDX.W #$01E0                         ;89B26E|A2E001  |      ;
+                       JSR.W CODE_FN_89B279                 ;89B271|2079B2  |89B279;
  
                      + PLY                                  ;89B274|7A      |      ;
                        PLX                                  ;89B275|FA      |      ;
@@ -3534,43 +3772,53 @@ LittleGuy_ChangeAnimation:
  
                      + LDA.L $7ECC92                        ;89B2E1|AF92CC7E|7ECC92;
                        BEQ +                                ;89B2E5|F006    |89B2ED;
-                       db $A2,$C0,$02,$20,$79,$B2           ;89B2E7|        |      ;
+                       LDX.W #$02C0                         ;89B2E7|A2C002  |      ;
+                       JSR.W CODE_FN_89B279                 ;89B2EA|2079B2  |89B279;
  
                      + LDA.L $7ECCB2                        ;89B2ED|AFB2CC7E|7ECCB2;
                        BEQ +                                ;89B2F1|F006    |89B2F9;
-                       db $A2,$E0,$02,$20,$79,$B2           ;89B2F3|        |      ;
+                       LDX.W #$02E0                         ;89B2F3|A2E002  |      ;
+                       JSR.W CODE_FN_89B279                 ;89B2F6|2079B2  |89B279;
  
                      + LDA.L $7ECCD2                        ;89B2F9|AFD2CC7E|7ECCD2;
                        BEQ +                                ;89B2FD|F006    |89B305;
-                       db $A2,$00,$03,$20,$79,$B2           ;89B2FF|        |      ;
+                       LDX.W #$0300                         ;89B2FF|A20003  |      ;
+                       JSR.W CODE_FN_89B279                 ;89B302|2079B2  |89B279;
  
                      + LDA.L $7ECCF2                        ;89B305|AFF2CC7E|7ECCF2;
                        BEQ +                                ;89B309|F006    |89B311;
-                       db $A2,$20,$03,$20,$79,$B2           ;89B30B|        |      ;
+                       LDX.W #$0320                         ;89B30B|A22003  |      ;
+                       JSR.W CODE_FN_89B279                 ;89B30E|2079B2  |89B279;
  
                      + LDA.L $7ECD12                        ;89B311|AF12CD7E|7ECD12;
                        BEQ +                                ;89B315|F006    |89B31D;
-                       db $A2,$40,$03,$20,$79,$B2           ;89B317|        |      ;
+                       LDX.W #$0340                         ;89B317|A24003  |      ;
+                       JSR.W CODE_FN_89B279                 ;89B31A|2079B2  |89B279;
  
                      + LDA.L $7ECD32                        ;89B31D|AF32CD7E|7ECD32;
                        BEQ +                                ;89B321|F006    |89B329;
-                       db $A2,$60,$03,$20,$79,$B2           ;89B323|        |      ;
+                       LDX.W #$0360                         ;89B323|A26003  |      ;
+                       JSR.W CODE_FN_89B279                 ;89B326|2079B2  |89B279;
  
                      + LDA.L $7ECD52                        ;89B329|AF52CD7E|7ECD52;
                        BEQ +                                ;89B32D|F006    |89B335;
-                       db $A2,$80,$03,$20,$79,$B2           ;89B32F|        |      ;
+                       LDX.W #$0380                         ;89B32F|A28003  |      ;
+                       JSR.W CODE_FN_89B279                 ;89B332|2079B2  |89B279;
  
                      + LDA.L $7ECD72                        ;89B335|AF72CD7E|7ECD72;
                        BEQ +                                ;89B339|F006    |89B341;
-                       db $A2,$A0,$03,$20,$79,$B2           ;89B33B|        |      ;
+                       LDX.W #$03A0                         ;89B33B|A2A003  |      ;
+                       JSR.W CODE_FN_89B279                 ;89B33E|2079B2  |89B279;
  
                      + LDA.L $7ECD92                        ;89B341|AF92CD7E|7ECD92;
                        BEQ +                                ;89B345|F006    |89B34D;
-                       db $A2,$C0,$03,$20,$79,$B2           ;89B347|        |      ;
+                       LDX.W #$03C0                         ;89B347|A2C003  |      ;
+                       JSR.W CODE_FN_89B279                 ;89B34A|2079B2  |89B279;
  
                      + LDA.L $7ECDB2                        ;89B34D|AFB2CD7E|7ECDB2;
                        BEQ +                                ;89B351|F006    |89B359;
-                       db $A2,$E0,$03,$20,$79,$B2           ;89B353|        |      ;
+                       LDX.W #$03E0                         ;89B353|A2E003  |      ;
+                       JSR.W CODE_FN_89B279                 ;89B356|2079B2  |89B279;
  
                      + PLY                                  ;89B359|7A      |      ;
                        PLX                                  ;89B35A|FA      |      ;
@@ -3578,54 +3826,46 @@ LittleGuy_ChangeAnimation:
                        PLP                                  ;89B35C|28      |      ;
                        RTL                                  ;89B35D|6B      |      ;
  
-       UNREACH_89B35E:
-                       db $24,$00                           ;89B35E|        |000000;
-                       db $24,$00,$25,$00,$26,$00,$27,$00   ;89B360|        |      ;
-                       db $28,$00,$29,$00,$2A,$00,$2B,$00   ;89B368|        |      ;
-                       db $2C,$00,$2D,$00,$2E,$00,$2F,$00   ;89B370|        |      ;
-                       db $30,$00,$30,$00,$30,$00,$30,$00   ;89B378|        |      ;
-                       db $30,$00,$30,$00                   ;89B380|        |      ;
-                       db $30,$00,$30,$00,$30,$00,$30,$00   ;89B384|        |89B386;
-                       db $30,$00,$30,$00,$30,$00           ;89B38C|        |89B38E;
+         DATA8_89B35E:
+                       db $24,$00,$24,$00,$25,$00,$26,$00   ;89B35E|        |      ;
+                       db $27,$00,$28,$00,$29,$00,$2A,$00   ;89B366|        |      ;
+                       db $2B,$00,$2C,$00,$2D,$00,$2E,$00   ;89B36E|        |      ;
+                       db $2F,$00,$30,$00,$30,$00,$30,$00   ;89B376|        |      ;
+                       db $30,$00,$30,$00,$30,$00,$30,$00   ;89B37E|        |      ;
+                       db $30,$00,$30,$00,$30,$00,$30,$00   ;89B386|        |      ;
+                       db $30,$00,$30,$00                   ;89B38E|        |      ;
  
-       UNREACH_89B392:
-                       db $04,$00,$04,$00,$04,$00,$04,$00   ;89B392|        |000000;
+         DATA8_89B392:
+                       db $04,$00,$04,$00,$04,$00,$04,$00   ;89B392|        |      ;
                        db $13,$00,$14,$00,$04,$00,$05,$00   ;89B39A|        |      ;
-                       db $06,$00,$07,$00,$08,$00           ;89B3A2|        |      ;
-                       db $09,$00                           ;89B3A8|        |      ;
-                       db $0A,$00                           ;89B3AA|        |      ;
-                       db $0B,$00                           ;89B3AC|        |      ;
-                       db $0C,$00,$0D,$00                   ;89B3AE|        |      ;
-                       db $0E,$00,$0F,$00                   ;89B3B2|        |000F00;
-                       db $10,$00                           ;89B3B6|        |      ;
-                       db $11,$00,$15,$00,$16,$00,$17,$00   ;89B3B8|        |000000;
-                       db $18,$00,$19,$00,$1A,$00,$1B,$00   ;89B3C0|        |      ;
-                       db $1C,$00,$1D,$00,$1E,$00           ;89B3C8|        |001D00;
-                       db $1F,$00                           ;89B3CE|        |      ;
-                       db $20,$00,$21,$00,$22,$00,$23,$00   ;89B3D0|        |892100;
-                       db $12,$00,$12,$00,$12,$00,$12,$00   ;89B3D8|        |000000;
-                       db $12,$00,$12,$00,$12,$00,$12,$00   ;89B3E0|        |000000;
-                       db $12,$00,$12,$00,$12,$00,$12,$00   ;89B3E8|        |000000;
-                       db $12,$00,$12,$00,$12,$00,$12,$00   ;89B3F0|        |000000;
-                       db $12,$00,$12,$00,$12,$00,$12,$00   ;89B3F8|        |000000;
-                       db $12,$00,$12,$00,$12,$00,$12,$00   ;89B400|        |000000;
-                       db $12,$00,$12,$00,$12,$00,$12,$00   ;89B408|        |000000;
-                       db $12,$00,$12,$00,$12,$00,$12,$00   ;89B410|        |000000;
-                       db $12,$00,$12,$00,$12,$00,$12,$00   ;89B418|        |000000;
-                       db $12,$00                           ;89B420|        |000000;
+                       db $06,$00,$07,$00,$08,$00,$09,$00   ;89B3A2|        |      ;
+                       db $0A,$00,$0B,$00,$0C,$00,$0D,$00   ;89B3AA|        |      ;
+                       db $0E,$00,$0F,$00,$10,$00,$11,$00   ;89B3B2|        |      ;
+                       db $15,$00,$16,$00,$17,$00,$18,$00   ;89B3BA|        |      ;
+                       db $19,$00,$1A,$00,$1B,$00,$1C,$00   ;89B3C2|        |      ;
+                       db $1D,$00,$1E,$00,$1F,$00,$20,$00   ;89B3CA|        |      ;
+                       db $21,$00,$22,$00,$23,$00,$12,$00   ;89B3D2|        |      ;
+                       db $12,$00,$12,$00,$12,$00,$12,$00   ;89B3DA|        |      ;
+                       db $12,$00,$12,$00,$12,$00,$12,$00   ;89B3E2|        |      ;
+                       db $12,$00,$12,$00,$12,$00,$12,$00   ;89B3EA|        |      ;
+                       db $12,$00,$12,$00,$12,$00,$12,$00   ;89B3F2|        |      ;
+                       db $12,$00,$12,$00,$12,$00,$12,$00   ;89B3FA|        |      ;
+                       db $12,$00,$12,$00,$12,$00,$12,$00   ;89B402|        |      ;
+                       db $12,$00,$12,$00,$12,$00,$12,$00   ;89B40A|        |      ;
+                       db $12,$00,$12,$00,$12,$00,$12,$00   ;89B412|        |      ;
+                       db $12,$00,$12,$00,$12,$00,$12,$00   ;89B41A|        |      ;
  
-       UNREACH_89B422:
-                       db $32,$00                           ;89B422|        |000000;
-                       db $36,$00,$37,$00,$38,$00,$39,$00   ;89B424|        |      ;
-                       db $3A,$00,$3B,$00,$3C,$00,$3D,$00   ;89B42C|        |      ;
-                       db $3E,$00,$3F,$00,$40,$00,$41,$00   ;89B434|        |      ;
+         DATA8_89B422:
+                       db $32,$00,$36,$00,$37,$00,$38,$00   ;89B422|        |      ;
+                       db $39,$00,$3A,$00,$3B,$00,$3C,$00   ;89B42A|        |      ;
+                       db $3D,$00,$3E,$00,$3F,$00,$40,$00   ;89B432|        |      ;
+                       db $41,$00                           ;89B43A|        |      ;
  
-       UNREACH_89B43C:
-                       db $43,$00                           ;89B43C|        |000000;
-                       db $47,$00,$48,$00,$49,$00,$4A,$00   ;89B43E|        |      ;
-                       db $4B,$00,$4C,$00,$4D,$00           ;89B446|        |      ;
-                       db $4E,$00,$4F,$00,$50,$00,$51,$00   ;89B44C|        |004F00;
-                       db $52,$00                           ;89B454|        |000000;
+         DATA8_89B43C:
+                       db $43,$00,$47,$00,$48,$00,$49,$00   ;89B43C|        |      ;
+                       db $4A,$00,$4B,$00,$4C,$00,$4D,$00   ;89B444|        |      ;
+                       db $4E,$00,$4F,$00,$50,$00,$51,$00   ;89B44C|        |      ;
+                       db $52,$00                           ;89B454|        |      ;
  
        CODE_FL_89B456:
                        PHP                                  ;89B456|08      |      ;
@@ -3642,34 +3882,34 @@ LittleGuy_ChangeAnimation:
                        BEQ +                                ;89B46C|F00C    |89B47A;
                        ASL A                                ;89B46E|0A      |      ;
                        TAX                                  ;89B46F|AA      |      ;
-                       LDA.L UNREACH_89B392,X               ;89B470|BF92B389|89B392;
+                       LDA.L DATA8_89B392,X                 ;89B470|BF92B389|89B392;
                        STA.L $7ED1D6                        ;89B474|8FD6D17E|7ED1D6;
                        BRA ++                               ;89B478|8024    |89B49E;
  
                      + LDA.W $048C                          ;89B47A|AD8C04  |82048C;
-                       BEQ UNREACH_89B49B                   ;89B47D|F01C    |89B49B;
+                       BEQ +                                ;89B47D|F01C    |89B49B;
                        LDA.W $0496                          ;89B47F|AD9604  |820496;
-                       BEQ UNREACH_89B49B                   ;89B482|F017    |89B49B;
+                       BEQ +                                ;89B482|F017    |89B49B;
                        LDA.W $048C                          ;89B484|AD8C04  |82048C;
                        CMP.W #$0018                         ;89B487|C91800  |      ;
-                       BCC +                                ;89B48A|9003    |89B48F;
-                       db $A9,$18,$00                       ;89B48C|        |      ;
+                       BCC +++                              ;89B48A|9003    |89B48F;
+                       LDA.W #$0018                         ;89B48C|A91800  |      ;
  
-                     + ASL A                                ;89B48F|0A      |      ;
+                   +++ ASL A                                ;89B48F|0A      |      ;
                        TAX                                  ;89B490|AA      |      ;
-                       LDA.L UNREACH_89B35E,X               ;89B491|BF5EB389|89B35E;
+                       LDA.L DATA8_89B35E,X                 ;89B491|BF5EB389|89B35E;
                        STA.L $7ED1D6                        ;89B495|8FD6D17E|7ED1D6;
                        BRA ++                               ;89B499|8003    |89B49E;
  
-       UNREACH_89B49B:
-                       db $4C,$05,$B5                       ;89B49B|        |89B505;
+                     + JMP.W CODE_JP_89B505                 ;89B49B|4C05B5  |89B505;
+ 
  
                     ++ JSR.W CODE_FN_89BD92                 ;89B49E|2092BD  |89BD92;
                        LDA.W $0496                          ;89B4A1|AD9604  |850496;
                        BEQ +                                ;89B4A4|F014    |89B4BA;
                        ASL A                                ;89B4A6|0A      |      ;
                        TAX                                  ;89B4A7|AA      |      ;
-                       LDA.L UNREACH_89B422,X               ;89B4A8|BF22B489|89B422;
+                       LDA.L DATA8_89B422,X                 ;89B4A8|BF22B489|89B422;
                        STA.L $7ED1D8                        ;89B4AC|8FD8D17E|7ED1D8;
                        LDA.W #$0001                         ;89B4B0|A90100  |      ;
                        STA.L $7ED1D4                        ;89B4B3|8FD4D17E|7ED1D4;
@@ -3704,13 +3944,14 @@ LittleGuy_ChangeAnimation:
                        JSR.W CODE_FN_89B521                 ;89B4F3|2021B5  |89B521;
  
                      + LDA.W $04AA                          ;89B4F6|ADAA04  |8504AA;
-                       BEQ +                                ;89B4F9|F00A    |89B505;
+                       BEQ CODE_JP_89B505                   ;89B4F9|F00A    |89B505;
                        TAY                                  ;89B4FB|A8      |      ;
                        LDX.W #$0032                         ;89B4FC|A23200  |      ;
                        LDA.W #$0006                         ;89B4FF|A90600  |      ;
                        JSR.W CODE_FN_89B521                 ;89B502|2021B5  |89B521;
  
-                     + LDA.W #$0000                         ;89B505|A90000  |      ;
+       CODE_JP_89B505:
+                       LDA.W #$0000                         ;89B505|A90000  |      ;
                        STA.W $0490                          ;89B508|8D9004  |850490;
                        STA.W $0496                          ;89B50B|8D9604  |850496;
                        STA.W $049A                          ;89B50E|8D9A04  |85049A;
@@ -3786,22 +4027,51 @@ LittleGuy_ChangeAnimation:
                        JMP.W CODE_JP_89B605                 ;89B5A0|4C05B6  |89B605;
  
                      + LDA.L $7ECAD2                        ;89B5A3|AFD2CA7E|7ECAD2;
-                       BNE UNREACH_89B5AF                   ;89B5A7|D006    |89B5AF;
+                       BNE +                                ;89B5A7|D006    |89B5AF;
                        LDX.W #$0100                         ;89B5A9|A20001  |      ;
                        JMP.W CODE_JP_89B605                 ;89B5AC|4C05B6  |89B605;
  
-       UNREACH_89B5AF:
-                       db $AF,$F2,$CA,$7E,$D0,$06,$A2,$20   ;89B5AF|        |7ECAF2;
-                       db $01,$4C,$05,$B6,$AF,$12,$CB,$7E   ;89B5B7|        |00004C;
-                       db $D0,$06,$A2,$40,$01,$4C,$05,$B6   ;89B5BF|        |89B5C7;
-                       db $AF,$32,$CB,$7E,$D0,$06,$A2,$60   ;89B5C7|        |7ECB32;
-                       db $01,$4C,$05,$B6,$AF,$52,$CB,$7E   ;89B5CF|        |00004C;
-                       db $D0,$06,$A2,$80,$01,$4C,$05,$B6   ;89B5D7|        |89B5DF;
-                       db $AF,$72,$CB,$7E,$D0,$06,$A2,$A0   ;89B5DF|        |7ECB72;
-                       db $01,$4C,$05,$B6,$AF,$92,$CB,$7E   ;89B5E7|        |00004C;
-                       db $D0,$06,$A2,$C0,$01,$4C,$05,$B6   ;89B5EF|        |89B5F7;
-                       db $AF,$B2,$CB,$7E,$D0,$06,$A2,$E0   ;89B5F7|        |7ECBB2;
-                       db $01,$4C,$05,$B6                   ;89B5FF|        |00004C;
+                     + LDA.L $7ECAF2                        ;89B5AF|AFF2CA7E|7ECAF2;
+                       BNE +                                ;89B5B3|D006    |89B5BB;
+                       LDX.W #$0120                         ;89B5B5|A22001  |      ;
+                       JMP.W CODE_JP_89B605                 ;89B5B8|4C05B6  |89B605;
+ 
+ 
+                     + LDA.L $7ECB12                        ;89B5BB|AF12CB7E|7ECB12;
+                       BNE +                                ;89B5BF|D006    |89B5C7;
+                       LDX.W #$0140                         ;89B5C1|A24001  |      ;
+                       JMP.W CODE_JP_89B605                 ;89B5C4|4C05B6  |89B605;
+ 
+ 
+                     + LDA.L $7ECB32                        ;89B5C7|AF32CB7E|7ECB32;
+                       BNE +                                ;89B5CB|D006    |89B5D3;
+                       LDX.W #$0160                         ;89B5CD|A26001  |      ;
+                       JMP.W CODE_JP_89B605                 ;89B5D0|4C05B6  |89B605;
+ 
+ 
+                     + LDA.L $7ECB52                        ;89B5D3|AF52CB7E|7ECB52;
+                       BNE +                                ;89B5D7|D006    |89B5DF;
+                       LDX.W #$0180                         ;89B5D9|A28001  |      ;
+                       JMP.W CODE_JP_89B605                 ;89B5DC|4C05B6  |89B605;
+ 
+ 
+                     + LDA.L $7ECB72                        ;89B5DF|AF72CB7E|7ECB72;
+                       BNE +                                ;89B5E3|D006    |89B5EB;
+                       LDX.W #$01A0                         ;89B5E5|A2A001  |      ;
+                       JMP.W CODE_JP_89B605                 ;89B5E8|4C05B6  |89B605;
+ 
+ 
+                     + LDA.L $7ECB92                        ;89B5EB|AF92CB7E|7ECB92;
+                       BNE +                                ;89B5EF|D006    |89B5F7;
+                       LDX.W #$01C0                         ;89B5F1|A2C001  |      ;
+                       JMP.W CODE_JP_89B605                 ;89B5F4|4C05B6  |89B605;
+ 
+ 
+                     + LDA.L $7ECBB2                        ;89B5F7|AFB2CB7E|7ECBB2;
+                       BNE CODE_JP_89B603                   ;89B5FB|D006    |89B603;
+                       LDX.W #$01E0                         ;89B5FD|A2E001  |      ;
+                       JMP.W CODE_JP_89B605                 ;89B600|4C05B6  |89B605;
+ 
  
        CODE_JP_89B603:
                        PLX                                  ;89B603|FA      |      ;
@@ -3810,7 +4080,7 @@ LittleGuy_ChangeAnimation:
        CODE_JP_89B605:
                        LDA.L $0002A8                        ;89B605|AFA80200|0002A8;
                        BNE +                                ;89B609|D02A    |89B635;
-                       LDA.L $7E38FE                        ;89B60B|AFFE387E|7E38FE;
+                       LDA.L GameMode                       ;89B60B|AFFE387E|7E38FE;
                        BEQ +                                ;89B60F|F024    |89B635;
                        LDA.L Character_1P-$7E0000           ;89B611|AFBA0200|0002BA;
                        CMP.W #$0006                         ;89B615|C90600  |      ;
@@ -3866,7 +4136,7 @@ LittleGuy_ChangeAnimation:
                        STA.L $7EC9E0,X                      ;89B67F|9FE0C97E|7EC9E0;
                        LDA.L $0002A8                        ;89B683|AFA80200|0002A8;
                        BNE +                                ;89B687|D01F    |89B6A8;
-                       LDA.L $7E38FE                        ;89B689|AFFE387E|7E38FE;
+                       LDA.L GameMode                       ;89B689|AFFE387E|7E38FE;
                        BEQ +                                ;89B68D|F019    |89B6A8;
                        LDA.L Character_1P-$7E0000           ;89B68F|AFBA0200|0002BA;
                        CMP.W #$0006                         ;89B693|C90600  |      ;
@@ -3941,35 +4211,43 @@ LittleGuy_ChangeAnimation:
  
                      + LDA.L $7ECAD2                        ;89B740|AFD2CA7E|7ECAD2;
                        BEQ +                                ;89B744|F006    |89B74C;
-                       db $A2,$00,$01,$20,$A4,$B8           ;89B746|        |      ;
+                       LDX.W #$0100                         ;89B746|A20001  |      ;
+                       JSR.W CODE_FN_89B8A4                 ;89B749|20A4B8  |89B8A4;
  
                      + LDA.L $7ECAF2                        ;89B74C|AFF2CA7E|7ECAF2;
                        BEQ +                                ;89B750|F006    |89B758;
-                       db $A2,$20,$01,$20,$A4,$B8           ;89B752|        |      ;
+                       LDX.W #$0120                         ;89B752|A22001  |      ;
+                       JSR.W CODE_FN_89B8A4                 ;89B755|20A4B8  |89B8A4;
  
                      + LDA.L $7ECB12                        ;89B758|AF12CB7E|7ECB12;
                        BEQ +                                ;89B75C|F006    |89B764;
-                       db $A2,$40,$01,$20,$A4,$B8           ;89B75E|        |      ;
+                       LDX.W #$0140                         ;89B75E|A24001  |      ;
+                       JSR.W CODE_FN_89B8A4                 ;89B761|20A4B8  |89B8A4;
  
                      + LDA.L $7ECB32                        ;89B764|AF32CB7E|7ECB32;
                        BEQ +                                ;89B768|F006    |89B770;
-                       db $A2,$60,$01,$20,$A4,$B8           ;89B76A|        |      ;
+                       LDX.W #$0160                         ;89B76A|A26001  |      ;
+                       JSR.W CODE_FN_89B8A4                 ;89B76D|20A4B8  |89B8A4;
  
                      + LDA.L $7ECB52                        ;89B770|AF52CB7E|7ECB52;
                        BEQ +                                ;89B774|F006    |89B77C;
-                       db $A2,$80,$01,$20,$A4,$B8           ;89B776|        |      ;
+                       LDX.W #$0180                         ;89B776|A28001  |      ;
+                       JSR.W CODE_FN_89B8A4                 ;89B779|20A4B8  |89B8A4;
  
                      + LDA.L $7ECB72                        ;89B77C|AF72CB7E|7ECB72;
                        BEQ +                                ;89B780|F006    |89B788;
-                       db $A2,$A0,$01,$20,$A4,$B8           ;89B782|        |      ;
+                       LDX.W #$01A0                         ;89B782|A2A001  |      ;
+                       JSR.W CODE_FN_89B8A4                 ;89B785|20A4B8  |89B8A4;
  
                      + LDA.L $7ECB92                        ;89B788|AF92CB7E|7ECB92;
                        BEQ +                                ;89B78C|F006    |89B794;
-                       db $A2,$C0,$01,$20,$A4,$B8           ;89B78E|        |      ;
+                       LDX.W #$01C0                         ;89B78E|A2C001  |      ;
+                       JSR.W CODE_FN_89B8A4                 ;89B791|20A4B8  |89B8A4;
  
                      + LDA.L $7ECBB2                        ;89B794|AFB2CB7E|7ECBB2;
                        BEQ +                                ;89B798|F006    |89B7A0;
-                       db $A2,$E0,$01,$20,$A4,$B8           ;89B79A|        |      ;
+                       LDX.W #$01E0                         ;89B79A|A2E001  |      ;
+                       JSR.W CODE_FN_89B8A4                 ;89B79D|20A4B8  |89B8A4;
  
                      + LDA.B $10                            ;89B7A0|A510    |000010;
                        CMP.W #$7FFF                         ;89B7A2|C9FF7F  |      ;
@@ -4023,35 +4301,43 @@ LittleGuy_ChangeAnimation:
  
                      + LDA.L $7ECAD2                        ;89B812|AFD2CA7E|7ECAD2;
                        BEQ +                                ;89B816|F006    |89B81E;
-                       db $A2,$00,$01,$20,$DB,$B8           ;89B818|        |      ;
+                       LDX.W #$0100                         ;89B818|A20001  |      ;
+                       JSR.W CODE_FN_89B8DB                 ;89B81B|20DBB8  |89B8DB;
  
                      + LDA.L $7ECAF2                        ;89B81E|AFF2CA7E|7ECAF2;
                        BEQ +                                ;89B822|F006    |89B82A;
-                       db $A2,$20,$01,$20,$DB,$B8           ;89B824|        |      ;
+                       LDX.W #$0120                         ;89B824|A22001  |      ;
+                       JSR.W CODE_FN_89B8DB                 ;89B827|20DBB8  |89B8DB;
  
                      + LDA.L $7ECB12                        ;89B82A|AF12CB7E|7ECB12;
                        BEQ +                                ;89B82E|F006    |89B836;
-                       db $A2,$40,$01,$20,$DB,$B8           ;89B830|        |      ;
+                       LDX.W #$0140                         ;89B830|A24001  |      ;
+                       JSR.W CODE_FN_89B8DB                 ;89B833|20DBB8  |89B8DB;
  
                      + LDA.L $7ECB32                        ;89B836|AF32CB7E|7ECB32;
                        BEQ +                                ;89B83A|F006    |89B842;
-                       db $A2,$60,$01,$20,$DB,$B8           ;89B83C|        |      ;
+                       LDX.W #$0160                         ;89B83C|A26001  |      ;
+                       JSR.W CODE_FN_89B8DB                 ;89B83F|20DBB8  |89B8DB;
  
                      + LDA.L $7ECB52                        ;89B842|AF52CB7E|7ECB52;
                        BEQ +                                ;89B846|F006    |89B84E;
-                       db $A2,$80,$01,$20,$DB,$B8           ;89B848|        |      ;
+                       LDX.W #$0180                         ;89B848|A28001  |      ;
+                       JSR.W CODE_FN_89B8DB                 ;89B84B|20DBB8  |89B8DB;
  
                      + LDA.L $7ECB72                        ;89B84E|AF72CB7E|7ECB72;
                        BEQ +                                ;89B852|F006    |89B85A;
-                       db $A2,$A0,$01,$20,$DB,$B8           ;89B854|        |      ;
+                       LDX.W #$01A0                         ;89B854|A2A001  |      ;
+                       JSR.W CODE_FN_89B8DB                 ;89B857|20DBB8  |89B8DB;
  
                      + LDA.L $7ECB92                        ;89B85A|AF92CB7E|7ECB92;
                        BEQ +                                ;89B85E|F006    |89B866;
-                       db $A2,$C0,$01,$20,$DB,$B8           ;89B860|        |      ;
+                       LDX.W #$01C0                         ;89B860|A2C001  |      ;
+                       JSR.W CODE_FN_89B8DB                 ;89B863|20DBB8  |89B8DB;
  
                      + LDA.L $7ECBB2                        ;89B866|AFB2CB7E|7ECBB2;
                        BEQ CODE_JP_89B872                   ;89B86A|F006    |89B872;
-                       db $A2,$E0,$01,$20,$DB,$B8           ;89B86C|        |      ;
+                       LDX.W #$01E0                         ;89B86C|A2E001  |      ;
+                       JSR.W CODE_FN_89B8DB                 ;89B86F|20DBB8  |89B8DB;
  
        CODE_JP_89B872:
                        LDX.B $12                            ;89B872|A612    |000012;
@@ -4138,33 +4424,33 @@ LittleGuy_ChangeAnimation:
                        BEQ +                                ;89B90F|F00C    |89B91D;
                        ASL A                                ;89B911|0A      |      ;
                        TAX                                  ;89B912|AA      |      ;
-                       LDA.L UNREACH_89B392,X               ;89B913|BF92B389|89B392;
+                       LDA.L DATA8_89B392,X                 ;89B913|BF92B389|89B392;
                        STA.L $7ED1D6                        ;89B917|8FD6D17E|7ED1D6;
                        BRA ++                               ;89B91B|8024    |89B941;
  
                      + LDA.W $048E                          ;89B91D|AD8E04  |82048E;
-                       BEQ UNREACH_89B93E                   ;89B920|F01C    |89B93E;
+                       BEQ +                                ;89B920|F01C    |89B93E;
                        LDA.W $0494                          ;89B922|AD9404  |820494;
-                       BEQ UNREACH_89B93E                   ;89B925|F017    |89B93E;
+                       BEQ +                                ;89B925|F017    |89B93E;
                        LDA.W $048E                          ;89B927|AD8E04  |82048E;
                        CMP.W #$0018                         ;89B92A|C91800  |      ;
-                       BCC +                                ;89B92D|9003    |89B932;
-                       db $A9,$18,$00                       ;89B92F|        |      ;
+                       BCC +++                              ;89B92D|9003    |89B932;
+                       LDA.W #$0018                         ;89B92F|A91800  |      ;
  
-                     + ASL A                                ;89B932|0A      |      ;
+                   +++ ASL A                                ;89B932|0A      |      ;
                        TAX                                  ;89B933|AA      |      ;
-                       LDA.L UNREACH_89B35E,X               ;89B934|BF5EB389|89B35E;
+                       LDA.L DATA8_89B35E,X                 ;89B934|BF5EB389|89B35E;
                        STA.L $7ED1D6                        ;89B938|8FD6D17E|7ED1D6;
                        BRA ++                               ;89B93C|8003    |89B941;
  
-       UNREACH_89B93E:
-                       db $4C,$A5,$B9                       ;89B93E|        |89B9A5;
+                     + JMP.W CODE_JP_89B9A5                 ;89B93E|4CA5B9  |89B9A5;
+ 
  
                     ++ LDA.W $0494                          ;89B941|AD9404  |850494;
                        BEQ +                                ;89B944|F014    |89B95A;
                        ASL A                                ;89B946|0A      |      ;
                        TAX                                  ;89B947|AA      |      ;
-                       LDA.L UNREACH_89B43C,X               ;89B948|BF3CB489|89B43C;
+                       LDA.L DATA8_89B43C,X                 ;89B948|BF3CB489|89B43C;
                        STA.L $7ED1D8                        ;89B94C|8FD8D17E|7ED1D8;
                        LDA.W #$0001                         ;89B950|A90100  |      ;
                        STA.L $7ED1D4                        ;89B953|8FD4D17E|7ED1D4;
@@ -4199,13 +4485,14 @@ LittleGuy_ChangeAnimation:
                        JSR.W CODE_FN_89B9C1                 ;89B993|20C1B9  |89B9C1;
  
                      + LDA.W $04A8                          ;89B996|ADA804  |8504A8;
-                       BEQ +                                ;89B999|F00A    |89B9A5;
+                       BEQ CODE_JP_89B9A5                   ;89B999|F00A    |89B9A5;
                        TAY                                  ;89B99B|A8      |      ;
                        LDX.W #$0043                         ;89B99C|A24300  |      ;
                        LDA.W #$0006                         ;89B99F|A90600  |      ;
                        JSR.W CODE_FN_89B9C1                 ;89B9A2|20C1B9  |89B9C1;
  
-                     + LDA.W #$0000                         ;89B9A5|A90000  |      ;
+       CODE_JP_89B9A5:
+                       LDA.W #$0000                         ;89B9A5|A90000  |      ;
                        STA.W $0492                          ;89B9A8|8D9204  |850492;
                        STA.W $0494                          ;89B9AB|8D9404  |850494;
                        STA.W $0498                          ;89B9AE|8D9804  |850498;
@@ -4266,26 +4553,69 @@ LittleGuy_ChangeAnimation:
                        JMP.W CODE_JP_89BAA5                 ;89BA1C|4CA5BA  |89BAA5;
  
                      + LDA.L $7ECC72                        ;89BA1F|AF72CC7E|7ECC72;
-                       BNE UNREACH_89BA2B                   ;89BA23|D006    |89BA2B;
+                       BNE +                                ;89BA23|D006    |89BA2B;
                        LDX.W #$02A0                         ;89BA25|A2A002  |      ;
                        JMP.W CODE_JP_89BAA5                 ;89BA28|4CA5BA  |89BAA5;
  
-       UNREACH_89BA2B:
-                       db $AF,$92,$CC,$7E,$D0,$06,$A2,$C0   ;89BA2B|        |7ECC92;
-                       db $02,$4C,$A5,$BA,$AF,$B2,$CC,$7E   ;89BA33|        |      ;
-                       db $D0,$06,$A2,$E0,$02,$4C,$A5,$BA   ;89BA3B|        |89BA43;
-                       db $AF,$D2,$CC,$7E,$D0,$06,$A2,$00   ;89BA43|        |7ECCD2;
-                       db $03,$4C,$A5,$BA,$AF,$F2,$CC,$7E   ;89BA4B|        |00004C;
-                       db $D0,$06,$A2,$20,$03,$4C,$A5,$BA   ;89BA53|        |89BA5B;
-                       db $AF,$12,$CD,$7E,$D0,$06,$A2,$40   ;89BA5B|        |7ECD12;
-                       db $03,$4C,$A5,$BA,$AF,$32,$CD,$7E   ;89BA63|        |00004C;
-                       db $D0,$06,$A2,$60,$03,$4C,$A5,$BA   ;89BA6B|        |89BA73;
-                       db $AF,$52,$CD,$7E,$D0,$06,$A2,$80   ;89BA73|        |7ECD52;
-                       db $03,$4C,$A5,$BA,$AF,$72,$CD,$7E   ;89BA7B|        |00004C;
-                       db $D0,$06,$A2,$A0,$03,$4C,$A5,$BA   ;89BA83|        |89BA8B;
-                       db $AF,$92,$CD,$7E,$D0,$06,$A2,$C0   ;89BA8B|        |7ECD92;
-                       db $03,$4C,$A5,$BA,$AF,$B2,$CD,$7E   ;89BA93|        |00004C;
-                       db $D0,$06,$A2,$E0,$03,$4C,$A5,$BA   ;89BA9B|        |89BAA3;
+                     + LDA.L $7ECC92                        ;89BA2B|AF92CC7E|7ECC92;
+                       BNE +                                ;89BA2F|D006    |89BA37;
+                       LDX.W #$02C0                         ;89BA31|A2C002  |      ;
+                       JMP.W CODE_JP_89BAA5                 ;89BA34|4CA5BA  |89BAA5;
+ 
+ 
+                     + LDA.L $7ECCB2                        ;89BA37|AFB2CC7E|7ECCB2;
+                       BNE +                                ;89BA3B|D006    |89BA43;
+                       LDX.W #$02E0                         ;89BA3D|A2E002  |      ;
+                       JMP.W CODE_JP_89BAA5                 ;89BA40|4CA5BA  |89BAA5;
+ 
+ 
+                     + LDA.L $7ECCD2                        ;89BA43|AFD2CC7E|7ECCD2;
+                       BNE +                                ;89BA47|D006    |89BA4F;
+                       LDX.W #$0300                         ;89BA49|A20003  |      ;
+                       JMP.W CODE_JP_89BAA5                 ;89BA4C|4CA5BA  |89BAA5;
+ 
+ 
+                     + LDA.L $7ECCF2                        ;89BA4F|AFF2CC7E|7ECCF2;
+                       BNE +                                ;89BA53|D006    |89BA5B;
+                       LDX.W #$0320                         ;89BA55|A22003  |      ;
+                       JMP.W CODE_JP_89BAA5                 ;89BA58|4CA5BA  |89BAA5;
+ 
+ 
+                     + LDA.L $7ECD12                        ;89BA5B|AF12CD7E|7ECD12;
+                       BNE +                                ;89BA5F|D006    |89BA67;
+                       LDX.W #$0340                         ;89BA61|A24003  |      ;
+                       JMP.W CODE_JP_89BAA5                 ;89BA64|4CA5BA  |89BAA5;
+ 
+ 
+                     + LDA.L $7ECD32                        ;89BA67|AF32CD7E|7ECD32;
+                       BNE +                                ;89BA6B|D006    |89BA73;
+                       LDX.W #$0360                         ;89BA6D|A26003  |      ;
+                       JMP.W CODE_JP_89BAA5                 ;89BA70|4CA5BA  |89BAA5;
+ 
+ 
+                     + LDA.L $7ECD52                        ;89BA73|AF52CD7E|7ECD52;
+                       BNE +                                ;89BA77|D006    |89BA7F;
+                       LDX.W #$0380                         ;89BA79|A28003  |      ;
+                       JMP.W CODE_JP_89BAA5                 ;89BA7C|4CA5BA  |89BAA5;
+ 
+ 
+                     + LDA.L $7ECD72                        ;89BA7F|AF72CD7E|7ECD72;
+                       BNE +                                ;89BA83|D006    |89BA8B;
+                       LDX.W #$03A0                         ;89BA85|A2A003  |      ;
+                       JMP.W CODE_JP_89BAA5                 ;89BA88|4CA5BA  |89BAA5;
+ 
+ 
+                     + LDA.L $7ECD92                        ;89BA8B|AF92CD7E|7ECD92;
+                       BNE +                                ;89BA8F|D006    |89BA97;
+                       LDX.W #$03C0                         ;89BA91|A2C003  |      ;
+                       JMP.W CODE_JP_89BAA5                 ;89BA94|4CA5BA  |89BAA5;
+ 
+ 
+                     + LDA.L $7ECDB2                        ;89BA97|AFB2CD7E|7ECDB2;
+                       BNE CODE_JP_89BAA3                   ;89BA9B|D006    |89BAA3;
+                       LDX.W #$03E0                         ;89BA9D|A2E003  |      ;
+                       JMP.W CODE_JP_89BAA5                 ;89BAA0|4CA5BA  |89BAA5;
+ 
  
        CODE_JP_89BAA3:
                        PLX                                  ;89BAA3|FA      |      ;
@@ -4372,47 +4702,58 @@ LittleGuy_ChangeAnimation:
  
                      + LDA.L $7ECC72                        ;89BB5E|AF72CC7E|7ECC72;
                        BEQ +                                ;89BB62|F006    |89BB6A;
-                       db $A2,$A0,$02,$20,$E6,$BC           ;89BB64|        |      ;
+                       LDX.W #$02A0                         ;89BB64|A2A002  |      ;
+                       JSR.W CODE_FN_89BCE6                 ;89BB67|20E6BC  |89BCE6;
  
                      + LDA.L $7ECC92                        ;89BB6A|AF92CC7E|7ECC92;
                        BEQ +                                ;89BB6E|F006    |89BB76;
-                       db $A2,$C0,$02,$20,$E6,$BC           ;89BB70|        |      ;
+                       LDX.W #$02C0                         ;89BB70|A2C002  |      ;
+                       JSR.W CODE_FN_89BCE6                 ;89BB73|20E6BC  |89BCE6;
  
                      + LDA.L $7ECCB2                        ;89BB76|AFB2CC7E|7ECCB2;
                        BEQ +                                ;89BB7A|F006    |89BB82;
-                       db $A2,$E0,$02,$20,$E6,$BC           ;89BB7C|        |      ;
+                       LDX.W #$02E0                         ;89BB7C|A2E002  |      ;
+                       JSR.W CODE_FN_89BCE6                 ;89BB7F|20E6BC  |89BCE6;
  
                      + LDA.L $7ECCD2                        ;89BB82|AFD2CC7E|7ECCD2;
                        BEQ +                                ;89BB86|F006    |89BB8E;
-                       db $A2,$00,$03,$20,$E6,$BC           ;89BB88|        |      ;
+                       LDX.W #$0300                         ;89BB88|A20003  |      ;
+                       JSR.W CODE_FN_89BCE6                 ;89BB8B|20E6BC  |89BCE6;
  
                      + LDA.L $7ECCF2                        ;89BB8E|AFF2CC7E|7ECCF2;
                        BEQ +                                ;89BB92|F006    |89BB9A;
-                       db $A2,$20,$03,$20,$E6,$BC           ;89BB94|        |      ;
+                       LDX.W #$0320                         ;89BB94|A22003  |      ;
+                       JSR.W CODE_FN_89BCE6                 ;89BB97|20E6BC  |89BCE6;
  
                      + LDA.L $7ECD12                        ;89BB9A|AF12CD7E|7ECD12;
                        BEQ +                                ;89BB9E|F006    |89BBA6;
-                       db $A2,$40,$03,$20,$E6,$BC           ;89BBA0|        |      ;
+                       LDX.W #$0340                         ;89BBA0|A24003  |      ;
+                       JSR.W CODE_FN_89BCE6                 ;89BBA3|20E6BC  |89BCE6;
  
                      + LDA.L $7ECD32                        ;89BBA6|AF32CD7E|7ECD32;
                        BEQ +                                ;89BBAA|F006    |89BBB2;
-                       db $A2,$60,$03,$20,$E6,$BC           ;89BBAC|        |      ;
+                       LDX.W #$0360                         ;89BBAC|A26003  |      ;
+                       JSR.W CODE_FN_89BCE6                 ;89BBAF|20E6BC  |89BCE6;
  
                      + LDA.L $7ECD52                        ;89BBB2|AF52CD7E|7ECD52;
                        BEQ +                                ;89BBB6|F006    |89BBBE;
-                       db $A2,$80,$03,$20,$E6,$BC           ;89BBB8|        |      ;
+                       LDX.W #$0380                         ;89BBB8|A28003  |      ;
+                       JSR.W CODE_FN_89BCE6                 ;89BBBB|20E6BC  |89BCE6;
  
                      + LDA.L $7ECD72                        ;89BBBE|AF72CD7E|7ECD72;
                        BEQ +                                ;89BBC2|F006    |89BBCA;
-                       db $A2,$A0,$03,$20,$E6,$BC           ;89BBC4|        |      ;
+                       LDX.W #$03A0                         ;89BBC4|A2A003  |      ;
+                       JSR.W CODE_FN_89BCE6                 ;89BBC7|20E6BC  |89BCE6;
  
                      + LDA.L $7ECD92                        ;89BBCA|AF92CD7E|7ECD92;
                        BEQ +                                ;89BBCE|F006    |89BBD6;
-                       db $A2,$C0,$03,$20,$E6,$BC           ;89BBD0|        |      ;
+                       LDX.W #$03C0                         ;89BBD0|A2C003  |      ;
+                       JSR.W CODE_FN_89BCE6                 ;89BBD3|20E6BC  |89BCE6;
  
                      + LDA.L $7ECDB2                        ;89BBD6|AFB2CD7E|7ECDB2;
                        BEQ +                                ;89BBDA|F006    |89BBE2;
-                       db $A2,$E0,$03,$20,$E6,$BC           ;89BBDC|        |      ;
+                       LDX.W #$03E0                         ;89BBDC|A2E003  |      ;
+                       JSR.W CODE_FN_89BCE6                 ;89BBDF|20E6BC  |89BCE6;
  
                      + LDA.B $10                            ;89BBE2|A510    |000010;
                        CMP.W #$7FFF                         ;89BBE4|C9FF7F  |      ;
@@ -4446,51 +4787,63 @@ LittleGuy_ChangeAnimation:
  
                      + LDA.L $7ECC52                        ;89BC24|AF52CC7E|7ECC52;
                        BEQ +                                ;89BC28|F006    |89BC30;
-                       db $A2,$80,$02,$20,$1D,$BD           ;89BC2A|        |      ;
+                       LDX.W #$0280                         ;89BC2A|A28002  |      ;
+                       JSR.W CODE_FN_89BD1D                 ;89BC2D|201DBD  |89BD1D;
  
                      + LDA.L $7ECC72                        ;89BC30|AF72CC7E|7ECC72;
                        BEQ +                                ;89BC34|F006    |89BC3C;
-                       db $A2,$A0,$02,$20,$1D,$BD           ;89BC36|        |      ;
+                       LDX.W #$02A0                         ;89BC36|A2A002  |      ;
+                       JSR.W CODE_FN_89BD1D                 ;89BC39|201DBD  |89BD1D;
  
                      + LDA.L $7ECC92                        ;89BC3C|AF92CC7E|7ECC92;
                        BEQ +                                ;89BC40|F006    |89BC48;
-                       db $A2,$C0,$02,$20,$1D,$BD           ;89BC42|        |      ;
+                       LDX.W #$02C0                         ;89BC42|A2C002  |      ;
+                       JSR.W CODE_FN_89BD1D                 ;89BC45|201DBD  |89BD1D;
  
                      + LDA.L $7ECCB2                        ;89BC48|AFB2CC7E|7ECCB2;
                        BEQ +                                ;89BC4C|F006    |89BC54;
-                       db $A2,$E0,$02,$20,$1D,$BD           ;89BC4E|        |      ;
+                       LDX.W #$02E0                         ;89BC4E|A2E002  |      ;
+                       JSR.W CODE_FN_89BD1D                 ;89BC51|201DBD  |89BD1D;
  
                      + LDA.L $7ECCD2                        ;89BC54|AFD2CC7E|7ECCD2;
                        BEQ +                                ;89BC58|F006    |89BC60;
-                       db $A2,$00,$03,$20,$1D,$BD           ;89BC5A|        |      ;
+                       LDX.W #$0300                         ;89BC5A|A20003  |      ;
+                       JSR.W CODE_FN_89BD1D                 ;89BC5D|201DBD  |89BD1D;
  
                      + LDA.L $7ECCF2                        ;89BC60|AFF2CC7E|7ECCF2;
                        BEQ +                                ;89BC64|F006    |89BC6C;
-                       db $A2,$20,$03,$20,$1D,$BD           ;89BC66|        |      ;
+                       LDX.W #$0320                         ;89BC66|A22003  |      ;
+                       JSR.W CODE_FN_89BD1D                 ;89BC69|201DBD  |89BD1D;
  
                      + LDA.L $7ECD12                        ;89BC6C|AF12CD7E|7ECD12;
                        BEQ +                                ;89BC70|F006    |89BC78;
-                       db $A2,$40,$03,$20,$1D,$BD           ;89BC72|        |      ;
+                       LDX.W #$0340                         ;89BC72|A24003  |      ;
+                       JSR.W CODE_FN_89BD1D                 ;89BC75|201DBD  |89BD1D;
  
                      + LDA.L $7ECD32                        ;89BC78|AF32CD7E|7ECD32;
                        BEQ +                                ;89BC7C|F006    |89BC84;
-                       db $A2,$60,$03,$20,$1D,$BD           ;89BC7E|        |      ;
+                       LDX.W #$0360                         ;89BC7E|A26003  |      ;
+                       JSR.W CODE_FN_89BD1D                 ;89BC81|201DBD  |89BD1D;
  
                      + LDA.L $7ECD52                        ;89BC84|AF52CD7E|7ECD52;
                        BEQ +                                ;89BC88|F006    |89BC90;
-                       db $A2,$80,$03,$20,$1D,$BD           ;89BC8A|        |      ;
+                       LDX.W #$0380                         ;89BC8A|A28003  |      ;
+                       JSR.W CODE_FN_89BD1D                 ;89BC8D|201DBD  |89BD1D;
  
                      + LDA.L $7ECD72                        ;89BC90|AF72CD7E|7ECD72;
                        BEQ +                                ;89BC94|F006    |89BC9C;
-                       db $A2,$A0,$03,$20,$1D,$BD           ;89BC96|        |      ;
+                       LDX.W #$03A0                         ;89BC96|A2A003  |      ;
+                       JSR.W CODE_FN_89BD1D                 ;89BC99|201DBD  |89BD1D;
  
                      + LDA.L $7ECD92                        ;89BC9C|AF92CD7E|7ECD92;
                        BEQ +                                ;89BCA0|F006    |89BCA8;
-                       db $A2,$C0,$03,$20,$1D,$BD           ;89BCA2|        |      ;
+                       LDX.W #$03C0                         ;89BCA2|A2C003  |      ;
+                       JSR.W CODE_FN_89BD1D                 ;89BCA5|201DBD  |89BD1D;
  
                      + LDA.L $7ECDB2                        ;89BCA8|AFB2CD7E|7ECDB2;
                        BEQ CODE_JP_89BCB4                   ;89BCAC|F006    |89BCB4;
-                       db $A2,$E0,$03,$20,$1D,$BD           ;89BCAE|        |      ;
+                       LDX.W #$03E0                         ;89BCAE|A2E003  |      ;
+                       JSR.W CODE_FN_89BD1D                 ;89BCB1|201DBD  |89BD1D;
  
        CODE_JP_89BCB4:
                        LDX.B $12                            ;89BCB4|A612    |000012;
@@ -5614,7 +5967,10 @@ LittleGuy_ChangeAnimation:
                        LDY.W $1F20                          ;89D272|AC201F  |8A1F20;
                        CPY.W #$01FD                         ;89D275|C0FD01  |      ;
                        BCC +                                ;89D278|9003    |89D27D;
-                       db $28,$AB,$6B                       ;89D27A|        |      ;
+                       PLP                                  ;89D27A|28      |      ;
+                       PLB                                  ;89D27B|AB      |      ;
+                       RTL                                  ;89D27C|6B      |      ;
+ 
  
                      + TYA                                  ;89D27D|98      |      ;
                        CLC                                  ;89D27E|18      |      ;
@@ -5629,14 +5985,19 @@ LittleGuy_ChangeAnimation:
                        STA.W $1D00,Y                        ;89D290|99001D  |801D00;
                        BIT.W #$0100                         ;89D293|890001  |      ;
                        BEQ +                                ;89D296|F00C    |89D2A4;
-                       db $BE,$FE,$C1,$B5,$00,$19,$00,$C4   ;89D298|        |00C1FE;
-                       db $95,$00,$80,$0A                   ;89D2A0|        |000000;
+                       LDX.W DATA8_80C1FE,Y                 ;89D298|BEFEC1  |80C1FE;
+                       LDA.B $00,X                          ;89D29B|B500    |000000;
+                       ORA.W DATA8_80C400,Y                 ;89D29D|1900C4  |80C400;
+                       STA.B $00,X                          ;89D2A0|9500    |000000;
+                       BRA ++                               ;89D2A2|800A    |89D2AE;
+ 
  
                      + LDX.W DATA8_80C1FE,Y                 ;89D2A4|BEFEC1  |80C1FE;
                        LDA.B $00,X                          ;89D2A7|B500    |000000;
                        ORA.W DATA8_80C3FE,Y                 ;89D2A9|19FEC3  |80C3FE;
                        STA.B $00,X                          ;89D2AC|9500    |000000;
-                       LDA.B $D1                            ;89D2AE|A5D1    |0000D1;
+ 
+                    ++ LDA.B $D1                            ;89D2AE|A5D1    |0000D1;
                        CLC                                  ;89D2B0|18      |      ;
                        ADC.W #$00F8                         ;89D2B1|69F800  |      ;
                        STA.W $1D01,Y                        ;89D2B4|99011D  |801D01;
@@ -5645,15 +6006,45 @@ LittleGuy_ChangeAnimation:
                        PLP                                  ;89D2BD|28      |      ;
                        PLB                                  ;89D2BE|AB      |      ;
                        RTL                                  ;89D2BF|6B      |      ;
-                       db $8B,$08,$C2,$30,$AC,$20,$1F,$C0   ;89D2C0|        |      ;
-                       db $FD,$01,$90,$03,$28,$AB,$6B,$98   ;89D2C8|        |009001;
-                       db $18,$69,$04,$00,$8D,$20,$1F,$F4   ;89D2D0|        |      ;
-                       db $00,$80,$AB,$AB,$A5,$CF,$18,$69   ;89D2D8|        |      ;
-                       db $FC,$01,$99,$00,$1D,$89,$00,$01   ;89D2E0|        |899901;
-                       db $F0,$0A,$BE,$FE,$C1,$B5,$00,$19   ;89D2E8|        |89D2F4;
-                       db $00,$C2,$95,$00,$A5,$D1,$18,$69   ;89D2F0|        |      ;
-                       db $FC,$00,$99,$01,$1D,$A9,$2E,$36   ;89D2F8|        |899900;
-                       db $99,$02,$1D,$28,$AB,$6B           ;89D300|        |001D02;
+                       PHB                                  ;89D2C0|8B      |      ;
+                       PHP                                  ;89D2C1|08      |      ;
+                       REP #$30                             ;89D2C2|C230    |      ;
+                       LDY.W $1F20                          ;89D2C4|AC201F  |8A1F20;
+                       CPY.W #$01FD                         ;89D2C7|C0FD01  |      ;
+                       BCC +                                ;89D2CA|9003    |89D2CF;
+                       PLP                                  ;89D2CC|28      |      ;
+                       PLB                                  ;89D2CD|AB      |      ;
+                       RTL                                  ;89D2CE|6B      |      ;
+ 
+ 
+                     + TYA                                  ;89D2CF|98      |      ;
+                       CLC                                  ;89D2D0|18      |      ;
+                       ADC.W #$0004                         ;89D2D1|690400  |      ;
+                       STA.W $1F20                          ;89D2D4|8D201F  |8A1F20;
+                       PEA.W CODE_FL_8A8000                 ;89D2D7|F40080  |8A8000;
+                       PLB                                  ;89D2DA|AB      |      ;
+                       PLB                                  ;89D2DB|AB      |      ;
+                       LDA.B $CF                            ;89D2DC|A5CF    |0000CF;
+                       CLC                                  ;89D2DE|18      |      ;
+                       ADC.W #$01FC                         ;89D2DF|69FC01  |      ;
+                       STA.W $1D00,Y                        ;89D2E2|99001D  |8A1D00;
+                       BIT.W #$0100                         ;89D2E5|890001  |      ;
+                       BEQ +                                ;89D2E8|F00A    |89D2F4;
+                       LDX.W LOOSE_OP_8AC1FE,Y              ;89D2EA|BEFEC1  |8AC1FE;
+                       LDA.B $00,X                          ;89D2ED|B500    |000000;
+                       ORA.W LOOSE_OP_8AC200,Y              ;89D2EF|1900C2  |8AC200;
+                       STA.B $00,X                          ;89D2F2|9500    |000000;
+ 
+                     + LDA.B $D1                            ;89D2F4|A5D1    |0000D1;
+                       CLC                                  ;89D2F6|18      |      ;
+                       ADC.W #$00FC                         ;89D2F7|69FC00  |      ;
+                       STA.W $1D01,Y                        ;89D2FA|99011D  |8A1D01;
+                       LDA.W #$362E                         ;89D2FD|A92E36  |      ;
+                       STA.W $1D02,Y                        ;89D300|99021D  |8A1D02;
+                       PLP                                  ;89D303|28      |      ;
+                       PLB                                  ;89D304|AB      |      ;
+                       RTL                                  ;89D305|6B      |      ;
+ 
  
        CODE_FL_89D306:
                        REP #$30                             ;89D306|C230    |      ;
@@ -5780,7 +6171,8 @@ LittleGuy_ChangeAnimation:
                        BEQ +                                ;89D428|F007    |89D431;
                        CMP.W #$0006                         ;89D42A|C90600  |      ;
                        BNE ++                               ;89D42D|D00D    |89D43C;
-                       db $80,$0B                           ;89D42F|        |89D43C;
+                       BRA ++                               ;89D42F|800B    |89D43C;
+ 
  
                      + LDA.W $0340                          ;89D431|AD4003  |000340;
                        BNE ++                               ;89D434|D006    |89D43C;
@@ -5842,12 +6234,14 @@ LittleGuy_ChangeAnimation:
                        CLC                                  ;89D49E|18      |      ;
                        ADC.B $08                            ;89D49F|6508    |000008;
                        CMP.B $00                            ;89D4A1|C500    |000000;
-                       BNE UNREACH_89D4A9                   ;89D4A3|D004    |89D4A9;
+                       BNE +                                ;89D4A3|D004    |89D4A9;
                        STZ.W $0338                          ;89D4A5|9C3803  |830338;
                        RTL                                  ;89D4A8|6B      |      ;
  
-       UNREACH_89D4A9:
-                       db $A9,$01,$00,$8D,$38,$03,$6B       ;89D4A9|        |      ;
+                     + LDA.W #$0001                         ;89D4A9|A90100  |      ;
+                       STA.W $0338                          ;89D4AC|8D3803  |830338;
+                       RTL                                  ;89D4AF|6B      |      ;
+ 
  
        CODE_FL_89D4B0:
                        REP #$30                             ;89D4B0|C230    |      ;
@@ -6467,14 +6861,16 @@ LittleGuy_ChangeAnimation:
                        LDA.W #$0001                         ;89DAFD|A90100  |      ;
                        STA.L $7E9446                        ;89DB00|8F46947E|7E9446;
                        JSL.L CODE_FL_89D9CC                 ;89DB04|22CCD989|89D9CC;
-                       BCS UNREACH_89DB17                   ;89DB08|B00D    |89DB17;
+                       BCS +                                ;89DB08|B00D    |89DB17;
                        JSL.L CODE_FL_89DA16                 ;89DB0A|2216DA89|89DA16;
                        JSL.L CODE_FL_89D55A                 ;89DB0E|225AD589|89D55A;
                        JSL.L CODE_FL_89D5B1                 ;89DB12|22B1D589|89D5B1;
                        RTL                                  ;89DB16|6B      |      ;
  
-       UNREACH_89DB17:
-                       db $A9,$01,$00,$8D,$38,$03,$6B       ;89DB17|        |      ;
+                     + LDA.W #$0001                         ;89DB17|A90100  |      ;
+                       STA.W $0338                          ;89DB1A|8D3803  |830338;
+                       RTL                                  ;89DB1D|6B      |      ;
+ 
  
   GameState_HowtoPlay:
                        PHP                                  ;89DB1E|08      |      ;
@@ -7156,7 +7552,8 @@ LittleGuy_ChangeAnimation:
                        RTL                                  ;89E1CA|6B      |      ;
                        LDA.L $7E9370                        ;89E1CB|AF70937E|7E9370;
                        BEQ +                                ;89E1CF|F003    |89E1D4;
-                       db $4C,$5C,$E1                       ;89E1D1|        |89E15C;
+                       JMP.W CODE_FL_89E15C                 ;89E1D1|4C5CE1  |89E15C;
+ 
  
                      + JSL.L CODE_FL_89A62C                 ;89E1D4|222CA689|89A62C;
                        db $9E,$E1,$89                       ;89E1D8|        |      ;
@@ -7173,27 +7570,25 @@ LittleGuy_ChangeAnimation:
                      + RTL                                  ;89E204|6B      |      ;
                        db $80,$5C,$E1,$00,$00,$FF,$D6,$A4   ;89E205|        |      ;
                        db $89,$05,$E2,$80,$35,$E2,$FF,$FF   ;89E20D|        |      ;
-                       db $FF,$D6,$A4,$89,$10,$E2           ;89E215|        |      ;
-                       db $02,$43,$E2,$FF,$FF,$10,$2B,$E2   ;89E21B|        |      ;
-                       db $30,$03,$FF,$D6,$A4,$89,$10,$E2   ;89E223|        |89E228;
-                       db $AF,$85,$93,$7E,$85,$D3,$22,$AF   ;89E22B|        |7E9385;
-                       db $BB,$80                           ;89E233|        |      ;
+                       db $FF,$D6,$A4,$89,$10,$E2,$02,$43   ;89E215|        |      ;
+                       db $E2,$FF,$FF,$10,$2B,$E2,$30,$03   ;89E21D|        |      ;
+                       db $FF,$D6,$A4,$89,$10,$E2,$AF,$85   ;89E225|        |      ;
+                       db $93,$7E,$85,$D3,$22,$AF,$BB,$80   ;89E22D|        |      ;
                        LDA.B $B7                            ;89E235|A5B7    |0000B7;
                        BIT.W #$4000                         ;89E237|890040  |      ;
                        BEQ +                                ;89E23A|F007    |89E243;
-                       db $22,$2C,$A6,$89,$1B,$E2,$89       ;89E23C|        |89A62C;
+                       db $22,$2C,$A6,$89,$1B,$E2,$89       ;89E23C|        |      ;
  
                      + RTL                                  ;89E243|6B      |      ;
                        db $80,$69,$E2,$FF,$FF,$FF,$D6,$A4   ;89E244|        |      ;
-                       db $89,$44,$E2                       ;89E24C|        |      ;
-                       db $02,$77,$E2,$FF,$FF,$10,$5F,$E2   ;89E24F|        |      ;
-                       db $31,$03,$FF,$D6,$A4,$89,$44,$E2   ;89E257|        |000003;
-                       db $AF,$96,$93,$7E,$85,$D3,$22,$AF   ;89E25F|        |7E9396;
-                       db $BB,$80                           ;89E267|        |      ;
+                       db $89,$44,$E2,$02,$77,$E2,$FF,$FF   ;89E24C|        |      ;
+                       db $10,$5F,$E2,$31,$03,$FF,$D6,$A4   ;89E254|        |      ;
+                       db $89,$44,$E2,$AF,$96,$93,$7E,$85   ;89E25C|        |      ;
+                       db $D3,$22,$AF,$BB,$80               ;89E264|        |      ;
                        LDA.B $B7                            ;89E269|A5B7    |0000B7;
                        BIT.W #$0040                         ;89E26B|894000  |      ;
                        BEQ +                                ;89E26E|F007    |89E277;
-                       db $22,$2C,$A6,$89,$4F,$E2,$89       ;89E270|        |89A62C;
+                       db $22,$2C,$A6,$89,$4F,$E2,$89       ;89E270|        |      ;
  
                      + RTL                                  ;89E277|6B      |      ;
                        db $80,$9D,$E2,$FF,$FF,$FF,$D6,$A4   ;89E278|        |      ;
@@ -7442,7 +7837,7 @@ LittleGuy_ChangeAnimation:
                        LDA.W #$0000                         ;89E55D|A90000  |      ;
                        STA.W $02A8                          ;89E560|8DA802  |8902A8;
                        LDA.W #$0000                         ;89E563|A90000  |      ;
-                       STA.L $7E38FE                        ;89E566|8FFE387E|7E38FE;
+                       STA.L GameMode                       ;89E566|8FFE387E|7E38FE;
                        JSR.W CODE_FN_89E610                 ;89E56A|2010E6  |89E610;
                        STA.W Difficulty                     ;89E56D|8DAA02  |8902AA;
                        STA.L $7E935B                        ;89E570|8F5B937E|7E935B;
@@ -7461,7 +7856,7 @@ LittleGuy_ChangeAnimation:
                      + LDA.W #$0002                         ;89E594|A90200  |      ;
                        STA.W $02A8                          ;89E597|8DA802  |8902A8;
                        LDA.W #$0000                         ;89E59A|A90000  |      ;
-                       STA.L $7E38FE                        ;89E59D|8FFE387E|7E38FE;
+                       STA.L GameMode                       ;89E59D|8FFE387E|7E38FE;
                        JSR.W CODE_FN_89E623                 ;89E5A1|2023E6  |89E623;
                        STA.W Difficulty_1P                  ;89E5A4|8DAC02  |8902AC;
                        JSR.W CODE_FN_89E623                 ;89E5A7|2023E6  |89E623;
@@ -7487,16 +7882,15 @@ LittleGuy_ChangeAnimation:
                        RTS                                  ;89E5E0|60      |      ;
  
          DATA8_89E5E1:
-                       db $02,$01,$05                       ;89E5E1|        |      ;
-                       db $03,$04,$00                       ;89E5E4|        |000004;
+                       db $02,$01,$05,$03,$04,$00           ;89E5E1|        |      ;
  
          DATA8_89E5E7:
-                       db $0C,$09,$08                       ;89E5E7|        |      ;
-                       db $07,$06,$05,$04,$03,$02,$01,$00   ;89E5EA|        |000006;
+                       db $0C,$09,$08,$07,$06,$05,$04,$03   ;89E5E7|        |      ;
+                       db $02,$01,$00                       ;89E5EF|        |      ;
  
          DATA8_89E5F2:
-                       db $00,$01,$02                       ;89E5F2|        |      ;
-                       db $03,$04,$05,$06,$07,$08,$09,$0C   ;89E5F5|        |000004;
+                       db $00,$01,$02,$03,$04,$05,$06,$07   ;89E5F2|        |      ;
+                       db $08,$09,$0C                       ;89E5FA|        |      ;
  
        CODE_FN_89E5FD:
                        LDA.W #$00FF                         ;89E5FD|A9FF00  |      ;
@@ -7531,7 +7925,7 @@ LittleGuy_ChangeAnimation:
  
           CODE_89E638:
                        LDY.W #$0001                         ;89E638|A00100  |      ;
-                       JSL.L CODE_FL_80AF18                 ;89E63B|2218AF80|80AF18;
+                       JSL.L DoFadeOut                      ;89E63B|2218AF80|80AF18;
                        BCC +                                ;89E63F|9043    |89E684;
                        JSL.L CODE_FL_80A145                 ;89E641|2245A180|80A145;
                        REP #$20                             ;89E645|C220    |      ;
@@ -7546,7 +7940,7 @@ LittleGuy_ChangeAnimation:
                        INC A                                ;89E664|1A      |      ;
                        CMP.W #$0006                         ;89E665|C90600  |      ;
                        BNE +++                              ;89E668|D003    |89E66D;
-                       db $A9,$00,$00                       ;89E66A|        |      ;
+                       LDA.W #$0000                         ;89E66A|A90000  |      ;
  
                    +++ STA.L $7E934D                        ;89E66D|8F4D937E|7E934D;
                        BRA +                                ;89E671|8011    |89E684;
@@ -7555,7 +7949,7 @@ LittleGuy_ChangeAnimation:
                        INC A                                ;89E677|1A      |      ;
                        CMP.W #$000B                         ;89E678|C90B00  |      ;
                        BNE ++                               ;89E67B|D003    |89E680;
-                       db $A9,$00,$00                       ;89E67D|        |      ;
+                       LDA.W #$0000                         ;89E67D|A90000  |      ;
  
                     ++ STA.L $7E934F                        ;89E680|8F4F937E|7E934F;
  
@@ -8208,7 +8602,7 @@ OptionsIDtoTextPointer:
  
           CODE_89ECBA:
                        LDY.W #$0001                         ;89ECBA|A00100  |      ;
-                       JSL.L CODE_FL_80AF18                 ;89ECBD|2218AF80|80AF18;
+                       JSL.L DoFadeOut                      ;89ECBD|2218AF80|80AF18;
                        BCC +                                ;89ECC1|9032    |89ECF5;
                        JSL.L CODE_FL_80A145                 ;89ECC3|2245A180|80A145;
                        REP #$20                             ;89ECC7|C220    |      ;
@@ -8231,22 +8625,22 @@ OptionsIDtoTextPointer:
  
           CODE_89ECF8:
                        LDY.W #$0001                         ;89ECF8|A00100  |      ;
-                       JSL.L CODE_FL_80AF18                 ;89ECFB|2218AF80|80AF18;
+                       JSL.L DoFadeOut                      ;89ECFB|2218AF80|80AF18;
                        BCC +                                ;89ECFF|9036    |89ED37;
                        JSL.L CODE_FL_80A145                 ;89ED01|2245A180|80A145;
                        REP #$20                             ;89ED05|C220    |      ;
                        LDA.L $7E9347                        ;89ED07|AF47937E|7E9347;
-                       BEQ UNREACH_89ED1E                   ;89ED0B|F011    |89ED1E;
+                       BEQ ++                               ;89ED0B|F011    |89ED1E;
                        JSL.L CODE_FL_83BE01                 ;89ED0D|2201BE83|83BE01;
                        LDA.W #$0000                         ;89ED11|A90000  |      ;
                        STA.L $7E9347                        ;89ED14|8F47937E|7E9347;
                        JSL.L CODE_FL_86D7D8                 ;89ED18|22D8D786|86D7D8;
-                       BRA ++                               ;89ED1C|8008    |89ED26;
+                       BRA +++                              ;89ED1C|8008    |89ED26;
  
-       UNREACH_89ED1E:
-                       db $22,$CB,$AD,$80,$22,$D8,$D7,$86   ;89ED1E|        |80ADCB;
+                    ++ JSL.L CODE_FL_80ADCB                 ;89ED1E|22CBAD80|80ADCB;
+                       JSL.L CODE_FL_86D7D8                 ;89ED22|22D8D786|86D7D8;
  
-                    ++ REP #$20                             ;89ED26|C220    |      ;
+                   +++ REP #$20                             ;89ED26|C220    |      ;
                        LDA.W #$0000                         ;89ED28|A90000  |      ;
                        STA.L $7E935B                        ;89ED2B|8F5B937E|7E935B;
                        STA.L $7E9357                        ;89ED2F|8F57937E|7E9357;
@@ -8933,7 +9327,8 @@ StageClearIntro_Pointers:
        CODE_JP_89F3A0:
                        LDA.W $0346                          ;89F3A0|AD4603  |890346;
                        BNE +                                ;89F3A3|D003    |89F3A8;
-                       db $4C,$40,$F4                       ;89F3A5|        |89F440;
+                       JMP.W CODE_JP_89F440                 ;89F3A5|4C40F4  |89F440;
+ 
  
                      + CMP.W #$0001                         ;89F3A8|C90100  |      ;
                        BNE +                                ;89F3AB|D04A    |89F3F7;
@@ -8996,10 +9391,11 @@ StageClearIntro_Pointers:
                        LDY.W #$F438                         ;89F42E|A038F4  |      ;
                        JSL.L DMA_QueueVRAMCommand           ;89F431|22CAA080|80A0CA;
                        PLB                                  ;89F435|AB      |      ;
-                       BRA +                                ;89F436|8008    |89F440;
+                       BRA CODE_JP_89F440                   ;89F436|8008    |89F440;
                        db $00,$6F,$7F,$80,$01,$80,$10,$0A   ;89F438|        |      ;
  
-                     + RTS                                  ;89F440|60      |      ;
+       CODE_JP_89F440:
+                       RTS                                  ;89F440|60      |      ;
  
          DATA8_89F441:
                        db $71,$F4,$79,$F4,$81,$F4,$89,$F4   ;89F441|        |      ;
@@ -9160,12 +9556,17 @@ StageClearIntro_Pointers:
                        JSL.L CODE_FL_86D7D8                 ;89F62C|22D8D786|86D7D8;
  
                      + RTS                                  ;89F630|60      |      ;
-                       db $A5,$B7,$29,$80,$00,$F0,$03,$EE   ;89F631|        |0000B7;
-                       db $A2,$02,$60                       ;89F639|        |      ;
+                       LDA.B $B7                            ;89F631|A5B7    |0000B7;
+                       AND.W #$0080                         ;89F633|298000  |      ;
+                       BEQ +                                ;89F636|F003    |89F63B;
+                       INC.W Game_State_State               ;89F638|EEA202  |8902A2;
+ 
+                     + RTS                                  ;89F63B|60      |      ;
+ 
  
           CODE_89F63C:
                        LDY.W #$0001                         ;89F63C|A00100  |      ;
-                       JSL.L CODE_FL_80AF18                 ;89F63F|2218AF80|80AF18;
+                       JSL.L DoFadeOut                      ;89F63F|2218AF80|80AF18;
                        BCC +                                ;89F643|9016    |89F65B;
                        JSL.L CODE_FL_80A145                 ;89F645|2245A180|80A145;
                        REP #$20                             ;89F649|C220    |      ;
